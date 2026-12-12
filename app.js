@@ -118,7 +118,8 @@ function mountTimes() {
     const s = Math.max(0, Math.floor(left)), nm = NAMES[idx];
     const el = $('#cd'); if (!el) return;
     el.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':');
-    $('#cdl').innerHTML = (TR() ? `<b class="n">${nm[1]}</b> vaktine` : `Bis <b class="n">${nm[0]}</b>`) + ' · <b>' + esc(place.name) + '</b> ▾';
+    const lbl = (TR() ? `<b class="n">${nm[1]}</b> vaktine` : `Bis <b class="n">${nm[0]}</b>`) + ' · <b>' + esc(place.name) + '</b> ' + (place.id === 'gps' ? '➤' : '▾'), le = $('#cdl');
+    if (le.dataset.h !== lbl) { le.innerHTML = lbl; le.dataset.h = lbl; }
     document.querySelectorAll('#tms [data-i]').forEach(e => e.classList.toggle('hl', off === 0 && +e.dataset.i === idx));
     const k = kerahatInfo(tt, n.sec / 60), kb = $('#kbox');
     kb.innerHTML = k ? (k.k === 'red' ? `<div class="box red">⚠ ${t('Kerahat-Zeit: kein Gebet (auch kein Kaza) bis', 'Kerahat vakti: namaz kılınmaz, saat')} ${Calc.hm(k.until)}</div>`

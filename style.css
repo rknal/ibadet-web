@@ -50,3 +50,5 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}
 .hide{display:none}
 :root.dark .btn.o{color:var(--pri);background:none}
 .nav .d{font-size:15px}
+[data-act],[data-tab],[data-p]{cursor:pointer;touch-action:manipulation}
+.cdl{padding:6px 12px;display:inline-block}
