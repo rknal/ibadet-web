@@ -1,0 +1,309 @@
+'use strict';
+const TR = () => Cfg.lang === 'TR';
+const t = (de, tr) => TR() ? tr : de;
+const tx = o => !o ? '' : (TR() ? o.tr : o.de) || '';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = s => document.querySelector(s);
+const NAMES = [['İmsak', 'İmsak'], ['Güneş', 'Güneş'], ['Öğle', 'Öğle'], ['İkindi', 'İkindi'], ['Akşam', 'Akşam'], ['Yatsı', 'Yatsı']];
+const GRADE_ORDER = ['farz', 'vacip', 'sunnet', 'mustehab'];
+let tab = 0, sub = '', off = 0, timers = [];
+const nowP = () => D.nowIn(Cfg.place().zone);
+const fmtDate = (dt, long) => new Intl.DateTimeFormat(TR() ? 'tr' : 'de', { timeZone: 'UTC', weekday: long ? 'long' : undefined, day: '2-digit', month: 'long' }).format(dt);
+
+// ---------- Dialoge ----------
+function dlg(html, mount) {
+  const d = $('#dlg'); d.innerHTML = html + '<div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn o" data-close>OK</button></div>';
+  d.querySelector('[data-close]').onclick = () => d.close();
+  if (!d.open) d.showModal(); mount && mount(d); return d;
+}
+function ask(title, fields, ok) { // fields: [{id,label,type,value}]
+  const h = '<h3>' + esc(title) + '</h3>' + fields.map(f => `<label>${esc(f.label)}</label>${f.type === 'select' ? `<select id="f_${f.id}">${f.options.map(o => `<option value="${o[0]}" ${o[0] == f.value ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>` : f.type === 'area' ? `<textarea id="f_${f.id}" rows="6">${esc(f.value || '')}</textarea>` : `<input id="f_${f.id}" type="${f.type || 'text'}" value="${esc(f.value ?? '')}" inputmode="${f.type === 'number' ? 'decimal' : 'text'}">`}`).join('');
+  const d = dlg(h); const b = document.createElement('button'); b.className = 'btn'; b.textContent = t('Speichern', 'Kaydet');
+  d.querySelector('.row').insertBefore(b, d.querySelector('[data-close]'));
+  b.onclick = () => { const v = {}; fields.forEach(f => v[f.id] = d.querySelector('#f_' + f.id).value); d.close(); ok(v); };
+}
+
+// ---------- Gerüst ----------
+const TABS = [['🕌', 'Zeiten', 'Vakitler'], ['📿', 'Kaza', 'Kaza'], ['🤲', 'Zikir', 'Zikir'], ['📅', 'Kalender', 'Takvim'], ['☰', 'Mehr', 'Diğer']];
+function applyTheme() {
+  const dark = Cfg.theme === 2 || (Cfg.theme === 0 && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.classList.toggle('dark', dark); $('#bTheme').textContent = dark ? '☀' : '☾';
+  document.querySelector('meta[name=theme-color]').content = dark ? '#0c1b2a' : '#16405e';
+}
+function greeting(date, nowMin, tt) {
+  const [hd, hm] = Hijri.of(date), tr = TR();
+  const evs = events(D.add(date, -1), 3).filter(e => e.info.kandil && e.info.id !== 'kadir' && e.night);
+  const kandil = evs.some(e => D.str(e.start) === D.str(date)) && nowMin >= tt.aksam - 60 || evs.some(e => D.str(e.start) === D.str(D.add(date, -1))) && nowMin < tt.imsak;
+  if ((hm === 10 && hd <= 3) || (hm === 12 && hd >= 10 && hd <= 13)) return tr ? 'Bayramınız Mübarek' : 'Gesegnetes Fest';
+  if (hm === 9) return tr ? 'Hayırlı Ramazanlar' : 'Gesegneter Ramadan';
+  if (kandil) return tr ? 'Hayırlı Kandiller' : 'Gesegnete Kandil-Nacht';
+  if (D.dow(date) === 5) return tr ? 'Hayırlı Cumalar' : 'Gesegneten Freitag';
+  if (hm === 12 && hd <= 9) return tr ? 'Hayırlı Zilhicce' : 'Gesegnete Zilhicce-Tage';
+  if (hm === 7 || hm === 8) return tr ? 'Hayırlı Üç Aylar' : 'Gesegnete Drei Monate';
+  return 'Selâmün Aleyküm';
+}
+function shell() {
+  applyTheme(); $('#bLang').textContent = Cfg.lang;
+  $('#nav').innerHTML = TABS.map((x, i) => `<button class="${i === tab ? 'on' : ''}" data-tab="${i}"><span class="i">${x[0]}</span>${t(x[1], x[2])}</button>`).join('');
+  render();
+}
+function render() {
+  timers.forEach(clearInterval); timers = [];
+  const m = $('#main'); let title = TABS[tab][1 + (TR() ? 1 : 0)];
+  if (tab === 0) { const n = nowP(), tt = Cfg.times(n.date); title = greeting(n.date, n.sec / 60, tt); m.innerHTML = viewTimes(); mountTimes(); }
+  else if (tab === 1) m.innerHTML = viewKaza();
+  else if (tab === 2) m.innerHTML = viewZikir();
+  else if (tab === 3) m.innerHTML = viewCal();
+  else { const r = viewMore(); title = r.title; m.innerHTML = r.html; }
+  $('#ttl').textContent = title;
+}
+
+// ---------- Zeiten ----------
+function viewTimes() {
+  const place = Cfg.place(), now = nowP(), today = now.date, sel = D.add(today, off), tt = Cfg.times(today), st = Cfg.times(sel);
+  const dateTxt = Hijri.label(sel) + ' / ' + fmtDate(sel, true);
+  const list = st.list();
+  return `<div class="hero"><div class="cdl" data-act="places"><span id="cdl"></span></div><div class="cd" id="cd">--:--:--</div></div>
+  <div class="nav"><button data-act="prev">◀</button><div class="d" data-act="cal"><div style="${off ? 'color:var(--pri);font-weight:600' : ''}">${esc(dateTxt)}</div>${off ? `<div class="xs" style="color:var(--pri)" data-act="today">${t('Zurück zu heute', 'Bugüne dön')}</div>` : ''}</div><button data-act="next">▶</button></div>
+  <div class="times" id="tms">${list.map((v, i) => `<div><div class="n" data-i="${i}">${NAMES[i][1]}</div><div class="v" data-i="${i}">${Calc.hm(v)}</div></div>`).join('')}</div>
+  <canvas class="sky" id="sky" width="720" height="340"></canvas><div id="kbox"></div>
+  <div class="row" style="margin:6px 0"><button class="btn o" data-act="month">${t('Gebetszeiten ganzer Monat', 'Aylık namaz vakitleri')}</button></div><div id="monthBox"></div>
+  ${quoteCard(today)}
+  <div class="card"><h3>${t('Zusätzliche Gebete des Propheten ﷺ', 'Peygamberimizin ﷺ nafile namazları')}</h3><div class="small mut">${t('Siehe Mehr → Wissen (Kaza-Regeln, Sünnet-Gebete).', 'Bkz. Diğer → Bilgi.')}</div></div>
+  <div class="small mut" style="margin-top:14px">● ${t('berechnet', 'hesaplanmış')} · ${esc(Calc.label(Calc.resolve(Cfg.method, place.cc, place.lat), TR()))}</div>
+  <div class="xs mut">${t('Die Web-Version rechnet die Zeiten selbst (ohne Diyanet-Tabellen, ohne Benachrichtigungen und Widgets).', 'Web sürümü vakitleri kendi hesaplar (Diyanet cetveli, bildirim ve widget yoktur).')}</div>`;
+}
+function quoteCard(date) {
+  const q = dailyQuote(date);
+  return `<div class="card"><div class="xs mut">${t('Gedanke des Tages', 'Günün sözü')}</div>${q.ar && q.ar.length < 160 ? `<div class="ar">${esc(q.ar)}</div>` : ''}<div class="q">${esc(TR() ? q.tr : q.de)}</div><div class="xs mut">${esc(q.src)}</div></div>`;
+}
+function kerahatInfo(tt, m) {
+  if (m >= tt.gunes && m < tt.gunes + 45) return { k: 'red', until: tt.gunes + 45 };
+  if (m >= tt.ogle - 30 && m < tt.ogle) return { k: 'red', until: tt.ogle };
+  if (m >= tt.aksam - 45 && m < tt.aksam) return { k: 'red', until: tt.aksam };
+  if (m >= tt.imsak && m < tt.gunes) return { k: 'org', until: tt.gunes };
+  if (m >= tt.ikindi && m < tt.aksam - 45) return { k: 'org', until: tt.aksam - 45 };
+  return null;
+}
+function mountTimes() {
+  const tick = () => {
+    const place = Cfg.place(), n = D.nowIn(place.zone), tt = Cfg.times(n.date), list = tt.list();
+    let idx = list.findIndex(v => v * 60 > n.sec), left;
+    if (idx >= 0) left = list[idx] * 60 - n.sec; else { idx = 0; left = Cfg.times(D.add(n.date, 1)).imsak * 60 + 86400 - n.sec; }
+    const s = Math.max(0, Math.floor(left)), nm = NAMES[idx];
+    const el = $('#cd'); if (!el) return;
+    el.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':');
+    $('#cdl').innerHTML = (TR() ? `<b class="n">${nm[1]}</b> vaktine` : `Bis <b class="n">${nm[0]}</b>`) + ' · <b>' + esc(place.name) + '</b> ▾';
+    document.querySelectorAll('#tms [data-i]').forEach(e => e.classList.toggle('hl', off === 0 && +e.dataset.i === idx));
+    const k = kerahatInfo(tt, n.sec / 60), kb = $('#kbox');
+    kb.innerHTML = k ? (k.k === 'red' ? `<div class="box red">⚠ ${t('Kerahat-Zeit: kein Gebet (auch kein Kaza) bis', 'Kerahat vakti: namaz kılınmaz, saat')} ${Calc.hm(k.until)}</div>`
+      : `<div class="box org">${t('Nur Nafile makruh bis', 'Yalnız nafile mekruh, saat')} ${Calc.hm(k.until)} · ${t('Kaza und Farz erlaubt', 'Kaza ve farz caiz')}</div>`) : '';
+    if (!tick.sky || s % 30 === 0) { tick.sky = 1; drawSky(tt, n.sec / 60); }
+  };
+  tick(); timers.push(setInterval(tick, 1000));
+}
+function drawSky(tt, min) {
+  const c = $('#sky'); if (!c) return; const g = c.getContext('2d'), W = c.width, H = c.height;
+  const up = min >= tt.gunes && min <= tt.aksam, dusk = min > tt.aksam && min < tt.yatsi, dawn = min >= tt.imsak && min < tt.gunes;
+  const dayF = up ? 1 : dusk ? 1 - (min - tt.aksam) / (tt.yatsi - tt.aksam) : dawn ? (min - tt.imsak) / (tt.gunes - tt.imsak) : 0;
+  const mix = (a, b, f) => a.map((x, i) => Math.round(x + (b[i] - x) * f));
+  const top = mix([8, 14, 40], [64, 140, 200], dayF), bot = mix([20, 30, 60], [180, 220, 240], dayF);
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, `rgb(${top})`); gr.addColorStop(1, `rgb(${bot})`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  if (dayF < 0.6) { g.fillStyle = `rgba(255,255,255,${0.9 * (1 - dayF / 0.6)})`; for (let i = 0; i < 40; i++) g.fillRect((i * 97 % W), (i * 53 % (H * .6)), 2, 2); }
+  const frac = up ? (min - tt.gunes) / (tt.aksam - tt.gunes) : null, hz = H * 0.72;
+  if (frac !== null) { const x = W * (0.1 + 0.8 * frac), y = hz - Math.sin(Math.PI * frac) * H * 0.55; g.fillStyle = '#ffd36b'; g.beginPath(); g.arc(x, y, 22, 0, 7); g.fill(); }
+  else { const nf = ((min - tt.aksam + 1440) % 1440) / ((tt.gunes - tt.aksam + 1440) % 1440); const x = W * (0.1 + 0.8 * Math.min(1, nf)), y = hz - Math.sin(Math.PI * Math.min(1, nf)) * H * 0.5; g.fillStyle = '#f1efe0'; g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); g.fillStyle = `rgb(${top})`; g.beginPath(); g.arc(x + 7, y - 3, 14, 0, 7); g.fill(); }
+  g.fillStyle = dayF > .5 ? '#5f8a62' : '#1b2a33'; g.beginPath(); g.moveTo(0, hz); g.quadraticCurveTo(W * .3, hz - 30, W * .6, hz - 6); g.quadraticCurveTo(W * .85, hz + 8, W, hz - 14); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+  const mx = W * .72, my = hz - 14, col = dayF > .5 ? '#f3ead2' : '#cfc7aa'; g.fillStyle = col;
+  g.fillRect(mx - 46, my - 34, 92, 34); g.beginPath(); g.arc(mx, my - 34, 30, Math.PI, 0); g.fill();
+  g.fillRect(mx + 52, my - 92, 9, 92); g.beginPath(); g.moveTo(mx + 50, my - 92); g.lineTo(mx + 56.5, my - 112); g.lineTo(mx + 63, my - 92); g.fill();
+  const lit = !(dayF > .5); g.fillStyle = lit ? '#ffd36b' : '#7aa4c0'; for (const dx of [-30, -8, 14]) g.fillRect(mx + dx, my - 26, 10, 16);
+  g.fillStyle = '#e6c575'; g.fillRect(mx - 1, my - 70, 2, 8);
+}
+function monthTable(sel) {
+  const place = Cfg.place(), y = sel.getUTCFullYear(), mo = sel.getUTCMonth(), n = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(), today = D.str(nowP().date);
+  let h = `<div class="card"><h3>${new Intl.DateTimeFormat(TR() ? 'tr' : 'de', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(sel)}</h3><table><tr><th></th>${NAMES.map(x => `<th>${x[1]}</th>`).join('')}</tr>`;
+  for (let d = 1; d <= n; d++) { const dt = D.utc(y, mo + 1, d); h += `<tr class="${D.str(dt) === today ? 'today' : ''}"><td>${d}</td>${Cfg.times(dt, place).list().map(v => `<td>${Calc.hm(v)}</td>`).join('')}</tr>`; }
+  return h + '</table></div>';
+}
+function placesDialog() {
+  const cur = Cfg.placeId, custom = Cfg.customPlaces();
+  const d = dlg(`<h3>${t('Ort wählen', 'Konum seç')}</h3><button class="btn" id="pGps" style="width:100%">📍 ${t('Aktueller Standort (GPS)', 'Mevcut konum (GPS)')}</button><div class="small mut" id="pMsg"></div>
+  <label>${t('Schnellwahl', 'Hızlı seçim')}</label><div>${PLACES.map(p => `<button class="chip ${cur === p.id ? 'on' : ''}" data-p="${p.id}">${esc(p.name)}</button>`).join('')}</div>
+  ${custom.length ? `<label>${t('Meine Orte', 'Konumlarım')}</label><div>${custom.map(p => `<button class="chip ${cur === p.id ? 'on' : ''}" data-p="${p.id}">${esc(p.name)}</button><button class="chip" data-del="${p.id}">🗑</button>`).join('')}</div>` : ''}
+  <label>${t('Eigener Ort (Name, Breite, Länge)', 'Kendi konumun (ad, enlem, boylam)')}</label><input id="cn" placeholder="${t('Name', 'Ad')}"><div class="row" style="margin-top:6px"><input id="cla" placeholder="50.58" inputmode="decimal"><input id="clo" placeholder="8.67" inputmode="decimal"></div><button class="btn s g" id="cadd" style="margin-top:6px">${t('Hinzufügen', 'Ekle')}</button>`, d => {
+    d.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { Cfg.setPlace(b.dataset.p); d.close(); render(); });
+    d.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { Cfg.removeCustom(b.dataset.del); if (Cfg.placeId === b.dataset.del) Cfg.setPlace('giessen'); d.close(); render(); });
+    d.querySelector('#cadd').onclick = () => { const la = parseFloat(d.querySelector('#cla').value.replace(',', '.')), lo = parseFloat(d.querySelector('#clo').value.replace(',', '.')), nm = d.querySelector('#cn').value.trim();
+      if (!nm || isNaN(la) || isNaN(lo)) return; const id = 'c' + Date.now(); Cfg.addCustom({ id, name: nm, lat: la, lng: lo, zone: Intl.DateTimeFormat().resolvedOptions().timeZone, cc: '' }); Cfg.setPlace(id); d.close(); render(); };
+    d.querySelector('#pGps').onclick = () => { const m = d.querySelector('#pMsg'); m.textContent = '…'; if (!navigator.geolocation) { m.textContent = t('GPS nicht verfügbar', 'GPS yok'); return; }
+      navigator.geolocation.getCurrentPosition(p => { Store.set('gps_lat', p.coords.latitude, 'f'); Store.set('gps_lng', p.coords.longitude, 'f'); Store.set('gps_name', t('Mein Standort', 'Konumum')); Cfg.setPlace('gps'); d.close(); render(); }, () => { m.textContent = t('Standort nicht erlaubt', 'Konum izni yok'); }, { timeout: 15000 }); };
+  });
+}
+
+// ---------- Kaza ----------
+const kLabel = ty => KT_LABEL[ty][TR() ? 1 : 0];
+function viewKaza() {
+  const rem = KT.filter(isPrayer).reduce((a, ty) => a + Kaza.remaining(ty), 0), tot = KT.filter(isPrayer).reduce((a, ty) => a + Kaza.total(ty), 0), done = KT.filter(isPrayer).reduce((a, ty) => a + Kaza.done(ty), 0);
+  const today = D.str(nowP().date), tc = Kaza.countOn(today), pct = tot ? Math.min(100, Math.round(done * 100 / tot)) : 0;
+  const rows = KT.map(ty => { const r = Kaza.remaining(ty), ys = Kaza.openYears(ty);
+    return `<div class="kc"><div class="nm"><div><b>${esc(kLabel(ty))}</b></div><div class="xs mut">${ys.length ? ys.slice(0, 4).map(([y, n]) => (y || t('älter', 'eski')) + ': ' + n).join(' · ') : ''}</div><div class="xs mut">${t('nachgeholt', 'kılınan')}: ${Kaza.done(ty)}</div></div>
+    <button class="rb m" data-act="kundo" data-t="${ty}">−</button><div class="num">${r}</div><button class="rb" data-act="kdone" data-t="${ty}">+</button></div>`; }).join('');
+  const by = Kaza.doneByYear(), prod = Kaza.produced();
+  return `<div class="card"><div class="row"><div class="sp"><div class="xs mut">${t('Offen (Gebete)', 'Açık (namaz)')}</div><div style="font:700 34px Georgia,serif">${rem}</div></div><div style="text-align:right"><div class="xs mut">${t('Heute', 'Bugün')}</div><div style="font:700 26px Georgia">${tc.prayers}</div></div></div>
+  <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div><div class="xs mut">${done} / ${tot} (${pct}%)</div></div>
+  <div class="card q"><i>${t('„Der schlimmste Diebstahl ist, vom eigenen Gebet zu stehlen.“', '„Hırsızlığın en kötüsü namazından çalandır.“')}</i><div class="xs mut">${t('Der Prophet ﷺ – İbn Hibbân 1888, Ahmed, Hâkim', 'Peygamberimiz ﷺ – İbn Hibbân 1888, Ahmed, Hâkim')}</div></div>
+  <div class="card">${rows}<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><button class="btn s" data-act="kadd">${t('Kaza hinzufügen', 'Kaza ekle')}</button><button class="btn s g" data-act="kcalc">${t('Rechner', 'Hesaplayıcı')}</button><button class="btn s o" data-act="kinit">${t('Startbestand', 'Başlangıç')}</button><button class="btn s o" data-act="knote">${t('Aus Notiz', 'Nottan')}</button></div></div>
+  <div class="card"><h3>${t('Statistik', 'İstatistik')}</h3><div class="small">${t('Serie', 'Seri')}: <b>${Kaza.streak()}</b> ${t('Tage', 'gün')} · Ø 7 ${t('Tage', 'gün')}: <b>${Kaza.average(7).toFixed(1)}</b> · Ø 30: <b>${Kaza.average(30).toFixed(1)}</b> · ${t('Bester Tag', 'En iyi gün')}: <b>${Kaza.best()}</b></div>
+  ${Object.keys(by).sort().reverse().map(y => `<div class="small">${y}: ${by[y][0]} ${t('Gebete', 'namaz')}, ${by[y][1]} ${t('Fastentage', 'oruç')}${prod[y] ? ` · ${t('neu entstanden', 'yeni doğan')}: ${prod[y][0]}/${prod[y][1]}` : ''}</div>`).join('')}</div>
+  <div class="card"><h3>${t('Strategien', 'Stratejiler')}</h3>${Content.k2.strategies.map(s => `<details><summary>${s.icon} ${esc(tx(s.name))}</summary><p class="small">${esc(tx(s.text))}</p>${s.src ? `<div class="xs mut">${esc(s.src)}</div>` : ''}</details>`).join('')}</div>
+  <div class="card"><h3>FAQ</h3>${Content.k2.faq.map(f => `<details><summary>${esc(tx(f.q))}</summary><p class="small">${esc(tx(f.a))}</p>${f.src ? `<div class="xs mut">${esc(f.src)}</div>` : ''}</details>`).join('')}</div>
+  <div class="card"><h3>ⓘ Hayız / Nifas</h3><div class="small">${t('Hayız = Monatsblutung, Nifas = Wochenfluss nach der Geburt. In dieser Zeit wird kein Gebet verrichtet und die ausgefallenen Gebete werden nicht nachgeholt; ausgefallene Fastentage schon. Der Rechner zieht diese Tage ab.', 'Hayız = adet, nifas = lohusalık. Bu günlerde namaz kılınmaz ve kaza edilmez; oruç ise kaza edilir. Hesaplayıcı bu günleri düşer.')}</div></div>`;
+}
+const yearOpts = () => { const y = nowP().date.getUTCFullYear(), o = [[y, String(y)]]; for (let i = 1; i < 60; i++) o.push([y - i, String(y - i)]); o.push([0, t('älter / unbekannt', 'eski / bilinmiyor')]); return o; };
+const typeOpts = () => KT.map(ty => [ty, kLabel(ty)]);
+function kazaAdd() {
+  ask(t('Kaza hinzufügen', 'Kaza ekle'), [{ id: 't', label: t('Gebet', 'Namaz'), type: 'select', options: typeOpts(), value: 'SABAH' }, { id: 'n', label: t('Anzahl', 'Adet'), type: 'number', value: 1 }, { id: 'y', label: t('Jahr', 'Yıl'), type: 'select', options: yearOpts(), value: nowP().date.getUTCFullYear() }],
+    v => { Kaza.addDebt(v.t, Math.max(0, parseInt(v.n) || 0), +v.y); render(); });
+}
+function kazaInit() {
+  const y = nowP().date.getUTCFullYear();
+  ask(t('Startbestand (offen) für ein Jahr setzen', 'Bir yıl için başlangıç stoku'), [{ id: 't', label: t('Gebet', 'Namaz'), type: 'select', options: typeOpts(), value: 'SABAH' }, { id: 'y', label: t('Jahr', 'Yıl'), type: 'select', options: yearOpts(), value: y }, { id: 'n', label: t('Offene Anzahl in diesem Jahr', 'Bu yıl açık adet'), type: 'number', value: '' }],
+    v => { const ys = Kaza.years(v.t); ys[+v.y] = Math.max(0, parseInt(v.n) || 0); Kaza.setYears(v.t, ys); render(); });
+}
+function kazaCalc() {
+  const y = nowP().date.getUTCFullYear();
+  ask(t('Kaza-Rechner (Zeitraum)', 'Kaza hesaplayıcı (dönem)'), [
+    { id: 'a', label: t('Von (Datum)', 'Başlangıç'), type: 'date', value: (y - 10) + '-01-01' }, { id: 'b', label: t('Bis (Datum)', 'Bitiş'), type: 'date', value: nowP().date.toISOString().slice(0, 10) },
+    { id: 'h', label: t('Abzug pro Monat: Hayız/Nifas-Tage (nur Frauen)', 'Ay başına hayız/nifas günü (yalnız kadınlar)'), type: 'number', value: Cfg.gender === 'f' ? 7 : 0 },
+    { id: 'w', label: t('Beten im Zeitraum nicht verrichtet (Anteil in %)', 'Dönemde kılınmayan oran (%)'), type: 'number', value: 100 },
+    { id: 'm', label: t('Modus', 'Mod'), type: 'select', options: [['add', t('Zum Bestand dazuzählen', 'Mevcuda ekle')], ['rep', t('Bestand ersetzen', 'Mevcudu değiştir')]], value: 'add' }],
+    v => { const a = D.parse(v.a), b = D.parse(v.b); if (!(b >= a)) return; let days = D.diff(a, b) + 1; const months = days / 30.44, hz = Math.min(days, months * (parseFloat(v.h) || 0)); const f = Math.min(100, Math.max(0, parseFloat(v.w) || 0)) / 100;
+      const n = Math.round((days - hz) * f), res = {}; const yrs = {};
+      for (let d = new Date(a); d <= b; d = D.add(d, 1)) { const yy = d.getUTCFullYear(); yrs[yy] = (yrs[yy] || 0) + 1; }
+      ['SABAH', 'OGLE', 'IKINDI', 'AKSAM', 'YATSI', 'VITR'].forEach(ty => { const m = {}; for (const yy in yrs) m[yy] = Math.round(yrs[yy] * (n / days)); if (v.m === 'rep') Kaza.replaceAll(ty, m); else Kaza.addAll(ty, m); });
+      render(); dlg(`<p>${t('Übernommen', 'Aktarıldı')}: ${n} ${t('Tage je Gebet (inkl. Vitir)', 'gün / namaz (vitir dahil)')}.</p>`); });
+}
+function kazaNote() {
+  ask(t('Aus Notiz einfügen', 'Nottan yapıştır'), [{ id: 'x', label: t('Text: Jahr, dann Zeilen „Sabah 361“, „Ögle 365“ … „Oruc 30“', 'Metin: yıl, sonra „Sabah 361“ … satırları'), type: 'area' }, { id: 'm', label: t('Modus', 'Mod'), type: 'select', options: [['rep', t('Bestand ersetzen', 'Mevcudu değiştir')], ['add', t('Dazuzählen', 'Ekle')]], value: 'rep' }],
+    v => { const p = Kaza.parseNote(v.x); let n = 0; for (const ty in p) { n++; if (v.m === 'rep') Kaza.replaceAll(ty, p[ty]); else Kaza.addAll(ty, p[ty]); } render(); dlg(`<p>${n} ${t('Gebete/Fasten übernommen.', 'kalem aktarıldı.')}</p>`); });
+}
+
+// ---------- Zikir ----------
+let zSel = null;
+function viewZikir() {
+  const l = Zikir.list(); if (zSel == null || !l.find(z => z.id === zSel)) zSel = l[0]?.id;
+  const z = l.find(x => x.id === zSel); if (!z) return `<p>${t('Kein Zikir.', 'Zikir yok.')}</p><button class="btn" data-act="znew">+ ${t('Neu', 'Yeni')}</button>`;
+  return `<div style="overflow-x:auto;white-space:nowrap">${l.map(x => `<button class="chip ${x.id === zSel ? 'on' : ''}" data-act="zsel" data-id="${x.id}">${esc(x.name.length > 22 ? x.name.slice(0, 20) + '…' : x.name)}</button>`).join('')}<button class="chip" data-act="znew">+</button></div>
+  <div class="card" style="text-align:center"><div class="ar" style="text-align:center">${esc(z.ar)}</div><div class="small">${esc(TR() ? z.tr : z.de)}</div><div class="xs mut">${esc(z.src || '')}</div>
+  <button class="big" id="zbtn" data-act="zinc" data-id="${z.id}">${z.count}${z.target ? `<span style="font-size:22px"> / ${z.target}</span>` : ''}</button>
+  <div class="small">${t('Runden', 'Tur')}: <b>${z.rounds}</b> · ${t('Gesamt', 'Toplam')}: <b>${z.life}</b></div>
+  <div class="row" style="justify-content:center;margin-top:8px"><button class="btn s o" data-act="zreset" data-id="${z.id}">${t('Zurücksetzen', 'Sıfırla')}</button><button class="btn s o" data-act="zedit" data-id="${z.id}">${t('Bearbeiten', 'Düzenle')}</button><button class="btn s o" data-act="zdel" data-id="${z.id}">🗑</button></div></div>`;
+}
+function zikirForm(z) {
+  ask(z ? t('Zikir bearbeiten', 'Zikir düzenle') : t('Neuer Zikir', 'Yeni zikir'), [{ id: 'name', label: t('Name', 'Ad'), value: z?.name || '' }, { id: 'ar', label: t('Arabisch (optional)', 'Arapça (isteğe bağlı)'), value: z?.ar || '' }, { id: 'mean', label: t('Bedeutung', 'Anlam'), value: z ? (TR() ? z.tr : z.de) : '' }, { id: 'target', label: t('Ziel (0 = unbegrenzt)', 'Hedef (0 = sınırsız)'), type: 'number', value: z?.target ?? 33 }],
+    v => { const o = { name: v.name || 'Zikir', ar: v.ar, de: v.mean, tr: v.mean, target: Math.max(0, parseInt(v.target) || 0) }; if (z) Zikir.edit(z.id, o); else { Zikir.add(o); } render(); });
+}
+
+// ---------- Kalender / Wissen / Lernen / Duas ----------
+function gradeBadge(g) { const x = Content.c.grades[g]; return x ? `<span class="badge">${esc(tx(x))}</span>` : ''; }
+function practices(list) { return (list || []).map(p => `<div class="small" style="margin:6px 0">${gradeBadge(p.g)}${esc(TR() ? p.tr : p.de)}${p.src ? `<div class="xs mut">${esc(p.src)}</div>` : ''}</div>`).join(''); }
+function verse(ref) { const v = Content.c.quran[ref] || Content.c2.quran[ref]; if (!v) return ''; return `<div class="q"><div class="ar">${esc(v.ar)}</div><div class="small">${esc(TR() ? v.tr : v.de)}</div><div class="xs mut">Koran ${esc(ref)}</div></div>`; }
+function viewCal() {
+  const today = nowP().date, evs = events(today, 400).slice(0, 14);
+  return `<div class="card"><div class="mut small">${t('Heute', 'Bugün')}</div><div style="font:700 20px Georgia">${esc(Hijri.label(today))}</div><div class="small">${esc(fmtDate(today, true))}</div></div>` +
+    evs.map((e, i) => { const days = D.diff(today, e.start); const when = days === 0 ? t('heute', 'bugün') : days < 0 ? t('läuft', 'devam ediyor') : t('in ', '') + days + t(' Tagen', ' gün sonra');
+      return `<div class="card" data-act="ev" data-i="${i}" style="cursor:pointer"><div class="row"><b class="sp">${esc(tx(e.info.name || { de: e.info.de, tr: e.info.tr }))}${e.night ? ' 🌙' : ''}</b><span class="small mut">${when}</span></div><div class="xs mut">${esc(fmtDate(e.start, true))} · ${e.hijriYear}</div></div>`; }).join('');
+}
+function eventDialog(e) {
+  const i = e.info; dlg(`<h3>${esc(TR() ? i.tr : i.de)}</h3><div class="small mut">${esc(fmtDate(e.start, true))}${e.night ? ' (' + t('Abend', 'akşam') + ')' : ''}</div><p class="small">${esc(TR() ? i.meaningTr : i.meaningDe)}</p>${practices(i.practices)}${(i.quran || []).map(verse).join('')}`);
+}
+function walk(v, depth = 0) {
+  if (v == null) return '';
+  if (typeof v === 'string') return `<div class="xs mut">${esc(v)}</div>`;
+  if (Array.isArray(v)) return v.map(x => Array.isArray(x) ? `<div class="small">${x.map(esc).join(' · ')}</div>` : walk(x, depth + 1)).join('');
+  if ('de' in v && 'tr' in v && Object.keys(v).length <= 2) return `<p class="small">${esc(tx(v))}</p>`;
+  let h = ''; const name = v.name || v.title; if (name) h += `<div><b>${v.icon ? esc(v.icon) + ' ' : ''}${esc(tx(name))}</b></div>`;
+  for (const k of Object.keys(v)) { if (['name', 'title', 'icon', 'id', 'pose', 'say'].includes(k) || typeof v[k] === 'number') continue; const x = v[k]; if (k === 'src') h += walk(x); else h += walk(x, depth + 1); }
+  return depth === 0 ? h : `<div style="margin:8px 0">${h}</div>`;
+}
+const LEARN = [['pillars', '🕌', 'Fünf Säulen', 'Beş şart'], ['kerahat', '⏳', 'Kerahat-Zeiten', 'Kerahat vakitleri'], ['haltung', '🧎', 'Haltung im Gebet', 'Namazda duruş'], ['yeme', '🍽', 'Essen und Trinken', 'Yeme içme'], ['saat', '🌅', 'Die fünf Gebetszeiten (Said Nursi)', 'Beş vakit (Said Nursi)'], ['gleichnis', '📖', 'Gebets-Gleichnis', 'Namaz Hikâyesi'], ['esma', '✨', '99 Namen', 'Esmâ-ül Hüsnâ']];
+function viewMore() {
+  const hub = [['learn', '🌙', 'Lernen', 'Öğren'], ['wissen', '📖', 'Wissen', 'Bilgi'], ['dua', '🤲', 'Duas', 'Dualar'], ['zekat', '💰', 'Zekat-Rechner', 'Zekât'], ['backup', '💾', 'Sicherungen', 'Yedekler'], ['set', '⚙️', 'Einstellungen', 'Ayarlar'], ['about', 'ℹ️', 'Über die Web-Version', 'Web sürümü hakkında']];
+  if (!sub) return { title: t('Mehr', 'Diğer'), html: hub.map(h => `<div class="card hub" data-act="sub" data-s="${h[0]}"><span class="e">${h[1]}</span><b>${t(h[2], h[3])}</b></div>`).join('') };
+  const back = `<button class="btn s o" data-act="sub" data-s="" style="margin-bottom:10px">← ${t('Zurück', 'Geri')}</button>`;
+  if (sub === 'learn') return { title: t('Lernen', 'Öğren'), html: back + LEARN.map(l => `<div class="card hub" data-act="sub" data-s="learn:${l[0]}"><span class="e">${l[1]}</span><b>${t(l[2], l[3])}</b></div>`).join('') };
+  if (sub.startsWith('learn:')) { const k = sub.slice(6), l = LEARN.find(x => x[0] === k); const d = Content.c2[k];
+    let body = k === 'pillars' ? `<div class="card q">${esc(tx(d.hadith.text))}<div class="xs mut">${esc(d.hadith.src)}</div></div>` + d.items.map(i => `<div class="card"><h3>${i.icon} ${esc(tx(i.name))}</h3><div class="small"><b>${esc(tx(i.short))}</b></div><div class="small">${esc(tx(i.text))}</div>${i.say ? `<div class="ar">${esc(i.say)}</div>` : ''}<div class="xs mut">${esc(i.src)}</div></div>`).join('')
+      : k === 'esma' ? `<div class="card">${walk({ hadith: d.hadith })}${verse(d.verse)}<div>${(d.names || []).map(n => `<div class="small">${n.map(esc).join(' – ')}</div>`).join('')}</div></div>`
+      : Array.isArray(d) ? d.map(x => `<div class="card">${walk(x)}</div>`).join('') : `<div class="card">${walk(d)}</div>`;
+    return { title: t(l[2], l[3]), html: `<button class="btn s o" data-act="sub" data-s="learn" style="margin-bottom:10px">← ${t('Zurück', 'Geri')}</button>` + body }; }
+  if (sub === 'wissen') { const c = Content.c; return { title: t('Wissen', 'Bilgi'), html: back +
+    c.knowledge.map(k => `<div class="card"><h3>${esc(tx(k))}</h3>${practices(k.items)}${(k.phases || []).map(p => `<details><summary>${esc(tx(p.name))}</summary>${practices(p.both)}${practices(Cfg.gender === 'f' ? p.female : p.male)}</details>`).join('')}${(k.quran || []).map(verse).join('')}</div>`).join('')
+    + `<div class="card"><h3>${t('Jede Woche', 'Her hafta')}</h3>${c.weekly.map(w => `<p class="small">${esc(tx(w.text || w))}<span class="xs mut"> ${esc(w.src)}</span></p>`).join('')}</div>` }; }
+  if (sub === 'dua') { const c = Content.c; return { title: t('Duas', 'Dualar'), html: back + `<h2>${t('Aus dem Koran', 'Kur\'an\'dan')}</h2>` + c.quranDuas.map(q => `<div class="card"><b>${esc(tx(q.title || q))}</b>${verse(q.ref)}</div>`).join('') + `<h2>${t('Aus dem Hadith', 'Hadisten')}</h2>` + c.hadithDuas.map(h => `<div class="card"><div class="ar">${esc(h.ar)}</div><div class="small mut"><i>${esc(h.tl)}</i></div><div class="small">${esc(tx(h.text || h))}</div><div class="xs mut">${esc(h.src)}</div></div>`).join('') }; }
+  if (sub === 'zekat') return { title: t('Zekat', 'Zekât'), html: back + zekatHtml() };
+  if (sub === 'backup') return { title: t('Sicherungen', 'Yedekler'), html: back + `<div class="card"><h3>${t('Sicherung', 'Yedek')}</h3><p class="small">${t('Speichert Kaza, Zikir und Einstellungen in einer Datei (gleiches Format wie die Android-App). Lege die Datei über „Sichern“ in iCloud Drive oder Dateien ab.', 'Kaza, zikir ve ayarları tek dosyada saklar (Android uygulamasıyla aynı biçim). Dosyayı „Yedekle“ ile iCloud Drive veya Dosyalar\'a kaydet.')}</p><div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn" data-act="bexp">${t('Sichern', 'Yedekle')}</button><button class="btn o" data-act="bimp">${t('Datei importieren', 'Dosyadan al')}</button><button class="btn o" data-act="bpaste">${t('Text einfügen', 'Metin yapıştır')}</button></div><input type="file" id="bfile" class="hide" accept=".json,application/json,text/plain,*/*"><div class="xs mut" style="margin-top:8px">${t('Letzte Sicherung', 'Son yedek')}: ${esc(Store.get('web_last_backup', t('noch nie', 'hiç')))}</div></div>` };
+  if (sub === 'set') { const sel = (cur, arr, act) => arr.map(a => `<button class="chip ${cur == a[0] ? 'on' : ''}" data-act="${act}" data-v="${a[0]}">${esc(a[1])}</button>`).join('');
+    return { title: t('Einstellungen', 'Ayarlar'), html: back + `<div class="card"><h3>${t('Darstellung', 'Görünüm')}</h3>${sel(Cfg.theme, [[0, t('Automatisch', 'Otomatik')], [1, t('Hell', 'Açık')], [2, t('Dunkel', 'Koyu')]], 'sTheme')}</div>
+    <div class="card"><h3>${t('Sprache', 'Dil')}</h3>${sel(Cfg.lang, [['DE', 'Deutsch'], ['TR', 'Türkçe']], 'sLang')}</div>
+    <div class="card"><h3>${t('Rechtsschule (İkindi)', 'Mezhep (ikindi)')}</h3>${sel(Cfg.asr, [[2, 'Hanefî (Asr-ı sânî)'], [1, 'Şâfiî / Mâlikî / Hanbelî']], 'sAsr')}</div>
+    <div class="card"><h3>${t('Berechnungsmethode', 'Hesaplama yöntemi')}</h3>${sel(Cfg.method, Calc.METHODS.map(m => [m, Calc.label(m, TR())]), 'sMethod')}</div>
+    <div class="card"><h3>${t('Geschlecht (Kaza-Rechner, Lebensphasen)', 'Cinsiyet (kaza, hayat evreleri)')}</h3>${sel(Cfg.gender, [['m', t('Mann', 'Erkek')], ['f', t('Frau', 'Kadın')]], 'sGender')}</div>` }; }
+  if (sub === 'about') return { title: t('Web-Version', 'Web sürümü'), html: back + `<div class="card"><p class="small">${t('Diese Web-Version enthält Gebetszeiten (eigene Berechnung), Kaza-Tracker, Zikir, Kalender, Wissen, Duas und Zekat. Nicht möglich im Browser: Benachrichtigungen zur Gebetszeit, Widgets und Diyanet-Tabellen. Alle Daten liegen nur auf diesem Gerät – mach regelmäßig eine Sicherung.', 'Bu web sürümünde vakitler, kaza, zikir, takvim, bilgi, dualar ve zekât var. Tarayıcıda yapılamayanlar: vakit bildirimleri, widget ve Diyanet cetvelleri. Veriler yalnız bu cihazdadır – düzenli yedek al.')}</p><p class="small mut">${t('Quellen: Diyanet, Buhârî, Müslim und weitere – siehe Angaben bei den Texten.', 'Kaynaklar: Diyanet, Buhârî, Müslim vb. – metinlerin altında.')}</p></div>` };
+  return { title: '', html: '' };
+}
+
+// ---------- Zekat (ohne PIN; wird nicht in die Sicherung aufgenommen) ----------
+const ZK = 'web_zekat';
+function zekatData() { try { return JSON.parse(localStorage.getItem(ZK) || '{}'); } catch (e) { return {}; } }
+function zekatHtml() {
+  const z = zekatData(), n = k => parseFloat(String(z[k] ?? '').replace(',', '.')) || 0;
+  const f = (k, l) => `<label>${l}</label><input data-z="${k}" inputmode="decimal" value="${esc(z[k] ?? '')}">`;
+  const gold = n('gp'), gross = n('cash') + n('bank') + n('gg') * gold + n('sg') * n('sp') + n('inv') + n('trade') + n('recv') + n('rent'), net = gross - n('debt'), nisab = 80.18 * gold, liable = gold > 0 && net >= nisab;
+  return `<div class="card"><p class="small mut">${t('Wird nur auf diesem Gerät gespeichert, nicht in der Sicherung. Nisab nach Diyanet/Hanefi: Wert von 80,18 g Gold; Zekat 2,5 %.', 'Yalnız bu cihazda saklanır, yedeğe girmez. Nisap: 80,18 g altın; zekât %2,5.')}</p>
+  ${f('gp', t('Goldpreis pro Gramm', 'Gram altın fiyatı'))}${f('sp', t('Silberpreis pro Gramm', 'Gram gümüş fiyatı'))}${f('cash', t('Bargeld', 'Nakit'))}${f('bank', t('Bankguthaben', 'Banka'))}${f('gg', t('Gold (Gramm)', 'Altın (gram)'))}${f('sg', t('Silber (Gramm)', 'Gümüş (gram)'))}${f('inv', t('Wertpapiere / Fonds', 'Menkul'))}${f('trade', t('Handelswaren', 'Ticaret malı'))}${f('recv', t('Forderungen', 'Alacaklar'))}${f('rent', t('Gespartes aus Miete', 'Kira birikimi'))}${f('debt', t('Schulden (Abzug)', 'Borçlar (düşülür)'))}</div>
+  <div class="card" id="zres"><div>${t('Vermögen netto', 'Net varlık')}: <b>${net.toFixed(2)}</b></div><div>Nisab: <b>${nisab.toFixed(2)}</b></div><div style="font:700 22px Georgia;margin-top:6px">${liable ? t('Zekat fällig: ', 'Zekât: ') + (net / 40).toFixed(2) : t('Kein Zekat fällig (unter Nisab oder Goldpreis fehlt)', 'Zekât yok (nisap altında veya altın fiyatı yok)')}</div></div>`;
+}
+
+// ---------- Sicherung ----------
+async function exportBackup() {
+  const json = Store.exportJson(), name = 'ibadet-sicherung-' + D.str(nowP().date) + '.json', file = new File([json], name, { type: 'application/json' });
+  Store.set('web_last_backup', new Date().toLocaleString(TR() ? 'tr' : 'de'));
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); render(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); render();
+}
+function doImport(txt) { const n = Store.importJson(txt); dlg(n < 0 ? t('Ungültige Datei.', 'Geçersiz dosya.') : `${n} ${t('Werte übernommen.', 'değer alındı.')}`); if (n >= 0) { shell(); } }
+
+// ---------- Ereignisse ----------
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.z; if (k) { const z = zekatData(); z[k] = e.target.value; localStorage.setItem(ZK, JSON.stringify(z)); const r = $('#zres'); if (r) { const tmp = document.createElement('div'); tmp.innerHTML = zekatHtml(); r.innerHTML = tmp.querySelector('#zres').innerHTML; } } });
+document.addEventListener('change', e => { if (e.target.id === 'bfile' && e.target.files[0]) { const fr = new FileReader(); fr.onload = () => doImport(String(fr.result)); fr.readAsText(e.target.files[0]); } });
+document.addEventListener('click', e => {
+  const nb = e.target.closest('[data-tab]'); if (nb) { tab = +nb.dataset.tab; sub = ''; shell(); return; }
+  const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act, id = +el.dataset.id, v = el.dataset.v;
+  switch (a) {
+    case 'prev': off--; render(); break; case 'next': off++; render(); break; case 'today': e.stopPropagation(); off = 0; render(); break;
+    case 'cal': tab = 3; shell(); break; case 'places': placesDialog(); break;
+    case 'month': { const b = $('#monthBox'); b.innerHTML = b.innerHTML ? '' : monthTable(D.add(nowP().date, off)); break; }
+    case 'kdone': Kaza.markDone(el.dataset.t); render(); break; case 'kundo': Kaza.undo(el.dataset.t); render(); break;
+    case 'kadd': kazaAdd(); break; case 'kinit': kazaInit(); break; case 'kcalc': kazaCalc(); break; case 'knote': kazaNote(); break;
+    case 'zsel': zSel = id; render(); break; case 'zinc': { const r = Zikir.inc(id); if (r && navigator.vibrate) navigator.vibrate(120); render(); break; }
+    case 'zreset': Zikir.reset(id); render(); break; case 'znew': zikirForm(null); break; case 'zedit': zikirForm(Zikir.list().find(z => z.id === id)); break;
+    case 'zdel': if (confirm(t('Diesen Zikir löschen?', 'Bu zikir silinsin mi?'))) { Zikir.del(id); zSel = null; render(); } break;
+    case 'ev': eventDialog(events(nowP().date, 400).slice(0, 14)[+el.dataset.i]); break;
+    case 'sub': sub = el.dataset.s; render(); $('#main').scrollTop = 0; break;
+    case 'sTheme': Cfg.setTheme(+v); applyTheme(); render(); break; case 'sLang': Cfg.setLang(v); shell(); break; case 'sAsr': Cfg.setAsr(+v); render(); break;
+    case 'sMethod': Cfg.setMethod(v); render(); break; case 'sGender': Cfg.setGender(v); render(); break;
+    case 'bexp': exportBackup(); break; case 'bimp': $('#bfile').click(); break; case 'bpaste': ask(t('Sicherungs-Text einfügen', 'Yedek metni'), [{ id: 'x', label: 'JSON', type: 'area' }], v2 => doImport(v2.x)); break;
+  }
+});
+$('#bTheme').onclick = () => { const dark = document.documentElement.classList.contains('dark'); Cfg.setTheme(dark ? 1 : 2); applyTheme(); render(); };
+$('#bLang').onclick = () => { Cfg.setLang(Cfg.lang === 'DE' ? 'TR' : 'DE'); shell(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+
+// ---------- Start ----------
+(async () => {
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  await loadContent(); shell();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
