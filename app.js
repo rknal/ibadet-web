@@ -66,12 +66,37 @@ function viewTimes() {
   return `<div class="hero"><div class="cdl" data-act="places"><span id="cdl"></span></div><div class="cd" id="cd">--:--:--</div></div>
   <div class="nav"><button data-act="prev">◀</button><div class="d" data-act="cal"><div style="${off ? 'color:var(--pri);font-weight:600' : ''}">${esc(dateTxt)}</div>${off ? `<div class="xs" style="color:var(--pri)" data-act="today">${t('Zurück zu heute', 'Bugüne dön')}</div>` : ''}</div><button data-act="next">▶</button></div>
   <div class="times" id="tms">${list.map((v, i) => `<div><div class="n" data-i="${i}">${NAMES[i][1]}</div><div class="v" data-i="${i}">${Calc.hm(v)}</div></div>`).join('')}</div>
-  <canvas class="sky" id="sky" width="720" height="340"></canvas><div id="kbox"></div>
+  <canvas class="sky" id="sky" width="720" height="340"></canvas><div class="xs mut" id="wxl" style="text-align:center"></div><div id="kbox"></div>${chkCard(today)}
   <div class="row" style="margin:6px 0"><button class="btn o" data-act="month">${t('Gebetszeiten ganzer Monat', 'Aylık namaz vakitleri')}</button></div><div id="monthBox"></div>
   ${quoteCard(today)}
-  <div class="card"><h3>${t('Zusätzliche Gebete des Propheten ﷺ', 'Peygamberimizin ﷺ nafile namazları')}</h3><div class="small mut">${t('Siehe Mehr → Wissen (Kaza-Regeln, Sünnet-Gebete).', 'Bkz. Diğer → Bilgi.')}</div></div>
+  ${sunnahCard(tt)}
   <div class="small mut" style="margin-top:14px">● ${t('berechnet', 'hesaplanmış')} · ${esc(Calc.label(Calc.resolve(Cfg.method, place.cc, place.lat), TR()))}</div>
   <div class="xs mut">${t('Die Web-Version rechnet die Zeiten selbst (ohne Diyanet-Tabellen, ohne Benachrichtigungen und Widgets).', 'Web sürümü vakitleri kendi hesaplar (Diyanet cetveli, bildirim ve widget yoktur).')}</div>`;
+}
+let chkOpen = false, sunOpen = false;
+function chkBody(id, date) {
+  const c = Content.chk[id], key = Chk.key(id, date), done = Chk.done(key), cnt = Chk.counts(key), last = Chk.lastKey(id, date), tr = TR();
+  let h = `<div class="chk" data-cid="${id}" data-cdate="${D.str(date)}">`;
+  if (last && Store.has(last)) { const ld = Chk.done(last); h += `<div class="box inf small">📜 ${t('Letztes Jahr: ', 'Geçen yıl: ')}${ld.size}/${c.items.length}</div>`; }
+  h += `<div class="bar" style="margin-bottom:6px"><i style="width:${Math.round(done.size * 100 / c.items.length)}%"></i></div>`;
+  c.items.forEach((it, i) => { const n = cnt[i] || 0;
+    h += `<div class="row" style="align-items:flex-start;margin:8px 0"><input type="checkbox" data-act="chkTog" data-i="${i}" ${done.has(String(i)) ? 'checked' : ''} style="width:22px;height:22px;margin-top:2px"><div class="sp"><div class="small">${esc(tr ? it.tr : it.de)}</div>${it.src ? `<div class="xs mut">${esc(it.src)}</div>` : ''}
+    ${it.count > 0 ? `<div class="row" style="margin-top:4px"><button class="btn s o" data-act="chkDec" data-i="${i}">−</button><b>${n} / ${it.count}</b><button class="btn s" data-act="chkInc" data-i="${i}">+1</button>${it.count >= 33 ? `<button class="btn s o" data-act="chk10" data-i="${i}">+10</button>` : ''}</div>` : ''}</div></div>`; });
+  const note = tr ? c.noteTr : c.noteDe; if (note) h += `<div class="xs mut" style="margin-top:6px">ℹ️ ${esc(note)}</div>`;
+  return h + `<div class="xs mut" style="margin-top:6px">${c.daily ? t('Haken gelten für heute.', 'İşaretler bugün için.') : t('Haken und Zähler werden gespeichert – nächstes Jahr siehst du hier, was du an diesem Tag geschafft hast.', 'İşaretler kaydedilir – gelecek yıl bu günde neler yaptığını görürsün.')}</div></div>`;
+}
+function chkCard(today) {
+  const n = nowP(), id = checklistId(n.date, n.sec / 60, Cfg.times(n.date)); if (!id) return '';
+  const c = Content.chk[id];
+  return `<div class="card"><div class="row" data-act="chkOpen" style="cursor:pointer"><h3 class="sp" style="margin:0">📋 ${esc(TR() ? c.titleTr : c.titleDe)} – ${t('Checkliste', 'Kontrol listesi')}</h3><span>${chkOpen ? '▾' : '▸'}</span></div>${chkOpen ? chkBody(id, n.date) : `<div class="small mut">${t('Gebet, Dua, Zikir – zum Abhaken.', 'Namaz, dua, zikir – işaretlemek için.')}</div>`}</div>`;
+}
+function winStr(s, tt) { return s.win.map(w => Calc.hm(tt[w[0]] + w[1])).join(s.sep); }
+function sunnahCard(tt) {
+  const tr = TR(), S = Content.sun;
+  return `<div class="card"><div class="row" data-act="sunOpen" style="cursor:pointer"><h3 class="sp" style="margin:0">🕰 ${t('Zusätzliche Gebete des Propheten ﷺ', 'Peygamberimizin ﷺ nafile namazları')}</h3><span>${sunOpen ? '▾' : '▸'}</span></div>
+  ${sunOpen ? S.list.map(s => `<div class="row" style="align-items:flex-start;border-top:1px solid var(--line);padding:8px 0"><div style="width:92px;color:var(--pri);font-weight:600" class="small">${esc(winStr(s, tt))}</div><div class="sp"><b>${esc(tr ? s.titleTr : s.titleDe)}</b><div class="small">${esc(tr ? s.bodyTr : s.bodyDe)}</div><div class="xs mut">${esc(s.src)}</div></div></div>`).join('')
+    + `<div style="border-top:1px solid var(--line);padding-top:8px"><b>${t('Jederzeit (außer Kerahat)', 'Her zaman (kerahat hariç)')}</b>${S.anytime.map(s => `<div class="small" style="margin-top:4px">• ${esc(tr ? s.titleTr : s.titleDe)}: ${esc(tr ? s.bodyTr : s.bodyDe)}<div class="xs mut">${esc(s.src)}</div></div>`).join('')}</div><div class="xs mut" style="margin-top:8px">${t('Müekked = der Prophet ﷺ ließ sie (fast) nie aus; gayr-i müekked = er betete sie manchmal. Rekat-Zahlen nach Hanefi/Diyanet.', 'Müekked = Peygamberimiz ﷺ (neredeyse) hiç terk etmedi; gayr-i müekked = bazen kıldı. Rekâtlar Hanefî/Diyanet\'e göre.')}</div>`
+    : `<div class="small mut">${t('Von Teheccüd bis Vitir: wann, wie viele Rekat, mit Belegen.', 'Teheccüdden vitre: ne zaman, kaç rekât, delilleriyle.')}</div>`}</div>`;
 }
 function quoteCard(date) {
   const q = dailyQuote(date);
@@ -101,8 +126,10 @@ function mountTimes() {
     if (!tick.sky || s % 30 === 0) { tick.sky = 1; drawSky(tt, n.sec / 60); }
   };
   tick(); timers.push(setInterval(tick, 1000));
+  loadWeather(Cfg.place()).then(d => { if (d) { const el = $('#wxl'); if (el) el.textContent = ''; drawSky(Cfg.times(nowP().date), nowP().sec / 60); } });
 }
 function drawSky(tt, min) {
+  const w = WX.data;
   const c = $('#sky'); if (!c) return; const g = c.getContext('2d'), W = c.width, H = c.height;
   const up = min >= tt.gunes && min <= tt.aksam, dusk = min > tt.aksam && min < tt.yatsi, dawn = min >= tt.imsak && min < tt.gunes;
   const dayF = up ? 1 : dusk ? 1 - (min - tt.aksam) / (tt.yatsi - tt.aksam) : dawn ? (min - tt.imsak) / (tt.gunes - tt.imsak) : 0;
@@ -119,6 +146,15 @@ function drawSky(tt, min) {
   g.fillRect(mx + 52, my - 92, 9, 92); g.beginPath(); g.moveTo(mx + 50, my - 92); g.lineTo(mx + 56.5, my - 112); g.lineTo(mx + 63, my - 92); g.fill();
   const lit = !(dayF > .5); g.fillStyle = lit ? '#ffd36b' : '#7aa4c0'; for (const dx of [-30, -8, 14]) g.fillRect(mx + dx, my - 26, 10, 16);
   g.fillStyle = '#e6c575'; g.fillRect(mx - 1, my - 70, 2, 8);
+  if (w) {
+    const k = w.kind, cl = ['clear', 'fair'].includes(k) ? (k === 'fair' ? 0.25 : 0) : k === 'partly' ? 0.5 : 1, n = Math.round(cl * 7), sh = dayF > .5 ? [250, 250, 252] : [70, 80, 100];
+    for (let i = 0; i < n; i++) { const cx = (i * 163 + 40) % W, cy = 40 + (i * 47) % 90, a = (k === 'cloudy' || k === 'rain' || k === 'heavyrain' || k === 'thunder') ? 0.85 : 0.7; g.fillStyle = `rgba(${sh},${a})`;
+      [[0, 0, 26], [28, 6, 20], [-26, 8, 18], [10, -10, 20]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(cx + dx, cy + dy, r, 0, 7); g.fill(); }); }
+    if (/rain|sleet|thunder/.test(k)) { g.strokeStyle = 'rgba(190,210,235,.8)'; g.lineWidth = 1.5; const cnt = k === 'heavyrain' ? 90 : k === 'lightrain' ? 30 : 55, ph = (Date.now() / 20) % 40; for (let i = 0; i < cnt; i++) { const x = (i * 71) % W, y = ((i * 37) % H + ph * 3) % (hz); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 4, y + 12); g.stroke(); } }
+    if (/snow|sleet/.test(k)) { g.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { g.beginPath(); g.arc((i * 59) % W, ((i * 31) % H + (Date.now() / 40)) % hz, 2.2, 0, 7); g.fill(); } }
+    if (k === 'fog') { g.fillStyle = 'rgba(220,225,230,.55)'; g.fillRect(0, hz - 70, W, 110); }
+    if (w.temp != null) { const tx2 = Math.round(w.temp) + '°C · ' + (WX_TXT[k][TR() ? 1 : 0]); g.font = 'bold 20px sans-serif'; const bw = g.measureText(tx2).width + 24; g.fillStyle = 'rgba(15,20,35,.6)'; g.beginPath(); g.roundRect ? g.roundRect(10, 10, bw, 34, 16) : g.rect(10, 10, bw, 34); g.fill(); g.fillStyle = '#fff'; g.fillText(tx2, 22, 34); }
+  }
 }
 function monthTable(sel) {
   const place = Cfg.place(), y = sel.getUTCFullYear(), mo = sel.getUTCMonth(), n = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(), today = D.str(nowP().date);
@@ -216,7 +252,7 @@ function viewCal() {
       return `<div class="card" data-act="ev" data-i="${i}" style="cursor:pointer"><div class="row"><b class="sp">${esc(tx(e.info.name || { de: e.info.de, tr: e.info.tr }))}${e.night ? ' 🌙' : ''}</b><span class="small mut">${when}</span></div><div class="xs mut">${esc(fmtDate(e.start, true))} · ${e.hijriYear}</div></div>`; }).join('');
 }
 function eventDialog(e) {
-  const i = e.info; dlg(`<h3>${esc(TR() ? i.tr : i.de)}</h3><div class="small mut">${esc(fmtDate(e.start, true))}${e.night ? ' (' + t('Abend', 'akşam') + ')' : ''}</div><p class="small">${esc(TR() ? i.meaningTr : i.meaningDe)}</p>${practices(i.practices)}${(i.quran || []).map(verse).join('')}`);
+  const i = e.info; dlg(`<h3>${esc(TR() ? i.tr : i.de)}</h3><div class="small mut">${esc(fmtDate(e.start, true))}${e.night ? ' (' + t('Abend', 'akşam') + ')' : ''}</div><p class="small">${esc(TR() ? i.meaningTr : i.meaningDe)}</p>${practices(i.practices)}${(i.quran || []).map(verse).join('')}${Content.chk[i.id] ? `<h3 style="margin-top:12px">📋 ${t('Checkliste', 'Kontrol listesi')}</h3>${chkBody(i.id, e.night ? D.add(e.start, 1) : e.start)}` : ''}`);
 }
 function walk(v, depth = 0) {
   if (v == null) return '';
@@ -282,6 +318,13 @@ document.addEventListener('click', e => {
   const nb = e.target.closest('[data-tab]'); if (nb) { tab = +nb.dataset.tab; sub = ''; shell(); return; }
   const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act, id = +el.dataset.id, v = el.dataset.v;
   switch (a) {
+    case 'chkOpen': chkOpen = !chkOpen; render(); break; case 'sunOpen': sunOpen = !sunOpen; render(); break;
+    case 'chkTog': case 'chkInc': case 'chkDec': case 'chk10': {
+      const box = el.closest('.chk'), cid = box.dataset.cid, date = D.parse(box.dataset.cdate), k = Chk.key(cid, date), done = Chk.done(k), cnt = Chk.counts(k), i = el.dataset.i, it = Content.chk[cid].items[+i], n = cnt[i] || 0;
+      if (a === 'chkTog') { done.has(i) ? done.delete(i) : done.add(i); }
+      else if (a === 'chkDec') cnt[i] = Math.max(0, n - 1);
+      else { const add = a === 'chk10' ? 10 : 1; cnt[i] = n + add; Store.set('zikir_last', Date.now(), 'l'); if (cnt[i] >= it.count) done.add(i); }
+      Chk.save(k, done, cnt); const tmp = document.createElement('div'); tmp.innerHTML = chkBody(cid, date); box.replaceWith(tmp.firstChild); break; }
     case 'prev': off--; render(); break; case 'next': off++; render(); break; case 'today': e.stopPropagation(); off = 0; render(); break;
     case 'cal': tab = 3; shell(); break; case 'places': placesDialog(); break;
     case 'month': { const b = $('#monthBox'); b.innerHTML = b.innerHTML ? '' : monthTable(D.add(nowP().date, off)); break; }

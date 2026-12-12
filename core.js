@@ -132,10 +132,10 @@ const Cfg = {
 };
 
 // ---------- Inhalte ----------
-const Content = { c: null, c2: null, k2: null, quotes: [] };
+const Content = { c: null, c2: null, k2: null, quotes: [], chk: {}, sun: { list: [], anytime: [] } };
 async function loadContent() {
   const j = async f => (await fetch('data/' + f)).json();
-  [Content.c, Content.c2, Content.k2, Content.quotes] = await Promise.all([j('content.json'), j('content2.json'), j('kaza2.json'), j('quotes.json')]);
+  [Content.c, Content.c2, Content.k2, Content.quotes, Content.chk, Content.sun] = await Promise.all([j('content.json'), j('content2.json'), j('kaza2.json'), j('quotes.json'), j('checklists.json'), j('sunnah.json')]);
 }
 
 // Religiöse Tage berechnen (Port von HijriCalendar.events)
@@ -265,4 +265,44 @@ function dailyQuote(date) {
   const pool = Content.quotes.map(q => ({ de: q.de, tr: q.tr, src: q.src }));
   Object.keys(Content.c.quran).sort().forEach(ref => { const v = Content.c.quran[ref]; if (v.de && v.tr) pool.push({ ar: v.ar, de: v.de, tr: v.tr, src: 'Koran ' + ref }); });
   const e = Math.floor(date.getTime() / 86400000); return pool[((e % pool.length) + pool.length) % pool.length];
+}
+
+// ---------- Checklisten der Feiertage ----------
+function checklistId(date, min, tt) {
+  const [hd, hm] = Hijri.of(date), kn = hm === 9 ? (min < tt.imsak ? hd : hd + 1) : 0;
+  if (hm === 9 && kn >= 21) return 'kadir';
+  if (hm === 9) return 'ramazan';
+  for (const e of events(D.add(date, -2), 6)) {
+    const id = e.info.id; if (!Content.chk[id] || id === 'kadir' || id === 'ramazan') continue;
+    const dd = D.diff(e.start, date), len = e.info.len || 1;
+    if (e.night) { if (dd === 0 && min >= tt.aksam - 90) return id; if (dd === 1) return id; }
+    else if (dd >= 0 && dd < len) return id;
+  }
+  if (hm === 7 || hm === 8) return 'ucaylar';
+  if (D.dow(date) === 5) return 'cuma';
+  return null;
+}
+const Chk = {
+  key(id, date) { const c = Content.chk[id]; return c && c.daily ? 'chk_' + id + '_' + D.str(date) : 'chk_' + id + '_' + Hijri.of(date)[2]; },
+  lastKey(id, date) { const c = Content.chk[id]; return c && !c.daily ? 'chk_' + id + '_' + (Hijri.of(date)[2] - 1) : null; },
+  done: k => new Set(Store.get(k, [])), counts(k) { try { return JSON.parse(Store.get(k + '_n', '{}')); } catch (e) { return {}; } },
+  save(k, done, counts) { Store.set(k, [...done], 'S'); Store.set(k + '_n', JSON.stringify(counts), 's'); }
+};
+// ---------- Wetter (Open-Meteo, ohne Schlüssel) ----------
+const WX = { data: null, key: '' };
+function wxKind(code) {
+  if (code === 0) return 'clear'; if (code === 1) return 'fair'; if (code === 2) return 'partly'; if (code === 3) return 'cloudy';
+  if (code === 45 || code === 48) return 'fog'; if ([51, 53, 61, 80].includes(code)) return 'lightrain'; if ([55, 63, 81].includes(code)) return 'rain'; if ([65, 82].includes(code)) return 'heavyrain';
+  if ([56, 57, 66, 67].includes(code)) return 'sleet'; if ([71, 73, 75, 77, 85, 86].includes(code)) return 'snow'; if (code >= 95) return 'thunder'; return 'partly';
+}
+const WX_TXT = { clear: ['klar', 'açık'], fair: ['heiter', 'az bulutlu'], partly: ['wolkig', 'parçalı bulutlu'], cloudy: ['bedeckt', 'kapalı'], fog: ['Nebel', 'sisli'], lightrain: ['leichter Regen', 'hafif yağmur'], rain: ['Regen', 'yağmur'], heavyrain: ['starker Regen', 'şiddetli yağmur'], sleet: ['Schneeregen', 'karla karışık yağmur'], snow: ['Schnee', 'kar'], thunder: ['Gewitter', 'gök gürültülü'] };
+async function loadWeather(place) {
+  const key = place.lat.toFixed(2) + ',' + place.lng.toFixed(2), now = Date.now();
+  if (WX.data && WX.key === key && now - WX.data.at < 1800000) return WX.data;
+  try { const c = JSON.parse(localStorage.getItem('web_wx') || 'null'); if (c && c.key === key && now - c.at < 1800000) { WX.data = c; WX.key = key; return c; } } catch (e) {}
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat.toFixed(4)}&longitude=${place.lng.toFixed(4)}&current=temperature_2m,cloud_cover,precipitation,weather_code,wind_speed_10m&wind_speed_unit=ms`);
+    const j = (await r.json()).current; const d = { key, at: now, kind: wxKind(j.weather_code), cloud: j.cloud_cover / 100, temp: j.temperature_2m, wind: j.wind_speed_10m, precip: j.precipitation };
+    WX.data = d; WX.key = key; localStorage.setItem('web_wx', JSON.stringify(d)); return d;
+  } catch (e) { return WX.data; }
 }
