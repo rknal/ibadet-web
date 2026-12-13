@@ -936,6 +936,98 @@
    ]
   },
   {
+   "id": "bayram_ablauf",
+   "de": "Bayram-Gebet: Ablauf bis zur Hutbe",
+   "tr": "Bayram namazı: hutbeye kadar akış",
+   "items": [
+    {
+     "g": "sunnet",
+     "de": "Vorher (Sünnet): Ghusl, Zähne putzen (Misvak), schönste saubere Kleidung, Duft, früh zum Gebetsort gehen, möglichst auf einem anderen Weg zurückkehren.",
+     "tr": "Öncesi (sünnet): gusül, misvak, en güzel temiz elbise, güzel koku, erken gitmek, dönüşte mümkünse başka yoldan gelmek.",
+     "src": "Diyanet İlmihal"
+    },
+    {
+     "g": "sunnet",
+     "de": "Ramazan-Bayram: Vor dem Gebet etwas essen (z. B. Datteln), Sadaka-i Fıtr vor dem Gebet geben, Tekbir leise auf dem Weg. Kurban-Bayram: Man isst erst nach dem Gebet, Tekbir laut auf dem Weg.",
+     "tr": "Ramazan Bayramı: namazdan önce bir şey yemek (hurma gibi), fitre namazdan önce vermek, yolda tekbiri gizlice getirmek. Kurban Bayramı: namazdan sonra yemek, yolda tekbiri sesli getirmek.",
+     "src": "Diyanet İlmihal; İslam ve İhsan"
+    },
+    {
+     "g": "vacip",
+     "de": "Zeit: Nach Sonnenaufgang, sobald die Kerahat-Zeit vorbei ist (ca. 45 Min. nach Güneş), bis kurz vor Zenit. Kein Ezan, keine Kamet. Nur in der Gemeinde, nicht allein.",
+     "tr": "Vakit: güneş doğup kerahat vakti çıktıktan sonra (güneşten yaklaşık 45 dk sonra) zevale kadar. Ezan ve kamet yoktur. Cemaatle kılınır, tek başına kılınmaz.",
+     "src": "Diyanet; Türkiye Gazetesi"
+    },
+    {
+     "g": "farz",
+     "de": "Niyet: „Niyet ettim Allah rızası için Ramazan (bzw. Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
+     "tr": "Niyet: „Niyet ettim Allah rızası için Ramazan (veya Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
+     "src": "Diyanet"
+    },
+    {
+     "g": "vacip",
+     "de": "1. Rekat: Tekbir-i İftitah, Subhâneke, dann 3 zusätzliche Tekbire (Zevâid): bei jedem Hände heben und wieder lösen, nach dem dritten falten. Dann Euzü/Besmele, Fâtiha, Sure, Rükû und Sedschde wie gewohnt.",
+     "tr": "1. rekât: iftitah tekbiri, sübhaneke, sonra 3 zevâid tekbir: her birinde eller kaldırılıp salınır, üçüncüden sonra bağlanır. Sonra eûzü-besmele, Fâtiha, sure, rükû ve secdeler.",
+     "src": "Diyanet; TDV İslâm Ansiklopedisi"
+    },
+    {
+     "g": "vacip",
+     "de": "2. Rekat (Hanefi): Fâtiha, Sure, dann 3 Zevâid-Tekbire (Hände heben und lösen), danach ein 4. Tekbir ohne Hände heben zum Rükû. Sedschde, Tahiyyât, Salavat, Selam.",
+     "tr": "2. rekât (Hanefî): Fâtiha, sure, sonra 3 zevâid tekbir (eller kaldırılıp salınır), ardından el kaldırmadan 4. tekbirle rükûya gidilir. Secdeler, tahiyyat, salavat, selam.",
+     "src": "Diyanet; TDV İslâm Ansiklopedisi"
+    },
+    {
+     "g": "sunnet",
+     "de": "Hutbe: Sie folgt dem Gebet (anders als bei Cuma). Zwei Teile, Sitzen dazwischen, mit Tekbir eingeleitet; sie anzuhören ist Sünnet. Danach Dua und Bayram-Gratulation.",
+     "tr": "Hutbe: namazdan sonra okunur (Cuma’nın aksine). İki bölüm, arada oturulur, tekbirle başlar; dinlemek sünnettir. Sonra dua ve bayramlaşma.",
+     "src": "Diyanet; Bayram namazı"
+    },
+    {
+     "g": "mubah",
+     "de": "Die Einzelheiten (z. B. Tekbir-Anzahl der Schulen) unterscheiden sich; Şafi’i betet 7 und 5 Tekbire. Hier steht die Hanefi-Praxis. Im Zweifel dem Imam folgen.",
+     "tr": "Mezheplere göre tekbir sayısı değişir; Şâfiî 7 ve 5 tekbir getirir. Burada Hanefî uygulama yazılıdır. Tereddütte imama uyulur.",
+     "src": "Mezhep farkı"
+    }
+   ]
+  },
+  {
+   "id": "kerahat_tabelle",
+   "de": "Kerahat-Zeiten: Tabelle",
+   "tr": "Kerahat vakitleri: tablo",
+   "items": [
+    {
+     "g": "farz",
+     "de": "ROT – Sonnenaufgang (Güneş) bis ca. 45 Min. danach: Kein Nafile, kein Kaza, keine Tilawet-Sedschde, kein Cenaze-Gebet (wenn schon bereit). Sabah-Farz ist vorbei, wenn die Sonne aufgeht.",
+     "tr": "KIRMIZI – Güneş doğuşundan yaklaşık 45 dk sonrasına: nafile, kaza, tilavet secdesi yok; cenaze namazı da (önceden hazırsa) kılınmaz. Güneş doğarsa sabah farzı geçer.",
+     "src": "Müslim 831; Diyanet İlmihal"
+    },
+    {
+     "g": "farz",
+     "de": "ROT – Zenit (kurz vor Öğle, ca. 10–15 Min.): Kein Nafile, kein Kaza. Cuma-Gebet ist erlaubt.",
+     "tr": "KIRMIZI – Zeval (öğleden önce yaklaşık 10–15 dk): nafile, kaza yok. Cuma namazı caizdir.",
+     "src": "Diyanet İlmihal"
+    },
+    {
+     "g": "farz",
+     "de": "ROT – Vor Sonnenuntergang (ca. 45 Min. bis Akşam): Kein Nafile, kein Kaza; nur das Asr-Farz vom selben Tag darf noch gebetet werden.",
+     "tr": "KIRMIZI – Batıştan önce (akşama yaklaşık 45 dk): nafile, kaza yok; yalnız o günün ikindi farzı kılınabilir.",
+     "src": "Diyanet İlmihal"
+    },
+    {
+     "g": "mustehab",
+     "de": "ORANGE – Nach dem Sabah-Gebet bis Güneş und nach dem İkindi-Gebet bis Akşam: Kein Nafile. Kaza-Gebete und Farz sind erlaubt.",
+     "tr": "TURUNCU – Sabah namazından güneşe, ikindi namazından akşama kadar: nafile kılınmaz. Kaza ve farz kılınabilir.",
+     "src": "Diyanet İlmihal"
+    },
+    {
+     "g": "mubah",
+     "de": "Praktisch: Die App zeigt die Zeiten für deinen Ort farbig (rot/orange) auf der Gebetszeiten-Seite. Quellen nennen leicht unterschiedliche Minuten.",
+     "tr": "Pratik: uygulama vakit sayfasında kerahat zamanlarını konumuna göre renkli gösterir (kırmızı/turuncu). Kaynaklarda dakikalar biraz farklıdır.",
+     "src": "App"
+    }
+   ]
+  },
+  {
    "id": "zekat",
    "de": "Zekat-Grundlagen",
    "tr": "Zekât Esasları",

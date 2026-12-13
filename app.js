@@ -291,14 +291,14 @@ function viewMore() {
   return { title: '', html: '' };
 }
 
-// ---------- Zekat (ohne PIN; wird nicht in die Sicherung aufgenommen) ----------
+// ---------- Zekat (ohne PIN; in der Sicherung enthalten) ----------
 const ZK = 'web_zekat';
-function zekatData() { try { return JSON.parse(localStorage.getItem(ZK) || '{}'); } catch (e) { return {}; } }
+function zekatData() { try { const o = localStorage.getItem(ZK); if (o && !Store.has(ZK)) { Store.set(ZK, o, 's'); } return JSON.parse(Store.get(ZK, '{}')); } catch (e) { return {}; } }
 function zekatHtml() {
   const z = zekatData(), n = k => parseFloat(String(z[k] ?? '').replace(',', '.')) || 0;
   const f = (k, l) => `<label>${l}</label><input data-z="${k}" inputmode="decimal" value="${esc(z[k] ?? '')}">`;
   const gold = n('gp'), gross = n('cash') + n('bank') + n('gg') * gold + n('sg') * n('sp') + n('inv') + n('trade') + n('recv') + n('rent'), net = gross - n('debt'), nisab = 80.18 * gold, liable = gold > 0 && net >= nisab;
-  return `<div class="card"><p class="small mut">${t('Wird nur auf diesem Gerät gespeichert, nicht in der Sicherung. Nisab nach Diyanet/Hanefi: Wert von 80,18 g Gold; Zekat 2,5 %.', 'Yalnız bu cihazda saklanır, yedeğe girmez. Nisap: 80,18 g altın; zekât %2,5.')}</p>
+  return `<div class="card"><p class="small mut">${t('Wird auf diesem Gerät gespeichert und in der Sicherung mitgesichert (Datei sicher aufbewahren). Nisab nach Diyanet/Hanefi: Wert von 80,18 g Gold; Zekat 2,5 %.', 'Bu cihazda saklanır ve yedeğe dahildir (dosyayı güvende tut). Nisap: 80,18 g altın; zekât %2,5.')}</p>
   ${f('gp', t('Goldpreis pro Gramm', 'Gram altın fiyatı'))}${f('sp', t('Silberpreis pro Gramm', 'Gram gümüş fiyatı'))}${f('cash', t('Bargeld', 'Nakit'))}${f('bank', t('Bankguthaben', 'Banka'))}${f('gg', t('Gold (Gramm)', 'Altın (gram)'))}${f('sg', t('Silber (Gramm)', 'Gümüş (gram)'))}${f('inv', t('Wertpapiere / Fonds', 'Menkul'))}${f('trade', t('Handelswaren', 'Ticaret malı'))}${f('recv', t('Forderungen', 'Alacaklar'))}${f('rent', t('Gespartes aus Miete', 'Kira birikimi'))}${f('debt', t('Schulden (Abzug)', 'Borçlar (düşülür)'))}</div>
   <div class="card" id="zres"><div>${t('Vermögen netto', 'Net varlık')}: <b>${net.toFixed(2)}</b></div><div>Nisab: <b>${nisab.toFixed(2)}</b></div><div style="font:700 22px Georgia;margin-top:6px">${liable ? t('Zekat fällig: ', 'Zekât: ') + (net / 40).toFixed(2) : t('Kein Zekat fällig (unter Nisab oder Goldpreis fehlt)', 'Zekât yok (nisap altında veya altın fiyatı yok)')}</div></div>`;
 }
@@ -313,7 +313,7 @@ async function exportBackup() {
 function doImport(txt) { const n = Store.importJson(txt); dlg(n < 0 ? t('Ungültige Datei.', 'Geçersiz dosya.') : `${n} ${t('Werte übernommen.', 'değer alındı.')}`); if (n >= 0) { shell(); } }
 
 // ---------- Ereignisse ----------
-document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.z; if (k) { const z = zekatData(); z[k] = e.target.value; localStorage.setItem(ZK, JSON.stringify(z)); const r = $('#zres'); if (r) { const tmp = document.createElement('div'); tmp.innerHTML = zekatHtml(); r.innerHTML = tmp.querySelector('#zres').innerHTML; } } });
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.z; if (k) { const z = zekatData(); z[k] = e.target.value; Store.set(ZK, JSON.stringify(z), 's'); const r = $('#zres'); if (r) { const tmp = document.createElement('div'); tmp.innerHTML = zekatHtml(); r.innerHTML = tmp.querySelector('#zres').innerHTML; } } });
 document.addEventListener('change', e => { if (e.target.id === 'bfile' && e.target.files[0]) { const fr = new FileReader(); fr.onload = () => doImport(String(fr.result)); fr.readAsText(e.target.files[0]); } });
 document.addEventListener('click', e => {
   const nb = e.target.closest('[data-tab]'); if (nb) { tab = +nb.dataset.tab; sub = ''; shell(); return; }
