@@ -24,7 +24,8 @@ function ask(title, fields, ok) { // fields: [{id,label,type,value}]
 }
 
 // ---------- Gerüst ----------
-const TABS = [['🕌', 'Zeiten', 'Vakitler'], ['📿', 'Kaza', 'Kaza'], ['🤲', 'Zikir', 'Zikir'], ['📅', 'Kalender', 'Takvim'], ['☰', 'Mehr', 'Diğer']];
+const TABS = [['🕌', 'Zeiten', 'Vakitler'], ['📿', 'Kaza', 'Kaza'], ['🤲', 'Zikir', 'Zikir'], ['📅', 'Kalender', 'Takvim'], ['☰', 'Mehr', 'Diğer'], ['🕋', 'Namaz', 'Namaz']];
+const NAV_ORDER = [0, 1, 5, 2, 3, 4];
 function applyTheme() {
   const dark = Cfg.theme === 2 || (Cfg.theme === 0 && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', dark); $('#bTheme').textContent = dark ? '☀' : '☾';
@@ -44,7 +45,7 @@ function greeting(date, nowMin, tt) {
 }
 function shell() {
   applyTheme(); $('#bLang').textContent = Cfg.lang;
-  $('#nav').innerHTML = TABS.map((x, i) => `<button class="${i === tab ? 'on' : ''}" data-tab="${i}"><span class="i">${x[0]}</span>${t(x[1], x[2])}</button>`).join('');
+  $('#nav').innerHTML = NAV_ORDER.map(i => [TABS[i], i]).map(([x, i]) => `<button class="${i === tab ? 'on' : ''}" data-tab="${i}"><span class="i">${x[0]}</span>${t(x[1], x[2])}</button>`).join('');
   render();
 }
 function render() {
@@ -54,6 +55,7 @@ function render() {
   else if (tab === 1) m.innerHTML = viewKaza();
   else if (tab === 2) m.innerHTML = viewZikir();
   else if (tab === 3) m.innerHTML = viewCal();
+  else if (tab === 5) { title = t('Gebet lernen', 'Namaz öğren'); m.innerHTML = viewNamaz(); }
   else { const r = viewMore(); title = r.title; m.innerHTML = r.html; }
   $('#ttl').textContent = title;
 }
@@ -303,6 +305,37 @@ function zekatHtml() {
   <div class="card" id="zres"><div>${t('Vermögen netto', 'Net varlık')}: <b>${net.toFixed(2)}</b></div><div>Nisab: <b>${nisab.toFixed(2)}</b></div><div style="font:700 22px Georgia;margin-top:6px">${liable ? t('Zekat fällig: ', 'Zekât: ') + (net / 40).toFixed(2) : t('Kein Zekat fällig (unter Nisab oder Goldpreis fehlt)', 'Zekât yok (nisap altında veya altın fiyatı yok)')}</div></div>`;
 }
 
+// ---------- Namaz lernen ----------
+let nzSel = 'sabah', nzPart = 0, nzAll = false;
+function nzT(id) { const x = Content.nz.texts[id]; return x; }
+function nzTextHtml(x) { return `<div style="margin-top:8px"><div class="small" style="color:var(--gold);font-weight:600">${esc(TR() ? x.ntr : x.nde)}</div><div style="font-style:italic">${esc(x.tl)}</div><div class="small mut">${esc(TR() ? x.tr : x.de)}</div>${x.src ? `<div class="xs" style="color:var(--gold)">${esc(x.src)}</div>` : ''}</div>`; }
+function viewNamaz() {
+  const nz = Content.nz, tr = TR(), fem = Cfg.gender === 'f';
+  const chips = [...nz.prayers.map(p => [p.id, tr ? p.tr : p.de]), ['basics', t('Grundlagen', 'Temel bilgiler')], ['texts', t('Texte', 'Metinler')]]
+    .map(([id, n]) => `<button class="chip ${nzSel === id ? 'on' : ''}" data-act="nzSel" data-v="${id}">${esc(n)}</button>`).join('');
+  let h = `<div style="white-space:nowrap;overflow-x:auto;margin-bottom:6px">${chips}</div>`;
+  const p = nz.prayers.find(x => x.id === nzSel);
+  if (p) {
+    h += `<div class="card" style="background:var(--priC)"><div class="small">${esc(tr ? p.itr : p.ide)}</div></div>`;
+    if (p.parts.length > 1) h += `<div style="white-space:nowrap;overflow-x:auto;margin-bottom:6px">${p.parts.map((q, i) => `<button class="chip ${nzPart === i ? 'on' : ''}" data-act="nzPart" data-id="${i}">${i + 1}. ${esc(tr ? q.tr : q.de)}${q.rek ? ' · ' + q.rek : ''}</button>`).join('')}</div>`;
+    const q = p.parts[nzPart] || p.parts[0], note = tr ? q.ntr : q.nde;
+    h += `<div style="margin:4px 0 8px">${gradeBadge(q.g)}<b>${esc(tr ? q.tr : q.de)} · ${q.rek ? q.rek + ' ' + t('Rekat', 'rekât') : t('4 Tekbire', '4 tekbir')}</b>${note ? `<div class="small" style="margin-top:4px">${esc(note)}</div>` : ''}</div>`;
+    h += `<button class="chip ${nzAll ? 'on' : ''}" data-act="nzAll">📖 ${nzAll ? t('Texte einklappen', 'Metinleri gizle') : t('Alle Texte zum Mitlesen anzeigen', 'Tüm metinleri göster')}</button>`;
+    let last = -1; const firstReal = q.steps.findIndex(s => s.r > 0);
+    q.steps.forEach((s, i) => {
+      if (s.r !== last) { last = s.r; const head = s.r > 0 ? `${s.r}. ` + (q.rek ? t('Rekat', 'Rekât') : 'Tekbir') : (i < firstReal ? t('Vorbereitung', 'Hazırlık') : t('Nach dem Gebet', 'Namazdan sonra')); h += `<div style="color:var(--gold);font-weight:700;margin:12px 0 6px">${head}</div>`; }
+      const how = tr ? s.htr : s.hde, w = tr ? s.wtr : s.wde, xs = (s.x || []).map(nzT).filter(Boolean);
+      h += `<div class="card" style="padding:12px;margin-bottom:8px"><div style="display:flex;gap:8px;align-items:center"><b style="color:var(--gold);width:24px">${i + 1}</b><b style="flex:1">${esc(tr ? s.tr : s.de)}</b>${gradeBadge(s.g)}</div>`
+        + (how ? `<div class="small" style="margin-top:4px">${esc(how)}</div>` : '') + (fem && w ? `<div class="small" style="margin-top:4px;color:var(--pri)">♀ ${esc(w)}</div>` : '')
+        + (xs.length ? `<details ${nzAll ? 'open' : ''} style="margin-top:6px"><summary class="small" style="color:var(--gold);cursor:pointer">📖 ${xs.map(x => esc(tr ? x.ntr : x.nde)).join(' · ')}</summary>${xs.map(nzTextHtml).join('')}</details>` : '') + `</div>`;
+    });
+  } else if (nzSel === 'basics') {
+    h += `<div style="margin-bottom:8px">${['farz', 'vacip', 'sunnet', 'mustehab', 'mubah'].map(gradeBadge).join('')}</div>`;
+    h += nz.basics.map(b => `<div class="card"><b>${esc(tr ? b.tr : b.de)}</b>${practices(b.items)}</div>`).join('');
+  } else h += nz.order.map(id => nzT(id)).filter(Boolean).map(x => `<div class="card">${nzTextHtml(x)}</div>`).join('');
+  return h + `<p class="xs mut">${esc(nz.src)}</p>`;
+}
+
 // ---------- Sicherung ----------
 async function exportBackup() {
   const json = Store.exportJson(), name = 'ibadet-sicherung-' + D.str(nowP().date) + '.json', file = new File([json], name, { type: 'application/json' });
@@ -319,6 +352,8 @@ document.addEventListener('click', e => {
   const nb = e.target.closest('[data-tab]'); if (nb) { tab = +nb.dataset.tab; sub = ''; shell(); return; }
   const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act, id = +el.dataset.id, v = el.dataset.v;
   switch (a) {
+    case 'nzSel': nzSel = v; nzPart = 0; render(); $('#main').scrollTop = 0; break; case 'nzPart': nzPart = id; render(); break;
+    case 'nzAll': nzAll = !nzAll; render(); break;
     case 'chkOpen': chkOpen = !chkOpen; render(); break; case 'sunOpen': sunOpen = !sunOpen; render(); break;
     case 'chkTog': case 'chkInc': case 'chkDec': case 'chk10': {
       const box = el.closest('.chk'), cid = box.dataset.cid, date = D.parse(box.dataset.cdate), k = Chk.key(cid, date), done = Chk.done(k), cnt = Chk.counts(k), i = el.dataset.i, it = Content.chk[cid].items[+i], n = cnt[i] || 0;

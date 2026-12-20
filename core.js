@@ -135,7 +135,7 @@ const Cfg = {
 const Content = { c: null, c2: null, k2: null, quotes: [], chk: {}, sun: { list: [], anytime: [] } };
 async function loadContent() {
   const j = async f => (await fetch('data/' + f)).json();
-  [Content.c, Content.c2, Content.k2, Content.quotes, Content.chk, Content.sun] = await Promise.all([j('content.json'), j('content2.json'), j('kaza2.json'), j('quotes.json'), j('checklists.json'), j('sunnah.json')]);
+  [Content.c, Content.c2, Content.k2, Content.quotes, Content.chk, Content.sun, Content.nz] = await Promise.all([j('content.json'), j('content2.json'), j('kaza2.json'), j('quotes.json'), j('checklists.json'), j('sunnah.json'), j('namaz.json')]);
 }
 
 // Religiöse Tage berechnen (Port von HijriCalendar.events)
