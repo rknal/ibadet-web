@@ -118,6 +118,8 @@ const Cfg = {
   get theme() { return Store.get('theme', 0); }, setTheme(v) { Store.set('theme', v, 'i'); },
   get asr() { return Store.get('asr', 2); }, setAsr(v) { Store.set('asr', v, 'i'); },
   get method() { return Store.get('method', 'auto'); }, setMethod(v) { Store.set('method', v); },
+  get tabs() { return String(Store.get('tabs', '0,1,2,3')).split(',').map(Number).filter(i => [0, 1, 2, 3, 5].includes(i)); },
+  toggleTab(i) { const c = this.tabs, n = c.includes(i) ? c.filter(x => x !== i) : [...c, i]; if (!n.length) return; Store.set('tabs', [0, 1, 5, 2, 3].filter(x => n.includes(x)).join(',')); },
   get gender() { return Store.get('gender', 'm'); }, setGender(v) { Store.set('gender', v); },
   get placeId() { return Store.get('place', 'giessen'); }, setPlace(v) { Store.set('place', v); },
   customPlaces() { try { return JSON.parse(Store.get('web_places', '[]')); } catch (e) { return []; } },

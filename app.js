@@ -25,7 +25,7 @@ function ask(title, fields, ok) { // fields: [{id,label,type,value}]
 
 // ---------- Gerüst ----------
 const TABS = [['🕌', 'Zeiten', 'Vakitler'], ['📿', 'Kaza', 'Kaza'], ['🤲', 'Zikir', 'Zikir'], ['📅', 'Kalender', 'Takvim'], ['☰', 'Mehr', 'Diğer'], ['🕋', 'Namaz', 'Namaz']];
-const NAV_ORDER = [0, 1, 5, 2, 3, 4];
+
 function applyTheme() {
   const dark = Cfg.theme === 2 || (Cfg.theme === 0 && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', dark); $('#bTheme').textContent = dark ? '☀' : '☾';
@@ -45,7 +45,7 @@ function greeting(date, nowMin, tt) {
 }
 function shell() {
   applyTheme(); $('#bLang').textContent = Cfg.lang;
-  $('#nav').innerHTML = NAV_ORDER.map(i => [TABS[i], i]).map(([x, i]) => `<button class="${i === tab ? 'on' : ''}" data-tab="${i}"><span class="i">${x[0]}</span>${t(x[1], x[2])}</button>`).join('');
+  $('#nav').innerHTML = [...Cfg.tabs, 4].map(i => [TABS[i], i]).map(([x, i]) => `<button class="${i === tab ? 'on' : ''}" data-tab="${i}"><span class="i">${x[0]}</span>${t(x[1], x[2])}</button>`).join('');
   render();
 }
 function render() {
@@ -56,7 +56,7 @@ function render() {
   else if (tab === 2) m.innerHTML = viewZikir();
   else if (tab === 3) m.innerHTML = viewCal();
   else if (tab === 5) { title = t('Gebet lernen', 'Namaz öğren'); m.innerHTML = viewNamaz(); }
-  else { const r = viewMore(); title = r.title; m.innerHTML = r.html; }
+  else { const r = viewMore(); title = r.title; m.innerHTML = r.html; if (r.mount) r.mount(); }
   $('#ttl').textContent = title;
 }
 
@@ -268,7 +268,8 @@ function walk(v, depth = 0) {
 }
 const LEARN = [['pillars', '🕌', 'Fünf Säulen', 'Beş şart'], ['kerahat', '⏳', 'Kerahat-Zeiten', 'Kerahat vakitleri'], ['haltung', '🧎', 'Haltung im Gebet', 'Namazda duruş'], ['yeme', '🍽', 'Essen und Trinken', 'Yeme içme'], ['saat', '🌅', 'Die fünf Gebetszeiten (Said Nursi)', 'Beş vakit (Said Nursi)'], ['gleichnis', '📖', 'Gebets-Gleichnis', 'Namaz Hikâyesi'], ['esma', '✨', '99 Namen', 'Esmâ-ül Hüsnâ']];
 function viewMore() {
-  const hub = [['learn', '🌙', 'Lernen', 'Öğren'], ['wissen', '📖', 'Wissen', 'Bilgi'], ['dua', '🤲', 'Duas', 'Dualar'], ['zekat', '💰', 'Zekat-Rechner', 'Zekât'], ['backup', '💾', 'Sicherungen', 'Yedekler'], ['set', '⚙️', 'Einstellungen', 'Ayarlar'], ['about', 'ℹ️', 'Über die Web-Version', 'Web sürümü hakkında']];
+  const hid = [[5, '🕋', 'Gebet lernen', 'Namaz öğren'], [0, '🕌', 'Gebetszeiten', 'Namaz vakitleri'], [1, '📿', 'Kaza', 'Kaza'], [2, '🤲', 'Zikir', 'Zikir'], [3, '📅', 'Kalender', 'Takvim']].filter(h => !Cfg.tabs.includes(h[0])).map(h => ['tab' + h[0], h[1], h[2], h[3]]);
+  const hub = [...hid, ['learn', '🌙', 'Lernen', 'Öğren'], ['wissen', '📖', 'Wissen', 'Bilgi'], ['dua', '🤲', 'Duas', 'Dualar'], ['zekat', '💰', 'Zekat-Rechner', 'Zekât'], ['backup', '💾', 'Sicherungen', 'Yedekler'], ['set', '⚙️', 'Einstellungen', 'Ayarlar'], ['about', 'ℹ️', 'Über die Web-Version', 'Web sürümü hakkında']];
   if (!sub) return { title: t('Mehr', 'Diğer'), html: hub.map(h => `<div class="card hub" data-act="sub" data-s="${h[0]}"><span class="e">${h[1]}</span><b>${t(h[2], h[3])}</b></div>`).join('') };
   const back = `<button class="btn s o" data-act="sub" data-s="" style="margin-bottom:10px">← ${t('Zurück', 'Geri')}</button>`;
   if (sub === 'learn') return { title: t('Lernen', 'Öğren'), html: back + LEARN.map(l => `<div class="card hub" data-act="sub" data-s="learn:${l[0]}"><span class="e">${l[1]}</span><b>${t(l[2], l[3])}</b></div>`).join('') };
@@ -281,10 +282,12 @@ function viewMore() {
     c.knowledge.map(k => `<div class="card"><h3>${esc(tx(k))}</h3>${practices(k.items)}${(k.phases || []).map(p => `<details><summary>${esc(tx(p.name))}</summary>${practices(p.both)}${practices(Cfg.gender === 'f' ? p.female : p.male)}</details>`).join('')}${(k.quran || []).map(verse).join('')}</div>`).join('')
     + `<div class="card"><h3>${t('Jede Woche', 'Her hafta')}</h3>${c.weekly.map(w => `<p class="small">${esc(tx(w.text || w))}<span class="xs mut"> ${esc(w.src)}</span></p>`).join('')}</div>` }; }
   if (sub === 'dua') { const c = Content.c; return { title: t('Duas', 'Dualar'), html: back + `<h2>${t('Aus dem Koran', 'Kur\'an\'dan')}</h2>` + c.quranDuas.map(q => `<div class="card"><b>${esc(tx(q.title || q))}</b>${verse(q.ref)}</div>`).join('') + `<h2>${t('Aus dem Hadith', 'Hadisten')}</h2>` + c.hadithDuas.map(h => `<div class="card"><div class="ar">${esc(h.ar)}</div><div class="small mut"><i>${esc(h.tl)}</i></div><div class="small">${esc(tx(h.text || h))}</div><div class="xs mut">${esc(h.src)}</div></div>`).join('') }; }
+  if (/^tab\d$/.test(sub)) { const n = +sub.slice(3), tt = TABS[n]; const html = n === 5 ? viewNamaz() : n === 1 ? viewKaza() : n === 2 ? viewZikir() : n === 3 ? viewCal() : viewTimes(); return { title: t(tt[1], tt[2]), html: back + html, mount: n === 0 ? mountTimes : null }; }
   if (sub === 'zekat') return { title: t('Zekat', 'Zekât'), html: back + zekatHtml() };
   if (sub === 'backup') return { title: t('Sicherungen', 'Yedekler'), html: back + `<div class="card"><h3>${t('Sicherung', 'Yedek')}</h3><p class="small">${t('Speichert Kaza, Zikir und Einstellungen in einer Datei (gleiches Format wie die Android-App). Lege die Datei über „Sichern“ in iCloud Drive oder Dateien ab.', 'Kaza, zikir ve ayarları tek dosyada saklar (Android uygulamasıyla aynı biçim). Dosyayı „Yedekle“ ile iCloud Drive veya Dosyalar\'a kaydet.')}</p><div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn" data-act="bexp">${t('Sichern', 'Yedekle')}</button><button class="btn o" data-act="bimp">${t('Datei importieren', 'Dosyadan al')}</button><button class="btn o" data-act="bpaste">${t('Text einfügen', 'Metin yapıştır')}</button></div><input type="file" id="bfile" class="hide" accept=".json,application/json,text/plain,*/*"><div class="xs mut" style="margin-top:8px">${t('Letzte Sicherung', 'Son yedek')}: ${esc(Store.get('web_last_backup', t('noch nie', 'hiç')))}</div></div>` };
   if (sub === 'set') { const sel = (cur, arr, act) => arr.map(a => `<button class="chip ${cur == a[0] ? 'on' : ''}" data-act="${act}" data-v="${a[0]}">${esc(a[1])}</button>`).join('');
     return { title: t('Einstellungen', 'Ayarlar'), html: back + `<div class="card"><h3>${t('Darstellung', 'Görünüm')}</h3>${sel(Cfg.theme, [[0, t('Automatisch', 'Otomatik')], [1, t('Hell', 'Açık')], [2, t('Dunkel', 'Koyu')]], 'sTheme')}</div>
+    <div class="card"><h3>${t('Reiter unten anzeigen', 'Alttaki sekmeler')}</h3><div class="small mut">${t('Nicht gewählte findest du unter „Mehr“.', 'Seçilmeyenler „Diğer“ altında.')}</div>${[[0, t('Zeiten', 'Vakitler')], [1, 'Kaza'], [5, 'Namaz'], [2, 'Zikir'], [3, t('Kalender', 'Takvim')]].map(a => `<button class="chip ${Cfg.tabs.includes(a[0]) ? 'on' : ''}" data-act="sTab" data-id="${a[0]}">${esc(a[1])}</button>`).join('')}</div>
     <div class="card"><h3>${t('Sprache', 'Dil')}</h3>${sel(Cfg.lang, [['DE', 'Deutsch'], ['TR', 'Türkçe']], 'sLang')}</div>
     <div class="card"><h3>${t('Rechtsschule (İkindi)', 'Mezhep (ikindi)')}</h3>${sel(Cfg.asr, [[2, 'Hanefî (Asr-ı sânî)'], [1, 'Şâfiî / Mâlikî / Hanbelî']], 'sAsr')}</div>
     <div class="card"><h3>${t('Berechnungsmethode', 'Hesaplama yöntemi')}</h3>${sel(Cfg.method, Calc.METHODS.map(m => [m, Calc.label(m, TR())]), 'sMethod')}</div>
@@ -372,6 +375,7 @@ document.addEventListener('click', e => {
     case 'ev': eventDialog(events(nowP().date, 400).slice(0, 14)[+el.dataset.i]); break;
     case 'sub': sub = el.dataset.s; render(); $('#main').scrollTop = 0; break;
     case 'sTheme': Cfg.setTheme(+v); applyTheme(); render(); break; case 'sLang': Cfg.setLang(v); shell(); break; case 'sAsr': Cfg.setAsr(+v); render(); break;
+    case 'sTab': Cfg.toggleTab(id); shell(); break;
     case 'sMethod': Cfg.setMethod(v); render(); break; case 'sGender': Cfg.setGender(v); render(); break;
     case 'bexp': exportBackup(); break; case 'bimp': $('#bfile').click(); break; case 'bpaste': ask(t('Sicherungs-Text einfügen', 'Yedek metni'), [{ id: 'x', label: 'JSON', type: 'area' }], v2 => doImport(v2.x)); break;
   }
