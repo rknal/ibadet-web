@@ -911,8 +911,8 @@
     },
     {
      "g": "sunnet",
-     "de": "Bayram-Gebet: Es folgt keine eigene Tesbihat-Vorschrift; nach dem Gebet kommt die Hutbe, dann Dua. Dafür gilt die Teşrik-Tekbir (nach Farz-Gebeten, nicht nach dem Bayram-Gebet selbst).",
-     "tr": "Bayram namazı: ayrı bir tesbihat hükmü yok; namazdan sonra hutbe, sonra dua yapılır. Teşrik tekbiri ise farz namazlardan sonra getirilir.",
+     "de": "Bayram-Gebet: Es folgt keine eigene Tesbihat-Vorschrift. Nach dem Gebet kommt die Hutbe, dann Dua (Ablauf: siehe „Bayram“). Dafür gilt die Teşrik-Tekbir nach Farz-Gebeten.",
+     "tr": "Bayram namazı: ayrı bir tesbihat hükmü yok; namazdan sonra hutbe, sonra dua (bkz. „Bayram“). Teşrik tekbiri farz namazlardan sonra getirilir.",
      "src": "Sorularlaislamiyet: Bayram ve Bayram Namazları"
     },
     {
@@ -932,6 +932,97 @@
      "de": "Teravih und Vitir: Dafür habe ich keine eigene Tesbihat-Vorschrift gefunden. Üblich ist das Tesbihat nach dem Yatsı-Farz (und dessen Sünnet).",
      "tr": "Teravih ve vitir için ayrı bir tesbihat hükmü bulamadım. Yaygın uygulama yatsı farzı (ve sünneti) sonrası tesbihattır.",
      "src": "Keine eigene Quelle"
+    }
+   ]
+  },
+  {
+   "id": "bayram",
+   "de": "Bayram: Ablauf von morgens bis zur Hutbe",
+   "tr": "Bayram: sabahtan hutbeye kadar akış",
+   "items": [
+    {
+     "g": "sunnet",
+     "de": "Vorher (Sünnet/Müstehab): früh aufstehen, Gusül, Misvak, saubere und beste Kleidung, Duft, Freude zeigen.",
+     "tr": "Önce (sünnet/müstehap): erken kalkmak, gusül, misvak, temiz ve güzel elbise, güzel koku, sevinci göstermek.",
+     "src": "Osman Ünlü (Türkiye Gazetesi); İslam ve İhsan"
+    },
+    {
+     "g": "sunnet",
+     "de": "Ramazan-Bayram: vor dem Gebet etwas Süßes essen, am besten Datteln (Anas: Der Prophet ﷺ ging nicht ohne Datteln hinaus). Kurban-Bayram: vor dem Gebet nichts essen, danach zuerst vom Opferfleisch.",
+     "tr": "Ramazan Bayramı: namazdan önce tatlı, tercihen hurma yemek. Kurban Bayramı: namazdan önce bir şey yememek, namazdan sonra önce kurban etinden yemek.",
+     "src": "İslamQA 36442; Osman Ünlü"
+    },
+    {
+     "g": "vacip",
+     "de": "Fitre (Fıtır sadakası) vor dem Bayram-Gebet geben; danach zählt sie nur als gewöhnliche Sadaka.",
+     "tr": "Fıtır sadakası bayram namazından önce verilir; sonra verilirse normal sadaka sayılır.",
+     "src": "İslamQA 49014"
+    },
+    {
+     "g": "mustehab",
+     "de": "Früh und zu Fuß zur Moschee gehen; auf dem Hinweg Tekbir sagen (Ramazan leise, Kurban laut).",
+     "tr": "Camiye erken ve mümkünse yürüyerek gitmek; yolda tekbir getirmek (Ramazan’da gizli, Kurban’da açık).",
+     "src": "Osman Ünlü; İslam ve İhsan: Bayram namazının kılınışı"
+    },
+    {
+     "g": "sunnet",
+     "de": "Tekbir-Text: „Allâhu ekber, Allâhu ekber, lâ ilâhe illallâhu vallâhu ekber, Allâhu ekber ve lillâhi’l-hamd“.",
+     "tr": "Tekbir: „Allâhu ekber, Allâhu ekber, lâ ilâhe illallâhu vallâhu ekber, Allâhu ekber ve lillâhi’l-hamd“.",
+     "src": "Habertürk"
+    },
+    {
+     "g": "vacip",
+     "de": "Das Gebet: Hanefi vacip, 2 Rekat, ohne Ezan und Kamet, nach Ende der Makruh-Zeit nach Sonnenaufgang. Nach der Eröffnung Sübhâneke, drei zusätzliche Takbire pro Rekat (1. Rekat vor, 2. Rekat nach der Rezitation), der vierte Takbir in der 2. Rekat leitet zum Rükû. Imam spricht laut, Gemeinde leise.",
+     "tr": "Namaz: Hanefî’de vacip, 2 rekât, ezan ve kametsiz, güneş doğup kerahat vakti çıkınca. İftitah ve sübhâneke’den sonra rekât başına üç zevâid tekbir (1. rekâtta kıraatten önce, 2. rekâtta sonra), 2. rekâtta dördüncü tekbir rükûya geçiştir. İmam yüksek, cemaat gizli.",
+     "src": "İslam ve İhsan: Bayram namazının kılınışı"
+    },
+    {
+     "g": "sunnet",
+     "de": "Die Hutbe kommt nach dem Gebet (anders als am Freitag): zwei Predigten mit kurzem Sitzen dazwischen, der Imam leitet mit Takbiren ein, die Gemeinde spricht sie mit. Zuhören ist Pflicht; danach Dua.",
+     "tr": "Hutbe namazdan sonradır (Cuma’nın tersine): iki hutbe, arada kısa oturuş; imam tekbirlerle başlar, cemaat de tekbir getirir. Dinlemek gerekir; ardından dua.",
+     "src": "İslam ve İhsan: Bayram namazının kılınışı"
+    },
+    {
+     "g": "sunnet",
+     "de": "Danach: Glückwünsche und Umarmung der Männer (erlaubt), und auf dem Rückweg einen anderen Weg nehmen (Sünnet, überliefert von Cabir). Am Kurban-Bayram folgt die Schlachtung; dazu Teşrik-Tekbir nach jedem Farz-Gebet.",
+     "tr": "Sonra: bayramlaşma, tokalaşıp sarılmak (caiz) ve dönüşte başka yoldan gelmek (sünnet, Câbir rivayeti). Kurban’da kesim yapılır; ayrıca her farzdan sonra teşrik tekbiri.",
+     "src": "İslamQA 49014, 36442"
+    },
+    {
+     "g": "mubah",
+     "de": "Wer nicht in der Gemeinde mitbeten kann: Nach Diyanet wird das Bayram-Gebet nur in der Gemeinde in der Moschee gebetet, nicht allein zu Hause. Alternative: Zikir, Quran, Tekbir.",
+     "tr": "Cemaatle camide kılınabilir; evde tek başına kılınmaz (Diyanet). Alternatif: zikir, Kur’an, tekbir.",
+     "src": "Diyanet (Hürriyet, Zeki Sayar)"
+    }
+   ]
+  },
+  {
+   "id": "kerahat",
+   "de": "Kerahat-Zeiten: wann kein Gebet erlaubt ist",
+   "tr": "Kerahat vakitleri",
+   "items": [
+    {
+     "g": "farz",
+     "de": "Rot (kein Gebet, auch keine Kaza und Nafile): vom Sonnenaufgang bis etwa 45 Min. danach, kurz vor Öğle (Zenit, ca. 30 Min.), und die letzten ca. 45 Min. vor Sonnenuntergang (Akşam).",
+     "tr": "Kırmızı (namaz kılınmaz): güneş doğarken ve yaklaşık 45 dk. sonrasına kadar, istivâ (öğleden önce yaklaşık 30 dk.), güneş batmadan yaklaşık 45 dk. önce.",
+     "src": "Diyanet / Hanefî (App: Zeitenkarte)"
+    },
+    {
+     "g": "farz",
+     "de": "Ausnahme am Abend: Das Farz-Gebet des selben Tages (İkindi), das noch offen ist, darf auch bei Sonnenuntergang gebetet werden, aber nur an dem Tag selbst.",
+     "tr": "Akşam istisnası: o günün henüz kılınmamış ikindi farzı güneş batarken de kılınır (sadece o gün için).",
+     "src": "Hanefî"
+    },
+    {
+     "g": "mubah",
+     "de": "Orange (Nafile verboten, Farz/Kaza erlaubt): von İmsak (Fajr) bis Sonnenaufgang (nur Sabah-Sünnet und -Farz), und von İkindi-Farz bis Akşam (ohne die Rotphase).",
+     "tr": "Turuncu (nafile yok; farz/kaza serbest): sabah vaktinden güneşe kadar (yalnız sabah sünneti ve farzı), ikindi farzından akşama kadar.",
+     "src": "Diyanet / Hanefî"
+    },
+    {
+     "g": "mubah",
+     "de": "Kerahat-Zeiten ändern sich täglich je nach Ort. Die App zeigt sie auf der Gebetszeiten-Seite (Kerahat-/Nafile-Karte).",
+     "tr": "Kerahat vakitleri yer ve güne göre değişir; uygulama vakitler sayfasında gösterir."
     }
    ]
   },
