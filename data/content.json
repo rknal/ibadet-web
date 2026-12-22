@@ -501,8 +501,8 @@
     },
     {
      "g": "farz",
-     "de": "Kein Kaza in den Kerahat-Zeiten: ab Sonnenaufgang ~45 Min., kurz vor Öğle und ~45 Min. vor Sonnenuntergang. Vor Öğle nennt Diyanet etwa 10 Min.; die App rechnet vorsichtshalber mit 30 Min.",
-     "tr": "Kerahat vakitlerinde kaza kılınmaz: güneş doğduktan ~45 dk, öğleden hemen önce ve güneş batmadan ~45 dk önce. Öğle öncesi için Diyanet yaklaşık 10 dk der; uygulama ihtiyaten 30 dk alır.",
+     "de": "Kein Kaza in den drei Kerahat-Zeiten: nach Sonnenaufgang, kurz vor Öğle und vor Sonnenuntergang. Die App berechnet sie für deinen Ort; Einzelheiten unter „Kerahat-Zeiten“.",
+     "tr": "Üç kerahat vaktinde kaza kılınmaz: güneş doğduktan sonra, öğleden hemen önce ve güneş batmadan önce. Uygulama bulunduğun yer için hesaplar; ayrıntılar „Kerahat vakitleri“ altında.",
      "src": "Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?)"
     },
     {
@@ -974,8 +974,8 @@
     },
     {
      "g": "vacip",
-     "de": "Das Gebet: nach Hanefi vacip für Männer, für die die Cuma Pflicht ist. 2 Rekat in der Gemeinde, ohne Ezan und Kamet, ab etwa 45 Min. nach Güneş bis kurz vor Öğle. Niyet: „Niyet ettim Allah rızası için Ramazan (Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
-     "tr": "Namaz: Hanefî’ye göre cuma ile yükümlü erkeklere vacip. Cemaatle 2 rekât, ezan ve kametsiz; güneşten yaklaşık 45 dk sonra başlar, öğleye az kalana kadar kılınır. Niyet: „Niyet ettim Allah rızası için Ramazan (Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
+     "de": "Das Gebet: nach Hanefi vacip für Männer, für die die Cuma Pflicht ist. 2 Rekat in der Gemeinde, ohne Ezan und Kamet, sobald die Kerahat nach Sonnenaufgang vorbei ist, bis kurz vor Öğle. Niyet: „Niyet ettim Allah rızası için Ramazan (Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
+     "tr": "Namaz: Hanefî’ye göre cuma ile yükümlü erkeklere vacip. Cemaatle 2 rekât, ezan ve kametsiz; güneş doğduktan sonra kerahat çıkınca başlar, öğleye az kalana kadar kılınır. Niyet: „Niyet ettim Allah rızası için Ramazan (Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
      "src": "İslam ve İhsan: Bayram namazının kılınışı; TDV İslâm Ansiklopedisi: Vakit"
     },
     {
@@ -1023,21 +1023,21 @@
    "items": [
     {
      "g": "farz",
-     "de": "ROT 1 – ab Sonnenaufgang (Güneş) etwa 45 Min.: kein Gebet, auch kein Kaza und keine Nafile. Die Sabah-Zeit ist mit dem Sonnenaufgang vorbei.",
-     "tr": "KIRMIZI 1 – güneş doğduktan sonra yaklaşık 45 dk: kaza ve nafile dahil namaz kılınmaz. Güneşin doğmasıyla sabah vakti çıkmış olur.",
-     "src": "Müslim 831; Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?)"
+     "de": "ROT 1 – ab Sonnenaufgang (Güneş), bis die Sonne etwa 5° hoch steht: kein Gebet, auch kein Kaza und keine Nafile. In Deutschland sind das je nach Jahreszeit etwa 45 bis 60 Min. nach Güneş, im Winter am längsten. Danach richtet sich auch Diyanets Uhrzeit für das Bayram-Gebet. Die Sabah-Zeit ist mit dem Sonnenaufgang vorbei.",
+     "tr": "KIRMIZI 1 – güneş vaktinden, güneş yaklaşık 5° yükselene kadar: kaza ve nafile dahil namaz kılınmaz. Almanya’da mevsime göre güneş vaktinden yaklaşık 45–60 dk sonra biter, en uzun kışındır. Diyanet’in bayram namazı saatleri de buna göredir. Güneşin doğmasıyla sabah vakti çıkmış olur.",
+     "src": "Müslim 831; Diyanet: Bayram-Gebetszeiten 2026 für deutsche Städte; Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?)"
     },
     {
      "g": "farz",
-     "de": "ROT 2 – Zenit, kurz vor Öğle: kein Gebet. Diyanet nennt etwa 10 Min., andere Quellen 10–15 oder mehr. Die App nimmt vorsichtshalber 30 Min.",
-     "tr": "KIRMIZI 2 – istivâ, öğleden hemen önce: namaz kılınmaz. Diyanet yaklaşık 10 dk der, başka kaynaklar 10–15 dk veya daha fazlasını söyler. Uygulama ihtiyaten 30 dk alır.",
-     "src": "Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?); Sorularlaislamiyet: İstiva vakti"
+     "de": "ROT 2 – Zenit, kurz vor Öğle: kein Gebet. Die Dauer ist umstritten: Diyanet nennt etwa 10 Min., andere 15 bis 40 Min., die strengste Rechnung 40 bis 50 Min. In der App wählst du 10, 30 oder 45 Min. (Mehr → Einstellungen).",
+     "tr": "KIRMIZI 2 – istivâ, öğleden hemen önce: namaz kılınmaz. Süresi ihtilaflıdır: Diyanet yaklaşık 10 dk der, başkaları 15–40 dk, en ihtiyatlı hesap 40–50 dk. Uygulamada 10, 30 veya 45 dk seçebilirsin (Diğer → Ayarlar).",
+     "src": "Diyanet Fetva Kurulu (İslam ve İhsan); hikmet.net; nurnet.org; namaz.hicret.org"
     },
     {
      "g": "farz",
-     "de": "ROT 3 – die letzten etwa 45 Min. vor Akşam: kein Kaza, keine Nafile. Ausnahme: Das İkindi-Farz desselben Tages betet man auch jetzt noch, wenn es offen ist – man lässt es nicht ausfallen.",
-     "tr": "KIRMIZI 3 – akşamdan önceki son yaklaşık 45 dk: kaza ve nafile yok. İstisna: O günün ikindi farzı kılınmadıysa bu vakitte de kılınır, kazaya bırakılmaz.",
-     "src": "Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?)"
+     "de": "ROT 3 – vor Akşam, sobald die Sonne unter etwa 5° sinkt und nicht mehr blendet (in Deutschland etwa die letzten 45 bis 60 Min.): kein Kaza, keine Nafile. Ausnahme: Das İkindi-Farz desselben Tages betet man auch jetzt noch, wenn es offen ist – man lässt es nicht ausfallen.",
+     "tr": "KIRMIZI 3 – akşamdan önce, güneş yaklaşık 5°’nin altına inip gözü kamaştırmaz olunca (Almanya’da son yaklaşık 45–60 dk): kaza ve nafile yok. İstisna: O günün ikindi farzı kılınmadıysa bu vakitte de kılınır, kazaya bırakılmaz.",
+     "src": "Diyanet: Bayram-Gebetszeiten 2026 für deutsche Städte; Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?)"
     },
     {
      "g": "farz",

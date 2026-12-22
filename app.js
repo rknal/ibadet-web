@@ -105,11 +105,11 @@ function quoteCard(date) {
   return `<div class="card"><div class="xs mut">${t('Gedanke des Tages', 'Günün sözü')}</div>${q.ar && q.ar.length < 160 ? `<div class="ar">${esc(q.ar)}</div>` : ''}<div class="q">${esc(TR() ? q.tr : q.de)}</div><div class="xs mut">${esc(q.src)}</div></div>`;
 }
 function kerahatInfo(tt, m) {
-  if (m >= tt.gunes && m < tt.gunes + 45) return { k: 'red', until: tt.gunes + 45 };
-  if (m >= tt.ogle - 30 && m < tt.ogle) return { k: 'red', until: tt.ogle };
-  if (m >= tt.aksam - 45 && m < tt.aksam) return { k: 'red', until: tt.aksam };
+  if (m >= tt.gunes && m < tt.kA) return { k: 'red', until: tt.kA };
+  if (m >= tt.kB && m < tt.ogle) return { k: 'red', until: tt.ogle };
+  if (m >= tt.kC && m < tt.aksam) return { k: 'red', until: tt.aksam };
   if (m >= tt.imsak && m < tt.gunes) return { k: 'org', until: tt.gunes };
-  if (m >= tt.ikindi && m < tt.aksam - 45) return { k: 'org', until: tt.aksam - 45 };
+  if (m >= tt.ikindi && m < tt.kC) return { k: 'org', until: tt.kC };
   return null;
 }
 function mountTimes() {
@@ -291,6 +291,7 @@ function viewMore() {
     <div class="card"><h3>${t('Reiter unten anzeigen', 'Alttaki sekmeler')}</h3><div class="small mut">${t('Nicht gewählte findest du unter „Mehr“.', 'Seçilmeyenler „Diğer“ altında.')}</div>${[[0, t('Zeiten', 'Vakitler')], [1, 'Kaza'], [5, 'Namaz'], [2, 'Zikir'], [3, t('Kalender', 'Takvim')]].map(a => `<button class="chip ${Cfg.tabs.includes(a[0]) ? 'on' : ''}" data-act="sTab" data-id="${a[0]}">${esc(a[1])}</button>`).join('')}</div>
     <div class="card"><h3>${t('Sprache', 'Dil')}</h3>${sel(Cfg.lang, [['DE', 'Deutsch'], ['TR', 'Türkçe']], 'sLang')}</div>
     <div class="card"><h3>${t('Rechtsschule (İkindi)', 'Mezhep (ikindi)')}</h3>${sel(Cfg.asr, [[1, t('Asr-ı evvel (Diyanet-Kalender)', 'Asr-ı evvel (Diyanet takvimi)')], [2, t('Asr-ı sânî (Imam Abu Hanifa)', 'Asr-ı sânî (İmam-ı Azam)')]], 'sAsr')}</div>
+    <div class="card"><h3>${t('Kerahat vor Öğle', 'Öğleden önceki kerahat')}</h3>${sel(Cfg.kerNoon, [[10, t('10 Min. (Diyanet)', '10 dk (Diyanet)')], [30, t('30 Min. (vorsichtig)', '30 dk (ihtiyatlı)')], [45, t('45 Min. (streng)', '45 dk (en ihtiyatlı)')]], 'sKer')}</div>
     <div class="card"><h3>${t('Berechnungsmethode', 'Hesaplama yöntemi')}</h3>${sel(Cfg.method, Calc.METHODS.map(m => [m, Calc.label(m, TR())]), 'sMethod')}</div>
     <div class="card"><h3>${t('Geschlecht (Kaza-Rechner, Lebensphasen)', 'Cinsiyet (kaza, hayat evreleri)')}</h3>${sel(Cfg.gender, [['m', t('Mann', 'Erkek')], ['f', t('Frau', 'Kadın')]], 'sGender')}</div>` }; }
   if (sub === 'about') return { title: t('Web-Version', 'Web sürümü'), html: back + `<div class="card"><p class="small">${t('Diese Web-Version enthält Gebetszeiten (eigene Berechnung), Kaza-Tracker, Zikir, Kalender, Wissen, Duas und Zekat. Nicht möglich im Browser: Benachrichtigungen zur Gebetszeit, Widgets und Diyanet-Tabellen. Alle Daten liegen nur auf diesem Gerät – mach regelmäßig eine Sicherung.', 'Bu web sürümünde vakitler, kaza, zikir, takvim, bilgi, dualar ve zekât var. Tarayıcıda yapılamayanlar: vakit bildirimleri, widget ve Diyanet cetvelleri. Veriler yalnız bu cihazdadır – düzenli yedek al.')}</p><p class="small mut">${t('Quellen: Diyanet, Buhârî, Müslim und weitere – siehe Angaben bei den Texten.', 'Kaynaklar: Diyanet, Buhârî, Müslim vb. – metinlerin altında.')}</p></div>` };
@@ -375,7 +376,7 @@ document.addEventListener('click', e => {
     case 'zdel': if (confirm(t('Diesen Zikir löschen?', 'Bu zikir silinsin mi?'))) { Zikir.del(id); zSel = null; render(); } break;
     case 'ev': eventDialog(events(nowP().date, 400).slice(0, 14)[+el.dataset.i]); break;
     case 'sub': sub = el.dataset.s; render(); $('#main').scrollTop = 0; break;
-    case 'sTheme': Cfg.setTheme(+v); applyTheme(); render(); break; case 'sLang': Cfg.setLang(v); shell(); break; case 'sAsr': Cfg.setAsr(+v); render(); break;
+    case 'sTheme': Cfg.setTheme(+v); applyTheme(); render(); break; case 'sLang': Cfg.setLang(v); shell(); break; case 'sAsr': Cfg.setAsr(+v); render(); break; case 'sKer': Cfg.setKerNoon(+v); render(); break;
     case 'sTab': Cfg.toggleTab(id); shell(); break;
     case 'sMethod': Cfg.setMethod(v); render(); break; case 'sGender': Cfg.setGender(v); render(); break;
     case 'bexp': exportBackup(); break; case 'bimp': $('#bfile').click(); break; case 'bpaste': ask(t('Sicherungs-Text einfügen', 'Yedek metni'), [{ id: 'x', label: 'JSON', type: 'area' }], v2 => doImport(v2.x)); break;

@@ -89,7 +89,7 @@ const Calc = (() => {
   const hourAngle = (angle, lat, decl) => { const v = (-Math.sin(rad(angle)) - Math.sin(rad(decl)) * Math.sin(rad(lat))) / (Math.cos(rad(decl)) * Math.cos(rad(lat))); return v > 1 || v < -1 ? NaN : deg(Math.acos(v)) / 15; };
   const profileId = (cc, lat) => cc === 'TR' ? 'tr' : Math.abs(lat) >= 45 ? 'eu' : 'tr';
   const resolve = (method, cc, lat) => method === 'auto' || !PROFILES[method] ? profileId(cc, lat) : method;
-  function compute(date, lat, lng, zone, profile, asrFactor) {
+  function compute(date, lat, lng, zone, profile, asrFactor, noonMin = 30) {
     const p = PROFILES[profile] || PROFILES.eu, tz = D.offsetHours(zone, date);
     const jd = julian(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()) - lng / 360;
     const [decl, eqt] = sunPos(jd + 0.5), noon = 12 + tz - lng / 15 - eqt;
@@ -99,8 +99,10 @@ const Calc = (() => {
     const asr = noon + hourAngle(asrAlt, lat, decl), night = 24 - (ss - sr);
     const pf = p.hlF ?? p.fajr / 60, pi = p.hlI ?? p.isha / 60, safeF = sr - pf * night, safeI = ss + pi * night;
     if (isNaN(fj) || fj < safeF) fj = safeF; if (isNaN(isha) || isha > safeI) isha = safeI;
+    const h5 = hourAngle(-5, lat, decl), og = Math.round(noon * 60 + p.aD); // Kerahat endet/beginnt bei 5° Sonnenhöhe (wie die Bayram-Zeiten von Diyanet)
+    const kA = Math.ceil(isNaN(h5) ? sr * 60 + p.aS + 45 : (noon - h5) * 60), kC = Math.floor(isNaN(h5) ? ss * 60 + p.aM - 45 : (noon + h5) * 60);
     const r = Math.round; // ganze Minuten: Countdown und angezeigte Uhrzeit meinen denselben Moment
-    return { imsak: r(fj * 60), gunes: r(sr * 60 + p.aS), ogle: r(noon * 60 + p.aD), ikindi: r(asr * 60 + p.aA), aksam: r(ss * 60 + p.aM), yatsi: r(isha * 60), noon: noon * 60,
+    return { imsak: r(fj * 60), gunes: r(sr * 60 + p.aS), ogle: r(noon * 60 + p.aD), ikindi: r(asr * 60 + p.aA), aksam: r(ss * 60 + p.aM), yatsi: r(isha * 60), noon: noon * 60, kA, kB: og - noonMin, kC,
       list() { return [this.imsak, this.gunes, this.ogle, this.ikindi, this.aksam, this.yatsi]; } };
   }
   const hm = min => { const x = ((Math.round(min) % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
@@ -122,6 +124,7 @@ const Cfg = {
   get lang() { return Store.get('lang', 'DE'); }, setLang(v) { Store.set('lang', v); },
   get theme() { return Store.get('theme', 0); }, setTheme(v) { Store.set('theme', v, 'i'); },
   get asr() { return Store.get('asr', 1); }, setAsr(v) { Store.set('asr', v, 'i'); },
+  get kerNoon() { return Store.get('ker_noon', 30); }, setKerNoon(v) { Store.set('ker_noon', v, 'i'); },
   get method() { return Store.get('method', 'auto'); }, setMethod(v) { Store.set('method', v); },
   get tabs() { return String(Store.get('tabs', '0,1,2,3')).split(',').map(Number).filter(i => [0, 1, 2, 3, 5].includes(i)); },
   toggleTab(i) { const c = this.tabs, n = c.includes(i) ? c.filter(x => x !== i) : [...c, i]; if (!n.length) return; Store.set('tabs', [0, 1, 5, 2, 3].filter(x => n.includes(x)).join(',')); },
@@ -135,7 +138,7 @@ const Cfg = {
     if (id === 'gps') return { id, name: Store.get('gps_name', 'GPS'), lat: Store.get('gps_lat', 50.5841), lng: Store.get('gps_lng', 8.6784), zone: Intl.DateTimeFormat().resolvedOptions().timeZone, cc: Store.get('gps_cc', '') };
     return Cfg.customPlaces().find(p => p.id === id) || PLACES.find(p => p.id === id) || PLACES[0];
   },
-  times(date, place) { const p = place || Cfg.place(); return Calc.compute(date, p.lat, p.lng, p.zone, Calc.resolve(Cfg.method, p.cc, p.lat), Cfg.asr); }
+  times(date, place) { const p = place || Cfg.place(); return Calc.compute(date, p.lat, p.lng, p.zone, Calc.resolve(Cfg.method, p.cc, p.lat), Cfg.asr, Cfg.kerNoon); }
 };
 
 // ---------- Inhalte ----------
