@@ -45,15 +45,33 @@ const D = {
   }
 };
 
-// ---------- Hijri (Umm al-Qura) ----------
+// ---------- Hijri (Monatsanfänge wie Diyanet, Tabelle 1440–1500 H; sonst Umm al-Qura) ----------
 const MONTHS_TR = ['Muharrem', 'Safer', 'Rebiülevvel', 'Rebiülahir', 'Cemaziyelevvel', 'Cemaziyelahir', 'Recep', 'Şaban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'];
 const Hijri = (() => {
   let f; try { f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { timeZone: 'UTC', day: 'numeric', month: 'numeric', year: 'numeric' }); } catch (e) { f = null; }
   const cache = new Map();
+  // Je Monat ein Zeichen: 1 = 30 Tage, 0 = 29 (identisch mit HijriTable.kt der Android-App).
+  const BITS = '010111010100101011011010010101011010101010101011010101010101011010101001011101010100101101110010' +
+    '010101110101001010110110100101010111010010101011011001010101011010101010101011010101001011011010' +
+    '100101011101010010101110101001001110110100100110110110010101010110101010011010110101010010110110' +
+    '101001010111010100011011011010010101011101001001101101010100101101101010100110110101010010110110' +
+    '101001010110110101001010110110100101010111010010010111101001001011101010100101101101010010101101' +
+    '101010010101101101001010101101101001001110110100010110111010001010111010101001011011010100101011' +
+    '011010010101011101010010101101011001010101101100101001101101100100101101110010010101110101001010' +
+    '111010100101011011010010101011010101010101010111001010010111';
+  const starts = [Date.UTC(2018, 8, 11) / 86400000];
+  for (const b of BITS) starts.push(starts[starts.length - 1] + (b === '1' ? 30 : 29));
+  const table = dt => {
+    const e = Math.floor(dt.getTime() / 86400000);
+    if (e < starts[0] || e >= starts[starts.length - 1]) return null;
+    let lo = 0, hi = starts.length - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (starts[m] <= e) lo = m; else hi = m; }
+    return [e - starts[lo] + 1, lo % 12 + 1, 1440 + Math.floor(lo / 12)];
+  };
   const of = dt => {
     const k = dt.getTime(); if (cache.has(k)) return cache.get(k);
-    let r = [0, 0, 0];
-    if (f) { const p = f.formatToParts(dt); const g = t => parseInt(p.find(x => x.type === t).value, 10); r = [g('day'), g('month'), g('year')]; }
+    let r = table(dt) || [0, 0, 0];
+    if (!r[1] && f) { const p = f.formatToParts(dt); const g = t => parseInt(p.find(x => x.type === t).value, 10); r = [g('day'), g('month'), g('year')]; }
     cache.set(k, r); return r;
   };
   return { of, label(dt) { const [d, m, y] = of(dt); return m ? d + ' ' + MONTHS_TR[m - 1] + ' ' + y : ''; } };
