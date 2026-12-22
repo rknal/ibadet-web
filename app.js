@@ -117,6 +117,7 @@ function mountTimes() {
     const place = Cfg.place(), n = D.nowIn(place.zone), tt = Cfg.times(n.date), list = tt.list();
     let idx = list.findIndex(v => v * 60 > n.sec), left;
     if (idx >= 0) left = list[idx] * 60 - n.sec; else { idx = 0; left = Cfg.times(D.add(n.date, 1)).imsak * 60 + 86400 - n.sec; }
+    left -= (D.offsetHours(place.zone, left > 86400 - n.sec ? D.add(n.date, 1) : n.date) - D.offsetAt(place.zone, new Date())) * 3600; // Nacht der Zeitumstellung
     const s = Math.max(0, Math.floor(left)), nm = NAMES[idx];
     const el = $('#cd'); if (!el) return;
     el.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':');
@@ -124,7 +125,7 @@ function mountTimes() {
     if (le.dataset.h !== lbl) { le.innerHTML = lbl; le.dataset.h = lbl; }
     document.querySelectorAll('#tms [data-i]').forEach(e => e.classList.toggle('hl', off === 0 && +e.dataset.i === idx));
     const k = kerahatInfo(tt, n.sec / 60), kb = $('#kbox');
-    kb.innerHTML = k ? (k.k === 'red' ? `<div class="box red">⚠ ${t('Kerahat-Zeit: kein Gebet (auch kein Kaza) bis', 'Kerahat vakti: namaz kılınmaz, saat')} ${Calc.hm(k.until)}</div>`
+    kb.innerHTML = k ? (k.k === 'red' ? `<div class="box red">⚠ ${t('Kerahat-Zeit: kein Gebet (auch kein Kaza) bis', 'Kerahat vakti: namaz kılınmaz, saat')} ${Calc.hm(k.until)}${k.until === tt.aksam ? t('. Das İkindi-Farz von heute darfst du noch beten.', '. Bugünün ikindi farzı yine de kılınır.') : ''}</div>`
       : `<div class="box org">${t('Nur Nafile makruh bis', 'Yalnız nafile mekruh, saat')} ${Calc.hm(k.until)} · ${t('Kaza und Farz erlaubt', 'Kaza ve farz caiz')}</div>`) : '';
     if (!tick.sky || s % 30 === 0) { tick.sky = 1; drawSky(tt, n.sec / 60); }
   };
@@ -289,7 +290,7 @@ function viewMore() {
     return { title: t('Einstellungen', 'Ayarlar'), html: back + `<div class="card"><h3>${t('Darstellung', 'Görünüm')}</h3>${sel(Cfg.theme, [[0, t('Automatisch', 'Otomatik')], [1, t('Hell', 'Açık')], [2, t('Dunkel', 'Koyu')]], 'sTheme')}</div>
     <div class="card"><h3>${t('Reiter unten anzeigen', 'Alttaki sekmeler')}</h3><div class="small mut">${t('Nicht gewählte findest du unter „Mehr“.', 'Seçilmeyenler „Diğer“ altında.')}</div>${[[0, t('Zeiten', 'Vakitler')], [1, 'Kaza'], [5, 'Namaz'], [2, 'Zikir'], [3, t('Kalender', 'Takvim')]].map(a => `<button class="chip ${Cfg.tabs.includes(a[0]) ? 'on' : ''}" data-act="sTab" data-id="${a[0]}">${esc(a[1])}</button>`).join('')}</div>
     <div class="card"><h3>${t('Sprache', 'Dil')}</h3>${sel(Cfg.lang, [['DE', 'Deutsch'], ['TR', 'Türkçe']], 'sLang')}</div>
-    <div class="card"><h3>${t('Rechtsschule (İkindi)', 'Mezhep (ikindi)')}</h3>${sel(Cfg.asr, [[2, 'Hanefî (Asr-ı sânî)'], [1, 'Şâfiî / Mâlikî / Hanbelî']], 'sAsr')}</div>
+    <div class="card"><h3>${t('Rechtsschule (İkindi)', 'Mezhep (ikindi)')}</h3>${sel(Cfg.asr, [[1, t('Asr-ı evvel (Diyanet-Kalender)', 'Asr-ı evvel (Diyanet takvimi)')], [2, t('Asr-ı sânî (Imam Abu Hanifa)', 'Asr-ı sânî (İmam-ı Azam)')]], 'sAsr')}</div>
     <div class="card"><h3>${t('Berechnungsmethode', 'Hesaplama yöntemi')}</h3>${sel(Cfg.method, Calc.METHODS.map(m => [m, Calc.label(m, TR())]), 'sMethod')}</div>
     <div class="card"><h3>${t('Geschlecht (Kaza-Rechner, Lebensphasen)', 'Cinsiyet (kaza, hayat evreleri)')}</h3>${sel(Cfg.gender, [['m', t('Mann', 'Erkek')], ['f', t('Frau', 'Kadın')]], 'sGender')}</div>` }; }
   if (sub === 'about') return { title: t('Web-Version', 'Web sürümü'), html: back + `<div class="card"><p class="small">${t('Diese Web-Version enthält Gebetszeiten (eigene Berechnung), Kaza-Tracker, Zikir, Kalender, Wissen, Duas und Zekat. Nicht möglich im Browser: Benachrichtigungen zur Gebetszeit, Widgets und Diyanet-Tabellen. Alle Daten liegen nur auf diesem Gerät – mach regelmäßig eine Sicherung.', 'Bu web sürümünde vakitler, kaza, zikir, takvim, bilgi, dualar ve zekât var. Tarayıcıda yapılamayanlar: vakit bildirimleri, widget ve Diyanet cetvelleri. Veriler yalnız bu cihazdadır – düzenli yedek al.')}</p><p class="small mut">${t('Quellen: Diyanet, Buhârî, Müslim und weitere – siehe Angaben bei den Texten.', 'Kaynaklar: Diyanet, Buhârî, Müslim vb. – metinlerin altında.')}</p></div>` };

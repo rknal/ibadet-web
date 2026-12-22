@@ -501,8 +501,9 @@
     },
     {
      "g": "farz",
-     "de": "Keine Gebete in den Kerahat-Zeiten: ab Sonnenaufgang ~45 Min., ~10 Min. vor Mittag, ~45 Min. vor Sonnenuntergang.",
-     "tr": "Kerahat vakitlerinde namaz kılınmaz: güneş doğduktan ~45 dk, öğleden ~10 dk önce, güneş batmadan ~45 dk önce."
+     "de": "Kein Kaza in den Kerahat-Zeiten: ab Sonnenaufgang ~45 Min., kurz vor Öğle und ~45 Min. vor Sonnenuntergang. Vor Öğle nennt Diyanet etwa 10 Min.; die App rechnet vorsichtshalber mit 30 Min.",
+     "tr": "Kerahat vakitlerinde kaza kılınmaz: güneş doğduktan ~45 dk, öğleden hemen önce ve güneş batmadan ~45 dk önce. Öğle öncesi için Diyanet yaklaşık 10 dk der; uygulama ihtiyaten 30 dk alır.",
+     "src": "Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?)"
     },
     {
      "g": "farz",
@@ -522,8 +523,8 @@
     },
     {
      "g": "farz",
-     "de": "Kefaret für absichtlich gebrochenes Ramazan-Fasten: 60 Tage ununterbrochen fasten.",
-     "tr": "Ramazan orucunu kasten bozmanın kefareti: 60 gün ara vermeden oruç."
+     "de": "Kefaret für absichtlich gebrochenes Ramazan-Fasten: 60 Tage ununterbrochen fasten, dazu den gebrochenen Tag selbst nachholen (Kaza).",
+     "tr": "Ramazan orucunu kasten bozmanın kefareti: 60 gün ara vermeden oruç; ayrıca bozulan gün kaza edilir."
     }
    ]
   },
@@ -534,15 +535,15 @@
    "items": [
     {
      "g": "farz",
-     "de": "Kaza (Farz und Vitir) ist Schuld und hat Vorrang vor freier Nafile. Kaza kann aber jederzeit nachgeholt werden, versäumte Sünnet nicht – deshalb lässt man die Sünnet der fünf Gebete nicht für Kaza ausfallen.",
-     "tr": "Kaza borçtur ve serbest nafileden önce gelir. Ancak kaza her zaman kılınabilir, kaçan sünnet kaza edilemez; bu yüzden vakit namazlarının sünnetleri kaza için terk edilmez.",
+     "de": "Kaza (Farz und Vitir) ist Schuld und hat Vorrang vor freier Nafile. Kaza kann aber jederzeit nachgeholt werden, versäumte Sünnet nicht – deshalb gibt man die Sünnet der fünf Gebete nicht grundsätzlich für Kaza auf.",
+     "tr": "Kaza borçtur ve serbest nafileden önce gelir. Ancak kaza her zaman kılınabilir, kaçan sünnet kaza edilemez; bu yüzden vakit namazlarının sünnetleri kaza için büsbütün terk edilmez.",
      "src": "Sorularlaislamiyet: Sünnetlerin yerine kaza namazı kılınabilir mi?"
     },
     {
      "g": "sunnet",
-     "de": "Revatib-Sünnet (vor und nach den fünf Farz-Gebeten, müekked und gayr-i müekked) bleiben nach Hanefi/Diyanet bestehen. Kaza ist zusätzlich zu beten, nicht an ihrer Stelle.",
-     "tr": "Revatib sünnetler (beş vaktin öncesi ve sonrası, müekked ve gayr-i müekked) Hanefî/Diyanet’e göre kalır. Kaza bunların yerine değil, ilaveten kılınır.",
-     "src": "Sorularlaislamiyet"
+     "de": "Revatib-Sünnet (vor und nach den fünf Farz-Gebeten): Wer Kaza hat, darf sie nach Diyanet weiter beten; am besten beides. Die betonten (müekked) Sünnet und vor allem die Sabah-Sünnet sollte man nicht aufgeben. Einzelne Gelehrte erlauben, die nicht betonten vor İkindi und Yatsı durch ein Kaza zu ersetzen.",
+     "tr": "Revatib sünnetler (beş vaktin öncesi ve sonrası): Diyanet’e göre kaza borcu olan da kılabilir; en iyisi ikisini birden kılmaktır. Müekked sünnetler, özellikle sabahın sünneti terk edilmemelidir. Bazı âlimler ikindi ve yatsının ilk (gayr-i müekked) sünnetleri yerine kaza kılınmasını caiz görür.",
+     "src": "Din İşleri Yüksek Kurulu (Yeni Şafak); Dr. Ahmet Hamdi Yıldırım (İslam ve İhsan)"
     },
     {
      "g": "mustehab",
@@ -848,8 +849,9 @@
       },
       {
        "g": "farz",
-       "de": "Kaza-Schulden und Schulden regeln; für nicht nachgeholte Gebete/Fasten Fidye testamentarisch bestimmen",
-       "tr": "Kaza ve borçları düzenlemek; kılınamayan namaz/oruç için fidye vasiyet etmek"
+       "de": "Kaza-Gebete, Kaza-Fasten und Geldschulden regeln, solange man kann. Für nicht mehr nachholbares Fasten kann man eine Fidye testamentarisch bestimmen. Für versäumte Gebete gibt es nach Diyanet keinen Beleg, dass eine Fidye die Schuld aufhebt; manche Hanefi-Gelehrte hoffen dabei auf Vergebung.",
+       "tr": "Kaza namazlarını, kaza oruçlarını ve borçları imkân varken ödemek. Artık tutulamayacak oruçlar için fidye vasiyet edilebilir. Kılınmayan namaz borcunun fidyeyle düşeceğine dair Diyanet’e göre delil yoktur; bazı Hanefî âlimleri affa vesile olmasını umar.",
+       "src": "Diyanet Fetva Kurulu (İslam ve İhsan: Devir ve Iskat); Sorularlaislamiyet"
       }
      ],
      "male": [],
@@ -905,14 +907,14 @@
     },
     {
      "g": "sunnet",
-     "de": "Cuma-Gebet: Es ist ein Farz-Gebet, die allgemeine Regel gilt: Tesbihat nach Farz und letztem Sünnet. Eine eigene Sonderregel habe ich dafür nicht gefunden.",
-     "tr": "Cuma namazı farz olduğu için genel kural geçerlidir: farz ve son sünnetten sonra tesbihat. Cuma’ya özel ayrı bir kural bulamadım.",
+     "de": "Cuma-Gebet: Es ist ein Farz-Gebet, deshalb gilt die allgemeine Regel: Tesbihat nach dem Farz und dem letzten Sünnet.",
+     "tr": "Cuma namazı farz olduğu için genel kural geçerlidir: farz ve son sünnetten sonra tesbihat.",
      "src": "Allgemeine Regel"
     },
     {
      "g": "sunnet",
-     "de": "Bayram-Gebet: Es folgt keine eigene Tesbihat-Vorschrift. Nach dem Gebet kommt die Hutbe, dann Dua (Ablauf: siehe „Bayram“). Dafür gilt die Teşrik-Tekbir nach Farz-Gebeten.",
-     "tr": "Bayram namazı: ayrı bir tesbihat hükmü yok; namazdan sonra hutbe, sonra dua (bkz. „Bayram“). Teşrik tekbiri farz namazlardan sonra getirilir.",
+     "de": "Bayram-Gebet: Es gibt keine eigene Tesbihat-Vorschrift. Nach dem Gebet kommen Hutbe und Dua (siehe „Bayram“). An Kurban Bayramı kommt der Teşrik-Tekbir nach jedem Farz-Gebet dazu.",
+     "tr": "Bayram namazı: ayrı bir tesbihat hükmü yoktur; namazdan sonra hutbe ve dua gelir (bkz. „Bayram“). Kurban Bayramı’nda her farzdan sonra teşrik tekbiri getirilir.",
      "src": "Sorularlaislamiyet: Bayram ve Bayram Namazları"
     },
     {
@@ -923,15 +925,15 @@
     },
     {
      "g": "sunnet",
-     "de": "Cenaze-Gebet: Danach Ayetel-Kürsî und Tesbihat zu lesen ist Sünnet; kann man auch einzeln für sich beten, wenn die Gemeinde es verkürzt.",
-     "tr": "Cenaze namazı: Namazdan sonra âyetü’l-kürsî ve tesbihatı okumak sünnettir; cemaat kısa tutarsa kişi kendi başına yapabilir.",
+     "de": "Folgt auf ein Zeitgebet sofort ein Cenaze-Gebet, lässt die Moschee das gemeinsame Tesbihat oft aus. Das Tesbihat des Zeitgebets bleibt Sünnet: Man kann es davor oder danach für sich sprechen. Zum Cenaze-Gebet selbst gehört kein Tesbihat.",
+     "tr": "Vakit namazından hemen sonra cenaze namazı kılınacaksa camilerde toplu tesbihat çoğu zaman yapılmaz. Vakit namazının tesbihatı yine sünnettir; herkes önce veya sonra kendi başına yapabilir. Cenaze namazının kendisine ait bir tesbihat yoktur.",
      "src": "Sorularlaislamiyet: Cenaze namazından dolayı tesbihatı terketmek"
     },
     {
      "g": "tradition",
-     "de": "Teravih und Vitir: Dafür habe ich keine eigene Tesbihat-Vorschrift gefunden. Üblich ist das Tesbihat nach dem Yatsı-Farz (und dessen Sünnet).",
-     "tr": "Teravih ve vitir için ayrı bir tesbihat hükmü bulamadım. Yaygın uygulama yatsı farzı (ve sünneti) sonrası tesbihattır.",
-     "src": "Keine eigene Quelle"
+     "de": "Teravih und Vitir: keine eigene Tesbihat-Vorschrift; im Ramadan folgt man dem Ablauf der Gemeinde.",
+     "tr": "Teravih ve vitir için ayrı bir tesbihat hükmü yoktur; Ramazan’da cemaatin uygulamasına uyulur.",
+     "src": ""
     }
    ]
   },
@@ -954,9 +956,9 @@
     },
     {
      "g": "vacip",
-     "de": "Fitre (Fıtır sadakası) vor dem Bayram-Gebet geben; danach zählt sie nur als gewöhnliche Sadaka.",
-     "tr": "Fıtır sadakası bayram namazından önce verilir; sonra verilirse normal sadaka sayılır.",
-     "src": "İslamQA 49014"
+     "de": "Fitre (Fıtır sadakası) am besten vor dem Bayram-Gebet geben, gern schon im Ramadan. Wer es verpasst hat, gibt sie trotzdem noch: Nach Hanefi/Diyanet bleibt sie geschuldet, bis sie gezahlt ist.",
+     "tr": "Fıtır sadakasını bayram namazından önce, hatta Ramazan içinde vermek müstehaptır. Geciktiren yine de verir: Hanefî/Diyanet’e göre ödenene kadar borç düşmez.",
+     "src": "Diyanet: Sadaka-i Fıtır"
     },
     {
      "g": "mustehab",
@@ -972,19 +974,37 @@
     },
     {
      "g": "vacip",
-     "de": "Das Gebet: Hanefi vacip, 2 Rekat, ohne Ezan und Kamet, nach Ende der Makruh-Zeit nach Sonnenaufgang. Nach der Eröffnung Sübhâneke, drei zusätzliche Takbire pro Rekat (1. Rekat vor, 2. Rekat nach der Rezitation), der vierte Takbir in der 2. Rekat leitet zum Rükû. Imam spricht laut, Gemeinde leise.",
-     "tr": "Namaz: Hanefî’de vacip, 2 rekât, ezan ve kametsiz, güneş doğup kerahat vakti çıkınca. İftitah ve sübhâneke’den sonra rekât başına üç zevâid tekbir (1. rekâtta kıraatten önce, 2. rekâtta sonra), 2. rekâtta dördüncü tekbir rükûya geçiştir. İmam yüksek, cemaat gizli.",
+     "de": "Das Gebet: nach Hanefi vacip für Männer, für die die Cuma Pflicht ist. 2 Rekat in der Gemeinde, ohne Ezan und Kamet, ab etwa 45 Min. nach Güneş bis kurz vor Öğle. Niyet: „Niyet ettim Allah rızası için Ramazan (Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
+     "tr": "Namaz: Hanefî’ye göre cuma ile yükümlü erkeklere vacip. Cemaatle 2 rekât, ezan ve kametsiz; güneşten yaklaşık 45 dk sonra başlar, öğleye az kalana kadar kılınır. Niyet: „Niyet ettim Allah rızası için Ramazan (Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
+     "src": "İslam ve İhsan: Bayram namazının kılınışı; TDV İslâm Ansiklopedisi: Vakit"
+    },
+    {
+     "g": "vacip",
+     "de": "1. Rekat: Tekbir-i İftitah, Subhâneke, dann 3 zusätzliche Tekbire (Zevâid): bei jedem Hände heben und wieder lösen, nach dem dritten falten. Dann Euzü/Besmele, Fâtiha, Sure, Rükû und Sedschde wie gewohnt.",
+     "tr": "1. rekât: iftitah tekbiri, sübhaneke, sonra 3 zevâid tekbir: her birinde eller kaldırılıp salınır, üçüncüden sonra bağlanır. Sonra eûzü-besmele, Fâtiha, sure, rükû ve secdeler.",
+     "src": "Diyanet; TDV İslâm Ansiklopedisi"
+    },
+    {
+     "g": "vacip",
+     "de": "2. Rekat (Hanefi): Fâtiha, Sure, dann 3 Zevâid-Tekbire (Hände heben und lösen), danach ein 4. Tekbir ohne Hände heben zum Rükû. Sedschde, Tahiyyât, Salavat, Selam.",
+     "tr": "2. rekât (Hanefî): Fâtiha, sure, sonra 3 zevâid tekbir (eller kaldırılıp salınır), ardından el kaldırmadan 4. tekbirle rükûya gidilir. Secdeler, tahiyyat, salavat, selam.",
+     "src": "Diyanet; TDV İslâm Ansiklopedisi"
+    },
+    {
+     "g": "mubah",
+     "de": "Die Einzelheiten (z. B. Tekbir-Anzahl der Schulen) unterscheiden sich; Şafi’i betet 7 und 5 Tekbire. Hier steht die Hanefi-Praxis. Im Zweifel dem Imam folgen.",
+     "tr": "Mezheplere göre tekbir sayısı değişir; Şâfiî 7 ve 5 tekbir getirir. Burada Hanefî uygulama yazılıdır. Tereddütte imama uyulur.",
+     "src": "Mezhep farkı"
+    },
+    {
+     "g": "sunnet",
+     "de": "Die Hutbe kommt nach dem Gebet (anders als am Freitag): zwei Predigten mit kurzem Sitzen dazwischen, der Imam leitet mit Takbiren ein, die Gemeinde spricht sie mit. Die Hutbe ist nach Hanefi Sünnet; man bleibt sitzen und hört still zu. Danach Dua.",
+     "tr": "Hutbe namazdan sonradır (Cuma’nın tersine): iki hutbe, arada kısa oturuş; imam tekbirlerle başlar, cemaat de tekbir getirir. Hutbe Hanefî’de sünnettir; oturup sessizce dinlenir. Ardından dua.",
      "src": "İslam ve İhsan: Bayram namazının kılınışı"
     },
     {
      "g": "sunnet",
-     "de": "Die Hutbe kommt nach dem Gebet (anders als am Freitag): zwei Predigten mit kurzem Sitzen dazwischen, der Imam leitet mit Takbiren ein, die Gemeinde spricht sie mit. Zuhören ist Pflicht; danach Dua.",
-     "tr": "Hutbe namazdan sonradır (Cuma’nın tersine): iki hutbe, arada kısa oturuş; imam tekbirlerle başlar, cemaat de tekbir getirir. Dinlemek gerekir; ardından dua.",
-     "src": "İslam ve İhsan: Bayram namazının kılınışı"
-    },
-    {
-     "g": "sunnet",
-     "de": "Danach: Glückwünsche und Umarmung der Männer (erlaubt), und auf dem Rückweg einen anderen Weg nehmen (Sünnet, überliefert von Cabir). Am Kurban-Bayram folgt die Schlachtung; dazu Teşrik-Tekbir nach jedem Farz-Gebet.",
+     "de": "Danach: sich gratulieren und umarmen (erlaubt) und auf dem Rückweg einen anderen Weg nehmen (Sünnet, überliefert von Cabir). Am Kurban-Bayram folgt die Schlachtung; dazu Teşrik-Tekbir nach jedem Farz-Gebet.",
      "tr": "Sonra: bayramlaşma, tokalaşıp sarılmak (caiz) ve dönüşte başka yoldan gelmek (sünnet, Câbir rivayeti). Kurban’da kesim yapılır; ayrıca her farzdan sonra teşrik tekbiri.",
      "src": "İslamQA 49014, 36442"
     },
@@ -1003,118 +1023,38 @@
    "items": [
     {
      "g": "farz",
-     "de": "Rot (kein Gebet, auch keine Kaza und Nafile): vom Sonnenaufgang bis etwa 45 Min. danach, kurz vor Öğle (Zenit, ca. 30 Min.), und die letzten ca. 45 Min. vor Sonnenuntergang (Akşam).",
-     "tr": "Kırmızı (namaz kılınmaz): güneş doğarken ve yaklaşık 45 dk. sonrasına kadar, istivâ (öğleden önce yaklaşık 30 dk.), güneş batmadan yaklaşık 45 dk. önce.",
-     "src": "Diyanet / Hanefî (App: Zeitenkarte)"
+     "de": "ROT 1 – ab Sonnenaufgang (Güneş) etwa 45 Min.: kein Gebet, auch kein Kaza und keine Nafile. Die Sabah-Zeit ist mit dem Sonnenaufgang vorbei.",
+     "tr": "KIRMIZI 1 – güneş doğduktan sonra yaklaşık 45 dk: kaza ve nafile dahil namaz kılınmaz. Güneşin doğmasıyla sabah vakti çıkmış olur.",
+     "src": "Müslim 831; Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?)"
     },
     {
      "g": "farz",
-     "de": "Ausnahme am Abend: Das Farz-Gebet des selben Tages (İkindi), das noch offen ist, darf auch bei Sonnenuntergang gebetet werden, aber nur an dem Tag selbst.",
-     "tr": "Akşam istisnası: o günün henüz kılınmamış ikindi farzı güneş batarken de kılınır (sadece o gün için).",
-     "src": "Hanefî"
-    },
-    {
-     "g": "mubah",
-     "de": "Orange (Nafile verboten, Farz/Kaza erlaubt): von İmsak (Fajr) bis Sonnenaufgang (nur Sabah-Sünnet und -Farz), und von İkindi-Farz bis Akşam (ohne die Rotphase).",
-     "tr": "Turuncu (nafile yok; farz/kaza serbest): sabah vaktinden güneşe kadar (yalnız sabah sünneti ve farzı), ikindi farzından akşama kadar.",
-     "src": "Diyanet / Hanefî"
-    },
-    {
-     "g": "mubah",
-     "de": "Kerahat-Zeiten ändern sich täglich je nach Ort. Die App zeigt sie auf der Gebetszeiten-Seite (Kerahat-/Nafile-Karte).",
-     "tr": "Kerahat vakitleri yer ve güne göre değişir; uygulama vakitler sayfasında gösterir."
-    }
-   ]
-  },
-  {
-   "id": "bayram_ablauf",
-   "de": "Bayram-Gebet: Ablauf bis zur Hutbe",
-   "tr": "Bayram namazı: hutbeye kadar akış",
-   "items": [
-    {
-     "g": "sunnet",
-     "de": "Vorher (Sünnet): Ghusl, Zähne putzen (Misvak), schönste saubere Kleidung, Duft, früh zum Gebetsort gehen, möglichst auf einem anderen Weg zurückkehren.",
-     "tr": "Öncesi (sünnet): gusül, misvak, en güzel temiz elbise, güzel koku, erken gitmek, dönüşte mümkünse başka yoldan gelmek.",
-     "src": "Diyanet İlmihal"
-    },
-    {
-     "g": "sunnet",
-     "de": "Ramazan-Bayram: Vor dem Gebet etwas essen (z. B. Datteln), Sadaka-i Fıtr vor dem Gebet geben, Tekbir leise auf dem Weg. Kurban-Bayram: Man isst erst nach dem Gebet, Tekbir laut auf dem Weg.",
-     "tr": "Ramazan Bayramı: namazdan önce bir şey yemek (hurma gibi), fitre namazdan önce vermek, yolda tekbiri gizlice getirmek. Kurban Bayramı: namazdan sonra yemek, yolda tekbiri sesli getirmek.",
-     "src": "Diyanet İlmihal; İslam ve İhsan"
-    },
-    {
-     "g": "vacip",
-     "de": "Zeit: Nach Sonnenaufgang, sobald die Kerahat-Zeit vorbei ist (ca. 45 Min. nach Güneş), bis kurz vor Zenit. Kein Ezan, keine Kamet. Nur in der Gemeinde, nicht allein.",
-     "tr": "Vakit: güneş doğup kerahat vakti çıktıktan sonra (güneşten yaklaşık 45 dk sonra) zevale kadar. Ezan ve kamet yoktur. Cemaatle kılınır, tek başına kılınmaz.",
-     "src": "Diyanet; Türkiye Gazetesi"
+     "de": "ROT 2 – Zenit, kurz vor Öğle: kein Gebet. Diyanet nennt etwa 10 Min., andere Quellen 10–15 oder mehr. Die App nimmt vorsichtshalber 30 Min.",
+     "tr": "KIRMIZI 2 – istivâ, öğleden hemen önce: namaz kılınmaz. Diyanet yaklaşık 10 dk der, başka kaynaklar 10–15 dk veya daha fazlasını söyler. Uygulama ihtiyaten 30 dk alır.",
+     "src": "Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?); Sorularlaislamiyet: İstiva vakti"
     },
     {
      "g": "farz",
-     "de": "Niyet: „Niyet ettim Allah rızası için Ramazan (bzw. Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
-     "tr": "Niyet: „Niyet ettim Allah rızası için Ramazan (veya Kurban) Bayramı namazını kılmaya, uydum hazır olan imama.“",
-     "src": "Diyanet"
+     "de": "ROT 3 – die letzten etwa 45 Min. vor Akşam: kein Kaza, keine Nafile. Ausnahme: Das İkindi-Farz desselben Tages betet man auch jetzt noch, wenn es offen ist – man lässt es nicht ausfallen.",
+     "tr": "KIRMIZI 3 – akşamdan önceki son yaklaşık 45 dk: kaza ve nafile yok. İstisna: O günün ikindi farzı kılınmadıysa bu vakitte de kılınır, kazaya bırakılmaz.",
+     "src": "Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?)"
     },
-    {
-     "g": "vacip",
-     "de": "1. Rekat: Tekbir-i İftitah, Subhâneke, dann 3 zusätzliche Tekbire (Zevâid): bei jedem Hände heben und wieder lösen, nach dem dritten falten. Dann Euzü/Besmele, Fâtiha, Sure, Rükû und Sedschde wie gewohnt.",
-     "tr": "1. rekât: iftitah tekbiri, sübhaneke, sonra 3 zevâid tekbir: her birinde eller kaldırılıp salınır, üçüncüden sonra bağlanır. Sonra eûzü-besmele, Fâtiha, sure, rükû ve secdeler.",
-     "src": "Diyanet; TDV İslâm Ansiklopedisi"
-    },
-    {
-     "g": "vacip",
-     "de": "2. Rekat (Hanefi): Fâtiha, Sure, dann 3 Zevâid-Tekbire (Hände heben und lösen), danach ein 4. Tekbir ohne Hände heben zum Rükû. Sedschde, Tahiyyât, Salavat, Selam.",
-     "tr": "2. rekât (Hanefî): Fâtiha, sure, sonra 3 zevâid tekbir (eller kaldırılıp salınır), ardından el kaldırmadan 4. tekbirle rükûya gidilir. Secdeler, tahiyyat, salavat, selam.",
-     "src": "Diyanet; TDV İslâm Ansiklopedisi"
-    },
-    {
-     "g": "sunnet",
-     "de": "Hutbe: Sie folgt dem Gebet (anders als bei Cuma). Zwei Teile, Sitzen dazwischen, mit Tekbir eingeleitet; sie anzuhören ist Sünnet. Danach Dua und Bayram-Gratulation.",
-     "tr": "Hutbe: namazdan sonra okunur (Cuma’nın aksine). İki bölüm, arada oturulur, tekbirle başlar; dinlemek sünnettir. Sonra dua ve bayramlaşma.",
-     "src": "Diyanet; Bayram namazı"
-    },
-    {
-     "g": "mubah",
-     "de": "Die Einzelheiten (z. B. Tekbir-Anzahl der Schulen) unterscheiden sich; Şafi’i betet 7 und 5 Tekbire. Hier steht die Hanefi-Praxis. Im Zweifel dem Imam folgen.",
-     "tr": "Mezheplere göre tekbir sayısı değişir; Şâfiî 7 ve 5 tekbir getirir. Burada Hanefî uygulama yazılıdır. Tereddütte imama uyulur.",
-     "src": "Mezhep farkı"
-    }
-   ]
-  },
-  {
-   "id": "kerahat_tabelle",
-   "de": "Kerahat-Zeiten: Tabelle",
-   "tr": "Kerahat vakitleri: tablo",
-   "items": [
     {
      "g": "farz",
-     "de": "ROT – Sonnenaufgang (Güneş) bis ca. 45 Min. danach: Kein Nafile, kein Kaza, keine Tilawet-Sedschde, kein Cenaze-Gebet (wenn schon bereit). Sabah-Farz ist vorbei, wenn die Sonne aufgeht.",
-     "tr": "KIRMIZI – Güneş doğuşundan yaklaşık 45 dk sonrasına: nafile, kaza, tilavet secdesi yok; cenaze namazı da (önceden hazırsa) kılınmaz. Güneş doğarsa sabah farzı geçer.",
+     "de": "In den drei roten Zeiten auch keine Tilâvet-Secde und kein Cenaze-Gebet, wenn beides schon vorher anstand.",
+     "tr": "Bu üç kırmızı vakitte, daha önce gerekmiş olan tilâvet secdesi ve daha önce hazır olan cenazenin namazı da kılınmaz.",
      "src": "Müslim 831; Diyanet İlmihal"
     },
     {
-     "g": "farz",
-     "de": "ROT – Zenit (kurz vor Öğle, ca. 10–15 Min.): Kein Nafile, kein Kaza. Cuma-Gebet ist erlaubt.",
-     "tr": "KIRMIZI – Zeval (öğleden önce yaklaşık 10–15 dk): nafile, kaza yok. Cuma namazı caizdir.",
-     "src": "Diyanet İlmihal"
-    },
-    {
-     "g": "farz",
-     "de": "ROT – Vor Sonnenuntergang (ca. 45 Min. bis Akşam): Kein Nafile, kein Kaza; nur das Asr-Farz vom selben Tag darf noch gebetet werden.",
-     "tr": "KIRMIZI – Batıştan önce (akşama yaklaşık 45 dk): nafile, kaza yok; yalnız o günün ikindi farzı kılınabilir.",
-     "src": "Diyanet İlmihal"
-    },
-    {
-     "g": "mustehab",
-     "de": "ORANGE – Nach dem Sabah-Gebet bis Güneş und nach dem İkindi-Gebet bis Akşam: Kein Nafile. Kaza-Gebete und Farz sind erlaubt.",
-     "tr": "TURUNCU – Sabah namazından güneşe, ikindi namazından akşama kadar: nafile kılınmaz. Kaza ve farz kılınabilir.",
-     "src": "Diyanet İlmihal"
+     "g": "mubah",
+     "de": "ORANGE – nur Nafile makruh: von İmsak bis Güneş (außer der Sabah-Sünnet) und nach dem İkindi-Farz bis zur roten Zeit. Farz und Kaza sind erlaubt.",
+     "tr": "TURUNCU – yalnız nafile mekruh: imsaktan güneşe kadar (sabahın sünneti hariç) ve ikindi farzından kırmızı vakte kadar. Farz ve kaza kılınabilir.",
+     "src": "Ebû Dâvûd (Ebû Saîd el-Hudrî); Diyanet Fetva Kurulu (İslam ve İhsan: Kerahet Vakti Ne Demek?)"
     },
     {
      "g": "mubah",
-     "de": "Praktisch: Die App zeigt die Zeiten für deinen Ort farbig (rot/orange) auf der Gebetszeiten-Seite. Quellen nennen leicht unterschiedliche Minuten.",
-     "tr": "Pratik: uygulama vakit sayfasında kerahat zamanlarını konumuna göre renkli gösterir (kırmızı/turuncu). Kaynaklarda dakikalar biraz farklıdır.",
-     "src": "App"
+     "de": "Die Zeiten ändern sich täglich. Die App zeigt sie für deinen Ort auf der Zeiten-Seite, färbt den Countdown im Widget und auf der Uhr und warnt dich im Kaza-Bereich.",
+     "tr": "Vakitler her gün değişir. Uygulama bulunduğun yer için vakitler sayfasında gösterir, widget ve saatteki geri sayımı renklendirir ve kaza bölümünde uyarır."
     }
    ]
   },
@@ -1130,6 +1070,23 @@
      "g": "farz",
      "de": "Pflicht bei Nisab (80,18 g Gold) über den Grundbedarf, wenn ein Mondjahr darüber vergangen ist. Satz 2,5 %.",
      "tr": "Temel ihtiyaç dışında nisaba (80,18 g altın) sahip olup üzerinden bir kamerî yıl geçince farz. Oran %2,5."
+    },
+    {
+     "g": "farz",
+     "de": "Wann rechnen? An deinem Stichtag: dem Hijri-Datum, an dem dein Vermögen erstmals den Nisab erreichte. Ein Mondjahr (ca. 354 Tage) später rechnest du, was du an diesem Tag besitzt. Danach jedes Jahr am selben Hijri-Tag.",
+     "tr": "Ne zaman hesaplanır? Malının ilk kez nisaba ulaştığı hicrî günde. Bir kamerî yıl (yaklaşık 354 gün) sonra o gün elinde bulunan mal hesaplanır; sonra her yıl aynı hicrî günde.",
+     "src": "Din İşleri Yüksek Kurulu (Yeni Şafak); İslam ve İhsan"
+    },
+    {
+     "g": "mubah",
+     "de": "Wann zahlen? Einen festen Monat gibt es nicht. Viele wählen den Ramadan oder einen Feiertag. Vorauszahlen vor dem Stichtag ist erlaubt. Ist die Zekat fällig, zögert man sie nicht ohne Grund hinaus.",
+     "tr": "Ne zaman verilir? Belirli bir ay şartı yoktur; birçok kişi Ramazan’ı veya bir bayramı seçer. Yıl dolmadan önce de verilebilir. Farz olduktan sonra özürsüz geciktirilmez.",
+     "src": "Din İşleri Yüksek Kurulu (Yeni Şafak); İslam ve İhsan"
+    },
+    {
+     "g": "mubah",
+     "de": "Wer sein Datum nicht mehr weiß, schätzt es und bleibt dabei. Die Erinnerung dafür stellst du unter Mehr → Erinnerungen → Zekat ein.",
+     "tr": "Tarihini hatırlamayan tahmin eder ve o güne sadık kalır. Hatırlatmayı Diğer → Hatırlatmalar → Zekât’ta ayarlayabilirsin."
     },
     {
      "g": "farz",
@@ -1328,13 +1285,13 @@
   },
   "2:201": {
    "ar": "وَمِنۡهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ",
-   "tr": "Rabbimiz! Bize dünyada iyiyi, ahirette de iyiyi ver, bizi ateşin azabından koru\" diyenler vardır",
-   "de": "Unter ihnen gibt es aber auch solche, die sagen: \"Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes, und bewahre uns vor der Strafe des (Höllen)feuers"
+   "tr": "\"Rabbimiz! Bize dünyada iyiyi, ahirette de iyiyi ver, bizi ateşin azabından koru\" diyenler vardır",
+   "de": "Unter ihnen gibt es aber auch solche, die sagen: \"Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes, und bewahre uns vor der Strafe des (Höllen)feuers.\""
   },
   "2:286": {
    "ar": "لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ",
    "tr": "Allah kişiye ancak gücünün yeteceği kadar yükler; kazandığı iyilik lehine, ettiği kötülük de aleyhinedir. Rabbimiz! Eğer unutacak veya yanılacak olursak bizi sorumlu tutma. Rabbimiz bizden öncekilere yüklediğin gibi, bize de ağır yük yükleme. Rabbimiz! Bize gücümüzün yetmeyeceği şeyi taşıtma, bizi affet, bizi bağışla, bize acı. Sen Mevlamızsın, kafirlere karşı bize yardım et",
-   "de": "Allah erlegt keiner Seele mehr auf, als sie zu leisten vermag. Ihr kommt (nur) zu, was sie verdient hat, und angelastet wird ihr (nur), was sie verdient hat. \"Unser Herr, belange uns nicht, wenn wir (etwas) vergessen oder einen Fehler begehen. Unser Herr, lege uns keine Bürde auf, wie Du sie denjenigen vor uns auferlegt hast. Unser Herr, bürde uns nichts auf, wozu wir keine Kraft haben. Verzeihe uns, vergib uns und erbarme Dich unser! Du bist unser Schutzherr. So verhilf uns zum Sieg über das ungläubige Volk"
+   "de": "Allah erlegt keiner Seele mehr auf, als sie zu leisten vermag. Ihr kommt (nur) zu, was sie verdient hat, und angelastet wird ihr (nur), was sie verdient hat. \"Unser Herr, belange uns nicht, wenn wir (etwas) vergessen oder einen Fehler begehen. Unser Herr, lege uns keine Bürde auf, wie Du sie denjenigen vor uns auferlegt hast. Unser Herr, bürde uns nichts auf, wozu wir keine Kraft haben. Verzeihe uns, vergib uns und erbarme Dich unser! Du bist unser Schutzherr. So verhilf uns zum Sieg über das ungläubige Volk.\""
   },
   "3:8": {
    "ar": "رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ",
@@ -1344,7 +1301,7 @@
   "7:23": {
    "ar": "قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ",
    "tr": "Her ikisi, \"Rabbimiz! Kendimize yazık ettik; bizi bağışlamaz ve bize merhamet etmezsen biz kaybedenlerden oluruz\" dediler",
-   "de": "Sie sagten: \"Unser Herr, wir haben uns selbst Unrecht zugefügt. Wenn Du uns nicht vergibst und Dich unser erbarmst, werden wir ganz gewiß zu den Verlorenen gehören"
+   "de": "Sie sagten: \"Unser Herr, wir haben uns selbst Unrecht zugefügt. Wenn Du uns nicht vergibst und Dich unser erbarmst, werden wir ganz gewiß zu den Verlorenen gehören.\""
   },
   "14:40": {
    "ar": "رَبِّ ٱجۡعَلۡنِي مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِيۚ رَبَّنَا وَتَقَبَّلۡ دُعَآءِ",
@@ -1359,7 +1316,7 @@
   "17:24": {
    "ar": "وَٱخۡفِضۡ لَهُمَا جَنَاحَ ٱلذُّلِّ مِنَ ٱلرَّحۡمَةِ وَقُل رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا",
    "tr": "Onlara acıyarak alçak gönüllülük kanatlarını ger ve: \"Rabbim! Küçükken beni yetiştirdikleri gibi sen de onlara merhamet et!\" de",
-   "de": "Und senke für sie aus Barmherzigkeit den Flügel der Demut und sag: \"Mein Herr, erbarme Dich ihrer, wie sie mich aufgezogen haben, als ich klein war"
+   "de": "Und senke für sie aus Barmherzigkeit den Flügel der Demut und sag: \"Mein Herr, erbarme Dich ihrer, wie sie mich aufgezogen haben, als ich klein war.\""
   },
   "20:114": {
    "ar": "فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",
@@ -1369,42 +1326,42 @@
   "21:87": {
    "ar": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبٗا فَظَنَّ أَن لَّن نَّقۡدِرَ عَلَيۡهِ فَنَادَىٰ فِي ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبۡحَٰنَكَ إِنِّي كُنتُ مِنَ ٱلظَّـٰلِمِينَ",
    "tr": "Zünnun (Balık Sahibi; Yunus) hakkında söylediğimizi de an. O, öfkelenerek giderken, kendisini sıkıntıya sokmayacağımızı sanmıştı; fakat sonunda karanlıklar içinde: \"Senden başka tanrı yoktur, Sen münezzehsin, doğrusu ben haksızlık edenlerdenim\" diye seslenmişti",
-   "de": "Und (auch) dem Mann mit dem Fisch', als er erzürnt wegging. Da meinte er, Wir würden ihm nicht (den Lebensunterhalt) bemessen. Dann rief er in den Finsternissen: \"Es gibt keinen Gott außer Dir! Preis sei Dir! Gewiß, ich gehöre zu den Ungerechten"
+   "de": "Und (auch) dem Mann mit dem Fisch', als er erzürnt wegging. Da meinte er, Wir würden ihm nicht (den Lebensunterhalt) bemessen. Dann rief er in den Finsternissen: \"Es gibt keinen Gott außer Dir! Preis sei Dir! Gewiß, ich gehöre zu den Ungerechten.\""
   },
   "25:74": {
    "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعۡيُنٖ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا",
    "tr": "Onlar: \"Rabbimiz! Bize eşlerimizden ve çocuklarımızdan gözümüzün aydınlığı olacak insanlar ihsan et ve bizi, Allah'a karşı gelmekten sakınanlara önder yap\" derler",
-   "de": "Und diejenigen, die sagen: \"Unser Herr, schenke uns an unseren Gattinnen und unseren Nachkommenschaften Grund zur Freude, und mache uns für die Rechtschaffenen zu einem Vorbild"
+   "de": "Und diejenigen, die sagen: \"Unser Herr, schenke uns an unseren Gattinnen und unseren Nachkommenschaften Grund zur Freude, und mache uns für die Rechtschaffenen zu einem Vorbild.\""
   },
   "23:118": {
    "ar": "وَقُل رَّبِّ ٱغۡفِرۡ وَٱرۡحَمۡ وَأَنتَ خَيۡرُ ٱلرَّـٰحِمِينَ",
-   "tr": "De ki: \"Rabbim! Bağışla, merhamet et, Sen merhamet edenlerin en hayırlısısın",
+   "tr": "De ki: \"Rabbim! Bağışla, merhamet et, Sen merhamet edenlerin en hayırlısısın\"",
    "de": "Und sag: Mein Herr, vergib und erbarme Dich, denn Du bist der Beste der Barmherzigen"
   },
   "59:10": {
    "ar": "وَٱلَّذِينَ جَآءُو مِنۢ بَعۡدِهِمۡ يَقُولُونَ رَبَّنَا ٱغۡفِرۡ لَنَا وَلِإِخۡوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلۡإِيمَٰنِ وَلَا تَجۡعَلۡ فِي قُلُوبِنَا غِلّٗا لِّلَّذِينَ ءَامَنُواْ رَبَّنَآ إِنَّكَ رَءُوفٞ رَّحِيمٌ",
    "tr": "Onlardan sonra gelenler: \"Rabbimiz! Bizi ve bizden önce inanmış olan kardeşlerimizi bağışla; kalbimizde müminlere karşı kin bırakma; Rabbimiz! Şüphesiz Sen şefkatlisin, merhametlisin\" derler",
-   "de": "Und diejenigen, die nach ihnen gekommen sind, sagen: \"Unser Herr, vergib uns und unseren Brüdern, die uns im Glauben vorausgegangen sind, und lasse in unseren Herzen keinen Groll sein gegen diejenigen, die glauben. Unser Herr, Du bist ja Gnädig und Barmherzig"
+   "de": "Und diejenigen, die nach ihnen gekommen sind, sagen: \"Unser Herr, vergib uns und unseren Brüdern, die uns im Glauben vorausgegangen sind, und lasse in unseren Herzen keinen Groll sein gegen diejenigen, die glauben. Unser Herr, Du bist ja Gnädig und Barmherzig.\""
   },
   "3:193": {
    "ar": "رَّبَّنَآ إِنَّنَا سَمِعۡنَا مُنَادِيٗا يُنَادِي لِلۡإِيمَٰنِ أَنۡ ءَامِنُواْ بِرَبِّكُمۡ فَـَٔامَنَّاۚ رَبَّنَا فَٱغۡفِرۡ لَنَا ذُنُوبَنَا وَكَفِّرۡ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلۡأَبۡرَارِ",
-   "tr": "Rabbimiz! Doğrusu biz Rabbinize inanın diye inanmaya çağıran bir çağırıcıyı işittik de iman ettik. Rabbimiz! Günahlarımızı bize bağışla, kötülüklerimizi ört, canımızi iyilerle beraber al",
-   "de": "Unser Herr, gewiß, wir hörten einen Rufer, der zum Glauben aufrief: .Glaubt an euren Herrn. Da glaubten wir. Unser Herr, vergib uns unsere Sünden, tilge unsere bösen Taten und berufe uns ab unter den Gütigen"
+   "tr": "Rabbimiz! Doğrusu biz Rabbinize inanın diye inanmaya çağıran bir çağırıcıyı işittik de iman ettik. Rabbimiz! Günahlarımızı bize bağışla, kötülüklerimizi ört, canımızı iyilerle beraber al",
+   "de": "Unser Herr, gewiß, wir hörten einen Rufer, der zum Glauben aufrief: „Glaubt an euren Herrn!“ Da glaubten wir. Unser Herr, vergib uns unsere Sünden, tilge unsere bösen Taten und berufe uns ab unter den Gütigen"
   },
   "46:15": {
    "ar": "وَوَصَّيۡنَا ٱلۡإِنسَٰنَ بِوَٰلِدَيۡهِ إِحۡسَٰنًاۖ حَمَلَتۡهُ أُمُّهُۥ كُرۡهٗا وَوَضَعَتۡهُ كُرۡهٗاۖ وَحَمۡلُهُۥ وَفِصَٰلُهُۥ ثَلَٰثُونَ شَهۡرًاۚ حَتَّىٰٓ إِذَا بَلَغَ أَشُدَّهُۥ وَبَلَغَ أَرۡبَعِينَ سَنَةٗ قَالَ رَبِّ أَوۡزِعۡنِيٓ أَنۡ أَشۡكُرَ نِعۡمَتَكَ ٱلَّتِيٓ أَنۡعَمۡتَ عَلَيَّ وَعَلَىٰ وَٰلِدَيَّ وَأَنۡ أَعۡمَلَ صَٰلِحٗا تَرۡضَىٰهُ وَأَصۡلِحۡ لِي فِي ذُرِّيَّتِيٓۖ إِنِّي تُبۡتُ إِلَيۡكَ وَإِنِّي مِنَ ٱلۡمُسۡلِمِينَ",
    "tr": "Biz insana, anne ve babasına karşı iyi davranmasını tavsiye etmişizdir; zira annesi, onu, karnında, zorluğa uğrayarak taşımış; onu güçlükle doğurmuştur. Taşınması ve sütten kesilmesi otuz ay sürer. Sonunda erginlik çağına erince ve kırk yaşına varınca: \"Rabbim! Bana ve anne babama verdiğin nimete şükretmemi ve benim hoşnut olacağın yararlı bir işi yapmamı sağla; bana verdiğin gibi soyuma da salah ver; doğrusu Sana yöneldim, ben, kendini Sana verenlerdenim\" demesi gerekir",
-   "de": "Und Wir haben dem Menschen anempfohlen, zu seinen Eltern gütig zu sein. Seine Mutter hat ihn unter Widerwillen getragen und unter Widerwillen zur Welt gebracht. Die (Zeit der) Schwangerschaft mit ihm bis zu seiner Entwöhnung (beträgt) dreißig Monate. Wenn er dann seine Vollreife erlangt hat und das Alter von vierzig Jahren erreicht hat, sagt er: \"Mein Herr, veranlasse mich, für Deine Gunst zu danken, die Du mir und meinen Eltern erwiesen hast, und rechtschaffen zu handeln, womit Du zufrieden bist. Und gib mir Rechtschaffenheit in meiner Nachkommenschaft. Ich wende mich Dir ja in Reue zu, und ich gehöre ja zu den (Dir) Ergebenen"
+   "de": "Und Wir haben dem Menschen anempfohlen, zu seinen Eltern gütig zu sein. Seine Mutter hat ihn unter Widerwillen getragen und unter Widerwillen zur Welt gebracht. Die (Zeit der) Schwangerschaft mit ihm bis zu seiner Entwöhnung (beträgt) dreißig Monate. Wenn er dann seine Vollreife erlangt hat und das Alter von vierzig Jahren erreicht hat, sagt er: \"Mein Herr, veranlasse mich, für Deine Gunst zu danken, die Du mir und meinen Eltern erwiesen hast, und rechtschaffen zu handeln, womit Du zufrieden bist. Und gib mir Rechtschaffenheit in meiner Nachkommenschaft. Ich wende mich Dir ja in Reue zu, und ich gehöre ja zu den (Dir) Ergebenen.\""
   },
   "28:24": {
    "ar": "فَسَقَىٰ لَهُمَا ثُمَّ تَوَلَّىٰٓ إِلَى ٱلظِّلِّ فَقَالَ رَبِّ إِنِّي لِمَآ أَنزَلۡتَ إِلَيَّ مِنۡ خَيۡرٖ فَقِيرٞ",
    "tr": "Musa onların davarlarını suladı. Sonra gölgeye çekildi: \"Rabbim! Doğrusu bana indireceğin hayra muhtacım\" dedi",
-   "de": "Da tränkte er ihnen (ihre Tiere). Hierauf zog er sich zurück in den Schatten und sagte: \"Mein Herr, ich bin dessen bedürftig, was Du auch immer an Gutem zu mir herabsendest"
+   "de": "Da tränkte er ihnen (ihre Tiere). Hierauf zog er sich zurück in den Schatten und sagte: \"Mein Herr, ich bin dessen bedürftig, was Du auch immer an Gutem zu mir herabsendest.\""
   },
   "18:10": {
    "ar": "إِذۡ أَوَى ٱلۡفِتۡيَةُ إِلَى ٱلۡكَهۡفِ فَقَالُواْ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةٗ وَهَيِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدٗا",
    "tr": "Birkaç genç mağaraya sığınmış: \"Rabbimiz! Katından bize rahmet ver ve işimizde doğruyu göster, bizi başarılı kıl\" demişlerdi",
-   "de": "Als die Jünglinge in der Höhle Zuflucht suchten und sagten: \"Unser Herr, gib uns Barmherzigkeit von Dir aus, und bereite uns in unserer Angelegenheit einen rechten (Aus)weg"
+   "de": "Als die Jünglinge in der Höhle Zuflucht suchten und sagten: \"Unser Herr, gib uns Barmherzigkeit von Dir aus, und bereite uns in unserer Angelegenheit einen rechten (Aus)weg.\""
   }
  }
 }

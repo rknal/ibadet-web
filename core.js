@@ -35,8 +35,10 @@ const D = {
     const g = t => +p.find(x => x.type === t).value;
     return { date: D.utc(g('year'), g('month'), g('day')), sec: g('hour') * 3600 + g('minute') * 60 + g('second') };
   },
-  offsetHours(zone, dt) { // Zeitzonen-Offset am Mittag dieses Tages
-    const t = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), 12));
+  // Zeitzonen-Offset am Mittag dieses Tages (oder genau jetzt)
+  offsetHours(zone, dt) { return D.offsetAt(zone, new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), 12))); },
+  offsetAt(zone, at) {
+    const t = new Date(Math.floor(at.getTime() / 60000) * 60000);
     const p = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(t);
     const g = k => +p.find(x => x.type === k).value;
     return (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute')) - t.getTime()) / 3600000;
@@ -80,7 +82,9 @@ const Calc = (() => {
     const dd = jd - 2451545.0, g = fix(357.529 + 0.98560028 * dd, 360), q = fix(280.459 + 0.98564736 * dd, 360);
     const l = fix(q + 1.915 * Math.sin(rad(g)) + 0.020 * Math.sin(rad(2 * g)), 360), e = 23.439 - 0.00000036 * dd;
     const ra = fix(deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(l)), Math.cos(rad(l)))) / 15, 24);
-    return [deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(l)))), q / 15 - ra];
+    // Um den 21. März springen q und ra an verschiedenen Tagen von 360° auf 0°: Zeitgleichung auf ±12 h normieren.
+    let eqt = q / 15 - ra; if (eqt > 12) eqt -= 24; else if (eqt < -12) eqt += 24;
+    return [deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(l)))), eqt];
   };
   const hourAngle = (angle, lat, decl) => { const v = (-Math.sin(rad(angle)) - Math.sin(rad(decl)) * Math.sin(rad(lat))) / (Math.cos(rad(decl)) * Math.cos(rad(lat))); return v > 1 || v < -1 ? NaN : deg(Math.acos(v)) / 15; };
   const profileId = (cc, lat) => cc === 'TR' ? 'tr' : Math.abs(lat) >= 45 ? 'eu' : 'tr';
@@ -95,7 +99,8 @@ const Calc = (() => {
     const asr = noon + hourAngle(asrAlt, lat, decl), night = 24 - (ss - sr);
     const pf = p.hlF ?? p.fajr / 60, pi = p.hlI ?? p.isha / 60, safeF = sr - pf * night, safeI = ss + pi * night;
     if (isNaN(fj) || fj < safeF) fj = safeF; if (isNaN(isha) || isha > safeI) isha = safeI;
-    return { imsak: fj * 60, gunes: sr * 60 + p.aS, ogle: noon * 60 + p.aD, ikindi: asr * 60 + p.aA, aksam: ss * 60 + p.aM, yatsi: isha * 60, noon: noon * 60,
+    const r = Math.round; // ganze Minuten: Countdown und angezeigte Uhrzeit meinen denselben Moment
+    return { imsak: r(fj * 60), gunes: r(sr * 60 + p.aS), ogle: r(noon * 60 + p.aD), ikindi: r(asr * 60 + p.aA), aksam: r(ss * 60 + p.aM), yatsi: r(isha * 60), noon: noon * 60,
       list() { return [this.imsak, this.gunes, this.ogle, this.ikindi, this.aksam, this.yatsi]; } };
   }
   const hm = min => { const x = ((Math.round(min) % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
@@ -116,7 +121,7 @@ const PLACES = [
 const Cfg = {
   get lang() { return Store.get('lang', 'DE'); }, setLang(v) { Store.set('lang', v); },
   get theme() { return Store.get('theme', 0); }, setTheme(v) { Store.set('theme', v, 'i'); },
-  get asr() { return Store.get('asr', 2); }, setAsr(v) { Store.set('asr', v, 'i'); },
+  get asr() { return Store.get('asr', 1); }, setAsr(v) { Store.set('asr', v, 'i'); },
   get method() { return Store.get('method', 'auto'); }, setMethod(v) { Store.set('method', v); },
   get tabs() { return String(Store.get('tabs', '0,1,2,3')).split(',').map(Number).filter(i => [0, 1, 2, 3, 5].includes(i)); },
   toggleTab(i) { const c = this.tabs, n = c.includes(i) ? c.filter(x => x !== i) : [...c, i]; if (!n.length) return; Store.set('tabs', [0, 1, 5, 2, 3].filter(x => n.includes(x)).join(',')); },
@@ -142,11 +147,11 @@ async function loadContent() {
 
 // Religiöse Tage berechnen (Port von HijriCalendar.events)
 function events(from, days) {
-  const out = []; const regaibDone = new Set();
+  const out = [];
   for (let i = 0; i < days; i++) {
     const dt = D.add(from, i), [hd, hm, hy] = Hijri.of(dt); if (!hm) continue;
     for (const e of Content.c.days) {
-      if (e.rule === 'regaib') { if (hm === 7 && D.dow(dt) === 5 && !regaibDone.has(hy)) { regaibDone.add(hy); out.push({ info: e, start: D.add(dt, -1), hijriYear: hy, night: true }); } continue; }
+      if (e.rule === 'regaib') { if (hm === 7 && hd <= 7 && D.dow(dt) === 5) out.push({ info: e, start: D.add(dt, -1), hijriYear: hy, night: true }); continue; }
       if (hm === e.m && hd === e.d) { const eve = e.rule === 'eve'; out.push({ info: e, start: eve ? D.add(dt, -1) : dt, hijriYear: hy, night: eve }); }
     }
   }
