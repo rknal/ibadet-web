@@ -68,12 +68,31 @@ function viewTimes() {
   return `<div class="hero"><div class="cdl" data-act="places"><span id="cdl"></span></div><div class="cd" id="cd">--:--:--</div></div>
   <div class="nav"><button data-act="prev">◀</button><div class="d" data-act="cal"><div style="${off ? 'color:var(--pri);font-weight:600' : ''}">${esc(dateTxt)}</div>${off ? `<div class="xs" style="color:var(--pri)" data-act="today">${t('Zurück zu heute', 'Bugüne dön')}</div>` : ''}</div><button data-act="next">▶</button></div>
   <div class="times" id="tms">${list.map((v, i) => `<div><div class="n" data-i="${i}">${NAMES[i][1]}</div><div class="v" data-i="${i}">${Calc.hm(v)}</div></div>`).join('')}</div>
-  <canvas class="sky" id="sky" width="720" height="340"></canvas><div class="xs mut" id="wxl" style="text-align:center"></div><div id="kbox"></div>${chkCard(today)}
+  <canvas class="sky" id="sky" width="720" height="340"></canvas><div class="xs mut" id="wxl" style="text-align:center"></div><div id="kbox"></div>${fastCard(today)}${chkCard(today)}
   <div class="row" style="margin:6px 0"><button class="btn o" data-act="month">${t('Gebetszeiten ganzer Monat', 'Aylık namaz vakitleri')}</button></div><div id="monthBox"></div>
   ${quoteCard(today)}
   ${sunnahCard(tt)}
   <div class="small mut" style="margin-top:14px">● ${tt.dy ? t('Diyanet-Tabelle', 'Diyanet cetveli') : t('berechnet', 'hesaplanmış') + ' · ' + esc(Calc.label(Calc.resolve(Cfg.method, place.cc, place.lat), TR()))}</div>
   ${Cfg.source === 'diyanet' && !tt.dy ? `<div class="xs mut" id="dyMsg">${place.dyId ? t('Die Diyanet-Tabelle ist noch nicht geladen. Bis dahin rechnet die App selbst.', 'Diyanet cetveli henüz yüklenmedi. O zamana kadar uygulama kendisi hesaplar.') : t('Für diesen Ort gibt es hier keine Diyanet-Tabelle. Wähle ihn unter „Aus der Diyanet-Liste“.', 'Bu konum için cetvel yok. Konumu „Diyanet listesinden“ seç.')}</div>` : ''}`;
+}
+// Hinweis auf den nächsten Fastentag (heute bis 3 Tage vorher)
+function fastCard(today) {
+  for (let i = 0; i <= 3; i++) {
+    const dt = D.add(today, i), ids = Fast.startsOn(dt), ks = Fast.KINDS.filter(k => k.id !== 'mt' && ids.includes(k.id)); if (!ks.length) continue;
+    const when = i === 0 ? t('heute', 'bugün') : i === 1 ? t('morgen', 'yarın') : t(`in ${i} Tagen`, `${i} gün sonra`), n = Kaza.remaining('ORUC');
+    return `<div class="card"><div class="row"><b class="sp">🌙 ${t('Fasten', 'Oruç')} ${when}</b><span class="small mut">${esc(fmtDate(dt, true))}</span></div>${ks.map(k => `<div class="small" style="margin-top:4px"><b>${esc(tx(k))}</b><br>${esc(TR() ? k.textTr : k.textDe)} <span class="xs mut">${esc(k.src)}</span></div>`).join('')}${n > 0 && !ids.includes('ramazan') ? `<div class="small" style="margin-top:4px">${t(`Du hast ${n} Kaza-Fastentage offen: Du kannst dafür auch Niyet auf Kaza fassen.`, `${n} kaza orucun var: kazaya niyet edebilirsin.`)}</div>` : ''}</div>`;
+  }
+  return '';
+}
+// Abo-Kalender mit Erinnerung: der einzige Weg ohne Server und Apple-Konto, auf dem iPhone vorher zu erinnern
+let fcLead = '12', fcMt = 0;
+function fastCalCard() {
+  const url = new URL(`kalender/fasten-${TR() ? 'tr' : 'de'}-${fcLead}${fcMt ? '-mt' : ''}.ics`, location.href), ch = (on, act, v, l) => `<button class="chip ${on ? 'on' : ''}" data-act="${act}" data-v="${v}">${l}</button>`;
+  return `<div class="card"><h3>🔔 ${t('Vorher ans Fasten erinnern', 'Oruçtan önce hatırlat')}</h3><p class="small">${t('Das iPhone erinnert dich über seinen eigenen Kalender, auch wenn diese App zu ist.', 'iPhone, bu uygulama kapalıyken de kendi takviminden hatırlatır.')}</p>
+  <label>${t('Wann (jeweils 18 Uhr)', 'Ne zaman (saat 18\'de)')}</label><div>${[['1', t('1 Tag vorher', '1 gün önce')], ['2', t('2 Tage vorher', '2 gün önce')], ['12', t('2 Tage und 1 Tag vorher', '2 gün ve 1 gün önce')], ['3', t('3 Tage vorher', '3 gün önce')]].map(a => ch(fcLead === a[0], 'fcL', a[0], a[1])).join('')}</div>
+  <label>${t('Zusätzlich', 'Ek olarak')}</label><div>${ch(fcMt, 'fcM', 1, t('jeden Montag und Donnerstag', 'her pazartesi ve perşembe'))}</div>
+  <a class="btn" style="display:inline-block;margin-top:8px;text-decoration:none" href="${url.href.replace(/^https?:/, 'webcal:')}">${t('Kalender abonnieren', 'Takvime abone ol')}</a>
+  <p class="xs mut">${t('Danach „Abonnieren“ antippen. Steht dort „Hinweise entfernen“, muss es aus sein. Enthalten: Ramadan-Beginn, Şevval, Zilhicce, Arefe, Aşure und die Weißen Tage, bis 2036. Zum Ändern das alte Abo in der Kalender-App löschen und neu abonnieren.', 'Sonra „Abone Ol“a dokun. „Uyarıları sil“ seçeneği varsa kapalı olmalı. İçerik: Ramazan başı, Şevval, Zilhicce, Arefe, Aşure ve eyyâm-ı bîz, 2036\'ya kadar. Değiştirmek için Takvim uygulamasında eski aboneliği sil, yeniden abone ol.')}</p></div>`;
 }
 let chkOpen = false, sunOpen = false;
 function chkBody(id, date) {
@@ -303,7 +322,7 @@ function practices(list) { return (list || []).map(p => `<div class="small" styl
 function verse(ref) { const v = Content.c.quran[ref] || Content.c2.quran[ref]; if (!v) return ''; return `<div class="q"><div class="ar">${esc(v.ar)}</div><div class="small">${esc(TR() ? v.tr : v.de)}</div><div class="xs mut">Koran ${esc(ref)}</div></div>`; }
 function viewCal() {
   const today = nowP().date, evs = events(today, 400).slice(0, 14);
-  return `<div class="card"><div class="mut small">${t('Heute', 'Bugün')}</div><div style="font:700 20px Georgia">${esc(Hijri.label(today))}</div><div class="small">${esc(fmtDate(today, true))}</div></div>` +
+  return `<div class="card"><div class="mut small">${t('Heute', 'Bugün')}</div><div style="font:700 20px Georgia">${esc(Hijri.label(today))}</div><div class="small">${esc(fmtDate(today, true))}</div></div>` + fastCalCard() +
     evs.map((e, i) => { const days = D.diff(today, e.start); const when = days === 0 ? t('heute', 'bugün') : days < 0 ? t('läuft', 'devam ediyor') : t('in ', '') + days + t(' Tagen', ' gün sonra');
       return `<div class="card" data-act="ev" data-i="${i}" style="cursor:pointer"><div class="row"><b class="sp">${esc(tx(e.info.name || { de: e.info.de, tr: e.info.tr }))}${e.night ? ' 🌙' : ''}</b><span class="small mut">${when}</span></div><div class="xs mut">${esc(fmtDate(e.start, true))} · ${e.hijriYear}</div></div>`; }).join('');
 }
@@ -427,6 +446,7 @@ document.addEventListener('click', e => {
     case 'zsel': zSel = id; render(); break; case 'zinc': { const r = Zikir.inc(id); if (r && navigator.vibrate) navigator.vibrate(120); render(); break; }
     case 'zreset': Zikir.reset(id); render(); break; case 'znew': zikirForm(null); break; case 'zedit': zikirForm(Zikir.list().find(z => z.id === id)); break;
     case 'zdel': if (confirm(t('Diesen Zikir löschen?', 'Bu zikir silinsin mi?'))) { Zikir.del(id); zSel = null; render(); } break;
+    case 'fcL': fcLead = v; render(); break; case 'fcM': fcMt = fcMt ? 0 : 1; render(); break;
     case 'ev': eventDialog(events(nowP().date, 400).slice(0, 14)[+el.dataset.i]); break;
     case 'sub': sub = el.dataset.s; render(); $('#main').scrollTop = 0; break;
     case 'sTheme': Cfg.setTheme(+v); applyTheme(); render(); break; case 'sLang': Cfg.setLang(v); shell(); break; case 'sAsr': Cfg.setAsr(+v); render(); break; case 'sKer': Cfg.setKerNoon(+v); render(); break;

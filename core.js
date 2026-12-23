@@ -266,6 +266,28 @@ function events(from, days) {
   return out.filter(ev => ev.start >= from || D.add(ev.start, lenOf(ev)) >= from).sort((a, b) => a.start - b.start);
 }
 
+// ---------- Fastentage (gleiche Regeln wie Fast.kt) ----------
+const Fast = {
+  KINDS: [
+    { id: 'ramazan', de: 'Ramadan beginnt', tr: 'Ramazan başlıyor', textDe: 'Erster Fastentag (Farz). Sahur und Niyet vorbereiten.', textTr: 'İlk oruç günü (farz). Sahur ve niyet için hazırlan.', src: 'Bakara 183–185' },
+    { id: 'sevval', de: 'Sechs Tage Şevval', tr: 'Altı gün Şevval orucu', textDe: 'Ab diesem Tag bis Monatsende sechs Tage fasten, am Stück oder verteilt.', textTr: 'Bu günden ay sonuna kadar altı gün; peş peşe veya aralıklı.', src: 'Müslim 1164' },
+    { id: 'zilhicce', de: 'Zilhicce, Tag 1 bis 9', tr: 'Zilhicce, 1–9. günler', textDe: 'Die ersten neun Tage sind zum Fasten empfohlen, auch einzelne davon.', textTr: 'İlk dokuz gün oruç müstehaptır; bir kısmı da tutulabilir.', src: 'Ebu Davud 2437' },
+    { id: 'arefe', de: 'Arefe-Tag', tr: 'Arefe günü', textDe: 'Fasten für alle, die nicht auf Hadsch sind. Am Tag danach (Bayram) nicht fasten.', textTr: 'Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutulmaz.', src: 'Müslim 1162' },
+    { id: 'asure', de: 'Aşure (9. und 10. Muharrem)', tr: 'Aşure (9–10 Muharrem)', textDe: 'Faste den 9. und 10. oder den 10. und 11. Muharrem, nicht nur den 10.', textTr: '9–10 veya 10–11 Muharrem oruç; yalnız 10. gün tutulmaz.', src: 'Müslim 1134, 1162' },
+    { id: 'biz', de: 'Weiße Tage (Eyyâm-ı bîz)', tr: 'Eyyâm-ı bîz', textDe: 'Die drei Tage um den Vollmond: 13., 14. und 15. des Monats (im Zilhicce nur 14. und 15.).', textTr: 'Dolunay günleri: ayın 13, 14 ve 15\'i (Zilhicce\'de yalnız 14 ve 15).', src: 'Nesai 2420, Tirmizi 761' },
+    { id: 'mt', de: 'Montag / Donnerstag', tr: 'Pazartesi / perşembe', textDe: 'Freiwilliges Fasten am Montag und Donnerstag.', textTr: 'Pazartesi ve perşembe nafile orucu.', src: 'Tirmizi 747' }
+  ],
+  startsOn(dt) {
+    const [d, m] = Hijri.of(dt), out = [], w = D.dow(dt);
+    if (m === 9) return d === 1 ? ['ramazan'] : out;
+    if ((m === 10 && d === 1) || (m === 12 && d >= 10 && d <= 13)) return out; // Fasten verboten
+    if (m === 10 && d === 2) out.push('sevval'); if (m === 12 && d === 1) out.push('zilhicce'); if (m === 12 && d === 9) out.push('arefe'); if (m === 1 && d === 9) out.push('asure');
+    if (d === (m === 12 ? 14 : 13)) out.push('biz'); // 13. Zilhicce ist Teşrik-Tag
+    if (w === 1 || w === 4) out.push('mt');
+    return out;
+  }
+};
+
 // ---------- Kaza (Port von KazaStore.kt, gleiche Schlüssel) ----------
 const KT = ['SABAH', 'OGLE', 'IKINDI', 'AKSAM', 'YATSI', 'VITR', 'ORUC'];
 const KT_LABEL = {

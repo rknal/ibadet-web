@@ -1,0 +1,2638 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ibadet Defteri//Fasten//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Oruç günleri
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:fasten-biz-20270121@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270124
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20270208@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20270310@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20270321@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270324
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20270420@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270423
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20270507@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270516
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20270515@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20270520@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270522
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20270614@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270616
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20270618@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270621
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20270717@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270720
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20270815@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270818
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20270914@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270917
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20271013@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271013
+DTEND;VALUE=DATE:20271016
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20271112@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271112
+DTEND;VALUE=DATE:20271115
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20271211@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271214
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20280110@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280110
+DTEND;VALUE=DATE:20280113
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20280128@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280128
+DTEND;VALUE=DATE:20280129
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20280227@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280227
+DTEND;VALUE=DATE:20280228
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20280309@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280309
+DTEND;VALUE=DATE:20280312
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20280408@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280408
+DTEND;VALUE=DATE:20280411
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20280426@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280426
+DTEND;VALUE=DATE:20280505
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20280504@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280504
+DTEND;VALUE=DATE:20280505
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20280509@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280509
+DTEND;VALUE=DATE:20280511
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20280602@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280602
+DTEND;VALUE=DATE:20280604
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20280606@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280606
+DTEND;VALUE=DATE:20280609
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20280706@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280706
+DTEND;VALUE=DATE:20280709
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20280804@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280804
+DTEND;VALUE=DATE:20280807
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20280902@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280902
+DTEND;VALUE=DATE:20280905
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20281002@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281005
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20281031@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281031
+DTEND;VALUE=DATE:20281103
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20281130@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281130
+DTEND;VALUE=DATE:20281203
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20281229@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281229
+DTEND;VALUE=DATE:20290101
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20290116@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290116
+DTEND;VALUE=DATE:20290117
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20290215@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290215
+DTEND;VALUE=DATE:20290216
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20290226@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290226
+DTEND;VALUE=DATE:20290301
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20290328@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290328
+DTEND;VALUE=DATE:20290331
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20290415@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290415
+DTEND;VALUE=DATE:20290424
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20290423@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290423
+DTEND;VALUE=DATE:20290424
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20290428@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290428
+DTEND;VALUE=DATE:20290430
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20290523@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290523
+DTEND;VALUE=DATE:20290525
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20290527@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290527
+DTEND;VALUE=DATE:20290530
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20290625@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290625
+DTEND;VALUE=DATE:20290628
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20290725@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290725
+DTEND;VALUE=DATE:20290728
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20290823@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290823
+DTEND;VALUE=DATE:20290826
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20290921@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20290921
+DTEND;VALUE=DATE:20290924
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20291021@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20291021
+DTEND;VALUE=DATE:20291024
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20291119@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20291119
+DTEND;VALUE=DATE:20291122
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20291219@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20291219
+DTEND;VALUE=DATE:20291222
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20300105@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300105
+DTEND;VALUE=DATE:20300106
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20300205@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300205
+DTEND;VALUE=DATE:20300206
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20300216@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300216
+DTEND;VALUE=DATE:20300219
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20300317@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300317
+DTEND;VALUE=DATE:20300320
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20300404@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300404
+DTEND;VALUE=DATE:20300413
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20300412@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300412
+DTEND;VALUE=DATE:20300413
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20300417@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300417
+DTEND;VALUE=DATE:20300419
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20300512@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300512
+DTEND;VALUE=DATE:20300514
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20300516@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300516
+DTEND;VALUE=DATE:20300519
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20300614@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300614
+DTEND;VALUE=DATE:20300617
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20300714@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300714
+DTEND;VALUE=DATE:20300717
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20300813@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300813
+DTEND;VALUE=DATE:20300816
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20300911@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20300911
+DTEND;VALUE=DATE:20300914
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20301010@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20301010
+DTEND;VALUE=DATE:20301013
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20301109@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20301109
+DTEND;VALUE=DATE:20301112
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20301208@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20301208
+DTEND;VALUE=DATE:20301211
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20301226@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20301226
+DTEND;VALUE=DATE:20301227
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20310125@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310125
+DTEND;VALUE=DATE:20310126
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20310205@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310205
+DTEND;VALUE=DATE:20310208
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20310307@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310307
+DTEND;VALUE=DATE:20310310
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20310324@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310324
+DTEND;VALUE=DATE:20310402
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20310401@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310401
+DTEND;VALUE=DATE:20310402
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20310406@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310406
+DTEND;VALUE=DATE:20310408
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20310501@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310501
+DTEND;VALUE=DATE:20310503
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20310505@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310505
+DTEND;VALUE=DATE:20310508
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20310603@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310603
+DTEND;VALUE=DATE:20310606
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20310703@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310703
+DTEND;VALUE=DATE:20310706
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20310802@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310802
+DTEND;VALUE=DATE:20310805
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20310831@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310831
+DTEND;VALUE=DATE:20310903
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20310930@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20310930
+DTEND;VALUE=DATE:20311003
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20311029@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20311029
+DTEND;VALUE=DATE:20311101
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20311128@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20311128
+DTEND;VALUE=DATE:20311201
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20311215@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20311215
+DTEND;VALUE=DATE:20311216
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20320115@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320115
+DTEND;VALUE=DATE:20320116
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20320126@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320126
+DTEND;VALUE=DATE:20320129
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20320224@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320224
+DTEND;VALUE=DATE:20320227
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20320313@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320313
+DTEND;VALUE=DATE:20320322
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20320321@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320321
+DTEND;VALUE=DATE:20320322
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20320326@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320326
+DTEND;VALUE=DATE:20320328
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20320419@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320419
+DTEND;VALUE=DATE:20320421
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20320423@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320423
+DTEND;VALUE=DATE:20320426
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20320523@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320523
+DTEND;VALUE=DATE:20320526
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20320621@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320621
+DTEND;VALUE=DATE:20320624
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20320721@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320721
+DTEND;VALUE=DATE:20320724
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20320819@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320819
+DTEND;VALUE=DATE:20320822
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20320918@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20320918
+DTEND;VALUE=DATE:20320921
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20321018@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20321018
+DTEND;VALUE=DATE:20321021
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20321116@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20321116
+DTEND;VALUE=DATE:20321119
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20321204@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20321204
+DTEND;VALUE=DATE:20321205
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20330103@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330103
+DTEND;VALUE=DATE:20330104
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20330114@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330114
+DTEND;VALUE=DATE:20330117
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20330213@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330213
+DTEND;VALUE=DATE:20330216
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20330302@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330302
+DTEND;VALUE=DATE:20330311
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20330310@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330310
+DTEND;VALUE=DATE:20330311
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20330315@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330315
+DTEND;VALUE=DATE:20330317
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20330409@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330409
+DTEND;VALUE=DATE:20330411
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20330413@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330413
+DTEND;VALUE=DATE:20330416
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20330512@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330512
+DTEND;VALUE=DATE:20330515
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20330610@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330610
+DTEND;VALUE=DATE:20330613
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20330710@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330710
+DTEND;VALUE=DATE:20330713
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20330808@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330808
+DTEND;VALUE=DATE:20330811
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20330907@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20330907
+DTEND;VALUE=DATE:20330910
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20331007@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20331007
+DTEND;VALUE=DATE:20331010
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20331105@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20331105
+DTEND;VALUE=DATE:20331108
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20331123@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20331123
+DTEND;VALUE=DATE:20331124
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20331224@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20331224
+DTEND;VALUE=DATE:20331225
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340104@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340104
+DTEND;VALUE=DATE:20340107
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340202@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340202
+DTEND;VALUE=DATE:20340205
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20340220@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340220
+DTEND;VALUE=DATE:20340301
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20340228@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340228
+DTEND;VALUE=DATE:20340301
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340305@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340305
+DTEND;VALUE=DATE:20340307
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20340329@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340329
+DTEND;VALUE=DATE:20340331
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340402@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340402
+DTEND;VALUE=DATE:20340405
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340502@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340502
+DTEND;VALUE=DATE:20340505
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340531@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340531
+DTEND;VALUE=DATE:20340603
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340629@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340629
+DTEND;VALUE=DATE:20340702
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340729@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340729
+DTEND;VALUE=DATE:20340801
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340827@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340827
+DTEND;VALUE=DATE:20340830
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20340926@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20340926
+DTEND;VALUE=DATE:20340929
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20341025@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20341025
+DTEND;VALUE=DATE:20341028
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20341112@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20341112
+DTEND;VALUE=DATE:20341113
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20341213@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20341213
+DTEND;VALUE=DATE:20341214
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20341224@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20341224
+DTEND;VALUE=DATE:20341227
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20350123@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350123
+DTEND;VALUE=DATE:20350126
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20350209@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350209
+DTEND;VALUE=DATE:20350218
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20350217@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350217
+DTEND;VALUE=DATE:20350218
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20350222@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350222
+DTEND;VALUE=DATE:20350224
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20350319@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350319
+DTEND;VALUE=DATE:20350321
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20350323@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350323
+DTEND;VALUE=DATE:20350326
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20350421@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350421
+DTEND;VALUE=DATE:20350424
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20350521@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350521
+DTEND;VALUE=DATE:20350524
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20350619@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350619
+DTEND;VALUE=DATE:20350622
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20350718@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350718
+DTEND;VALUE=DATE:20350721
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20350817@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350817
+DTEND;VALUE=DATE:20350820
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20350915@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20350915
+DTEND;VALUE=DATE:20350918
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20351015@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20351015
+DTEND;VALUE=DATE:20351018
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20351101@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20351101
+DTEND;VALUE=DATE:20351102
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20351202@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20351202
+DTEND;VALUE=DATE:20351203
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20351213@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20351213
+DTEND;VALUE=DATE:20351216
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20360112@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360112
+DTEND;VALUE=DATE:20360115
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-zilhicce-20360130@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360130
+DTEND;VALUE=DATE:20360208
+SUMMARY:Oruç: Zilhicce\, 1–9. günler
+DESCRIPTION:İlk dokuz gün oruç müstehaptır\; bir kısmı da tutulabil
+ ir. (Ebu Davud 2437) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Zilhicce\, 1–9. günler
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-arefe-20360207@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360207
+DTEND;VALUE=DATE:20360208
+SUMMARY:Oruç: Arefe günü
+DESCRIPTION:Hacda olmayanlar için oruç. Ertesi gün (bayram) oruç tutul
+ maz. (Müslim 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız kaz
+ aya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Arefe günü
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20360212@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360212
+DTEND;VALUE=DATE:20360214
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-asure-20360307@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360307
+DTEND;VALUE=DATE:20360309
+SUMMARY:Oruç: Aşure (9–10 Muharrem)
+DESCRIPTION:9–10 veya 10–11 Muharrem oruç\; yalnız 10. gün tutulmaz
+ . (Müslim 1134\, 1162) Bu gün kaza orucu da tutabilirsin (niyet yalnız
+  kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Aşure (9–10 Muharrem)
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20360311@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360311
+DTEND;VALUE=DATE:20360314
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20360410@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360410
+DTEND;VALUE=DATE:20360413
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20360509@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360509
+DTEND;VALUE=DATE:20360512
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20360608@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360608
+DTEND;VALUE=DATE:20360611
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20360707@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360707
+DTEND;VALUE=DATE:20360710
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20360805@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360805
+DTEND;VALUE=DATE:20360808
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20360904@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20360904
+DTEND;VALUE=DATE:20360907
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20361003@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20361003
+DTEND;VALUE=DATE:20361006
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-ramazan-20361020@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20361020
+DTEND;VALUE=DATE:20361021
+SUMMARY:Oruç: Ramazan başlıyor
+DESCRIPTION:İlk oruç günü (farz). Sahur ve niyet için hazırlan. (Bak
+ ara 183–185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Ramazan başlıyor
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-sevval-20361120@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20361120
+DTEND;VALUE=DATE:20361121
+SUMMARY:Oruç: Altı gün Şevval orucu
+DESCRIPTION:Bu günden ay sonuna kadar altı gün\; peş peşe veya aralı
+ klı. (Müslim 1164) Bu gün kaza orucu da tutabilirsin (niyet yalnız ka
+ zaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Altı gün Şevval orucu
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20361201@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20361201
+DTEND;VALUE=DATE:20361204
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fasten-biz-20361231@ibadet-defteri
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20361231
+DTEND;VALUE=DATE:20370103
+SUMMARY:Oruç: Eyyâm-ı bîz
+DESCRIPTION:Dolunay günleri: ayın 13\, 14 ve 15'i (Zilhicce'de yalnız 1
+ 4 ve 15). (Nesai 2420\, Tirmizi 761) Bu gün kaza orucu da tutabilirsin (
+ niyet yalnız kazaya).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oruç: Eyyâm-ı bîz
+TRIGGER:-PT30H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
