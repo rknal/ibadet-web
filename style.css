@@ -52,3 +52,5 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}
 .nav .d{font-size:15px}
 [data-act],[data-tab],[data-p]{cursor:pointer;touch-action:manipulation}
 .cdl{padding:6px 12px;display:inline-block}
+
+.pr{display:flex;flex-direction:column;width:100%;min-height:46px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;padding:7px 4px;cursor:pointer;touch-action:manipulation}#pRes{max-height:44vh;overflow-y:auto;-webkit-overflow-scrolling:touch}

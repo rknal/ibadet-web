@@ -149,15 +149,51 @@ const Cfg = {
   get gender() { return Store.get('gender', 'm'); }, setGender(v) { Store.set('gender', v); },
   get placeId() { return Store.get('place', 'giessen'); }, setPlace(v) { Store.set('place', v); },
   customPlaces() { try { return JSON.parse(Store.get('web_places', '[]')); } catch (e) { return []; } },
+  // In der Android-App gewählte Diyanet-Orte (kommen über die Sicherung mit)
+  androidPlaces() { try { return JSON.parse(Store.get('dy_places', '[]')).filter(p => p.lat || p.lng).map(p => ({ ...p, id: 'dy:' + p.id, zone: p.zone || 'Europe/Berlin' })); } catch (e) { return []; } },
   addCustom(p) { const l = Cfg.customPlaces().filter(x => x.id !== p.id); l.push(p); Store.set('web_places', JSON.stringify(l)); },
   removeCustom(id) { Store.set('web_places', JSON.stringify(Cfg.customPlaces().filter(x => x.id !== id))); },
   place() {
     const id = Cfg.placeId;
     if (id === 'gps') return { id, name: Store.get('gps_name', 'GPS'), lat: Store.get('gps_lat', 50.5841), lng: Store.get('gps_lng', 8.6784), zone: Intl.DateTimeFormat().resolvedOptions().timeZone, cc: Store.get('gps_cc', '') };
-    return Cfg.customPlaces().find(p => p.id === id) || PLACES.find(p => p.id === id) || PLACES[0];
+    return Cfg.customPlaces().find(p => p.id === id) || Cfg.androidPlaces().find(p => p.id === id) || PLACES.find(p => p.id === id) || PLACES[0];
   },
   times(date, place) { const p = place || Cfg.place(); return Calc.compute(date, p.lat, p.lng, p.zone, Calc.resolve(Cfg.method, p.cc, p.lat), Cfg.asr, Cfg.kerNoon); }
 };
+
+// ---------- Ortssuche (GeoNames, CC BY 4.0; gleiche Liste wie GeoMatch.kt: 170.000 Orte ab 1000 Einwohnern) ----------
+const Geo = (() => {
+  let list = null, tzs = [], loading = null;
+  // Vergleichsform wie in der Android-App: ohne Akzente, nur a–z, ae/oe/ue gleich ä/ö/ü
+  const key = s => s.toLowerCase().replace(/ß/g, 'ss').replace(/ı/g, 'i').normalize('NFD').replace(/[^a-z]/g, '').replace(/([aou])e/g, '$1');
+  const load = () => list ? Promise.resolve() : loading || (loading = (async () => {
+    const r = await fetch('data/places.txt'); if (!r.ok) throw new Error('places');
+    const lines = (await r.text()).split('\n'), out = [];
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i]; if (l.startsWith('#tz\t')) { tzs = l.slice(4).trim().split(';'); continue; }
+      const f = l.split('\t'); if (f.length < 6) continue;
+      out.push({ name: f[0], cc: f[1], tz: +f[2], pop: +f[3], lat: +f[4], lng: +f[5], k: key(f[0]), a: f[6] ? f[6].split(';').map(key) : null });
+      if (i % 20000 === 19999) await new Promise(z => setTimeout(z)); // Oberfläche bleibt bedienbar
+    }
+    list = out;
+  })().catch(e => { loading = null; throw e; }));
+  const zone = p => tzs[p.tz] || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const dist = (a, la, lo) => { const x = (((a.lng - lo + 540) % 360) - 180) * Math.cos(la * Math.PI / 180), y = a.lat - la; return x * x + y * y; };
+  const nearest = (la, lo, ok) => { let b = null, bd = Infinity; for (const p of list) { if (ok && !ok(p)) continue; const d = dist(p, la, lo); if (d < bd) { bd = d; b = p; } } return b; };
+  const find = (q, cc, max = 40) => {
+    const w = key(q); if (w.length < 2 && !cc) return [];
+    const hit = [];
+    for (const p of list) {
+      if (cc && p.cc !== cc) continue;
+      const r = !w ? 0 : p.k === w ? 0 : p.a && p.a.includes(w) ? 1 : p.k.startsWith(w) ? 2 : p.a && p.a.some(x => x.startsWith(w)) ? 3 : w.length >= 3 && p.k.includes(w) ? 4 : -1;
+      if (r >= 0) hit.push([r, p]);
+    }
+    return hit.sort((a, b) => a[0] - b[0] || b[1].pop - a[1].pop).slice(0, max).map(x => x[1]);
+  };
+  // Kleine Orte mit häufigem Namen (Linden, Neustadt …) unterscheidbar machen
+  const near = p => { if (p.pop >= 100) return ''; const n = nearest(p.lat, p.lng, x => x.cc === p.cc && x.pop >= 50 && x !== p); return n ? n.name : ''; };
+  return { load, find, near, nearest: (la, lo) => nearest(la, lo), zone, key, countries: () => [...new Set(list.map(p => p.cc))] };
+})();
 
 // ---------- Inhalte ----------
 const Content = { c: null, c2: null, k2: null, quotes: [], chk: {}, sun: { list: [], anytime: [] } };

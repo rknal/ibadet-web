@@ -167,17 +167,43 @@ function monthTable(sel) {
   return h + '</table></div>';
 }
 function placesDialog() {
-  const cur = Cfg.placeId, custom = Cfg.customPlaces();
-  const d = dlg(`<h3>${t('Ort wählen', 'Konum seç')}</h3><button class="btn" id="pGps" style="width:100%">📍 ${t('Aktueller Standort (GPS)', 'Mevcut konum (GPS)')}</button><div class="small mut" id="pMsg"></div>
-  <label>${t('Schnellwahl', 'Hızlı seçim')}</label><div>${PLACES.map(p => `<button class="chip ${cur === p.id ? 'on' : ''}" data-p="${p.id}">${esc(p.name)}</button>`).join('')}</div>
-  ${custom.length ? `<label>${t('Meine Orte', 'Konumlarım')}</label><div>${custom.map(p => `<button class="chip ${cur === p.id ? 'on' : ''}" data-p="${p.id}">${esc(p.name)}</button><button class="chip" data-del="${p.id}">🗑</button>`).join('')}</div>` : ''}
-  <label>${t('Eigener Ort (Name, Breite, Länge)', 'Kendi konumun (ad, enlem, boylam)')}</label><input id="cn" placeholder="${t('Name', 'Ad')}"><div class="row" style="margin-top:6px"><input id="cla" placeholder="50.58" inputmode="decimal"><input id="clo" placeholder="8.67" inputmode="decimal"></div><button class="btn s g" id="cadd" style="margin-top:6px">${t('Hinzufügen', 'Ekle')}</button>`, d => {
-    d.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { Cfg.setPlace(b.dataset.p); d.close(); render(); });
-    d.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { Cfg.removeCustom(b.dataset.del); if (Cfg.placeId === b.dataset.del) Cfg.setPlace('giessen'); d.close(); render(); });
-    d.querySelector('#cadd').onclick = () => { const la = parseFloat(d.querySelector('#cla').value.replace(',', '.')), lo = parseFloat(d.querySelector('#clo').value.replace(',', '.')), nm = d.querySelector('#cn').value.trim();
-      if (!nm || isNaN(la) || isNaN(lo)) return; const id = 'c' + Date.now(); Cfg.addCustom({ id, name: nm, lat: la, lng: lo, zone: Intl.DateTimeFormat().resolvedOptions().timeZone, cc: '' }); Cfg.setPlace(id); d.close(); render(); };
-    d.querySelector('#pGps').onclick = () => { const m = d.querySelector('#pMsg'); m.textContent = '…'; if (!navigator.geolocation) { m.textContent = t('GPS nicht verfügbar', 'GPS yok'); return; }
-      navigator.geolocation.getCurrentPosition(p => { Store.set('gps_lat', p.coords.latitude, 'f'); Store.set('gps_lng', p.coords.longitude, 'f'); Store.set('gps_name', t('Mein Standort', 'Konumum')); Cfg.setPlace('gps'); d.close(); render(); }, () => { m.textContent = t('Standort nicht erlaubt', 'Konum izni yok'); }, { timeout: 15000 }); };
+  const cur = Cfg.placeId, custom = Cfg.customPlaces(), andr = Cfg.androidPlaces();
+  const land = new Intl.DisplayNames([TR() ? 'tr' : 'de'], { type: 'region' }), ln = c => { try { return land.of(c); } catch (e) { return c; } };
+  const chip = p => `<button class="chip ${cur === p.id ? 'on' : ''}" data-p="${esc(p.id)}">${esc(p.name)}</button>`;
+  dlg(`<h3>${t('Ort wählen', 'Konum seç')}</h3><button class="btn" id="pGps" style="width:100%">📍 ${t('Aktueller Standort (GPS)', 'Mevcut konum (GPS)')}</button>
+  <label for="pCc">${t('Land', 'Ülke')}</label><select id="pCc"><option value="">${t('Alle Länder', 'Bütün ülkeler')}</option></select>
+  <label for="pQ">${t('Ort suchen', 'Yer ara')}</label><input id="pQ" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t('z. B. Wetzlar, Bursa, Medina', 'ör. Bursa, Köln, Medine')}">
+  <div class="small mut" id="pMsg" role="status"></div><div id="pRes"></div>
+  ${custom.length || andr.length ? `<label>${t('Meine Orte', 'Konumlarım')}</label><div>${custom.map(p => chip(p) + `<button class="chip" data-del="${esc(p.id)}" aria-label="${t('Löschen', 'Sil')}: ${esc(p.name)}">🗑</button>`).join('') + andr.map(chip).join('')}</div>` : ''}
+  <label>${t('Schnellwahl', 'Hızlı seçim')}</label><div>${PLACES.map(chip).join('')}</div>
+  <details><summary class="small">${t('Koordinaten selbst eingeben', 'Koordinatı kendin gir')}</summary><input id="cn" placeholder="${t('Name', 'Ad')}"><div class="row" style="margin-top:6px"><input id="cla" placeholder="50.58"><input id="clo" placeholder="8.67"></div><div class="small mut" id="cMsg"></div><button class="btn s g" id="cadd" style="margin-top:6px">${t('Hinzufügen', 'Ekle')}</button></details>
+  <div class="xs mut" style="margin-top:8px">${t('Ortsdaten', 'Yer verileri')}: GeoNames (CC BY 4.0)</div>`, d => {
+    const $$ = q => d.querySelector(q), msg = $$('#pMsg'), q = $$('#pQ'), cc = $$('#pCc'), res = $$('#pRes');
+    const pick = id => { Cfg.setPlace(id); d.close(); render(); };
+    const add = p => { const id = 'g' + p.cc + '_' + p.lat + '_' + p.lng; Cfg.addCustom({ id, name: p.name, lat: p.lat, lng: p.lng, zone: Geo.zone(p), cc: p.cc }); pick(id); };
+    d.querySelectorAll('[data-p]').forEach(b => b.onclick = () => pick(b.dataset.p));
+    d.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { Cfg.removeCustom(b.dataset.del); if (Cfg.placeId === b.dataset.del) Cfg.setPlace('giessen'); render(); placesDialog(); });
+    let ready = false, hits = [], tm;
+    const search = () => {
+      if (!ready) return;
+      hits = Geo.find(q.value, cc.value);
+      const typed = Geo.key(q.value).length > 1;
+      msg.textContent = hits.length ? (hits.length === 40 ? t('Die 40 besten Treffer – tippe weiter, um einzugrenzen.', 'İlk 40 sonuç – daraltmak için yazmaya devam et.') : '') : typed ? t('Kein Ort gefunden. Prüfe Schreibweise und Land.', 'Yer bulunamadı. Yazımı ve ülkeyi kontrol et.') : '';
+      res.innerHTML = hits.map((p, i) => { const n = Geo.near(p); return `<button class="pr" data-h="${i}"><b>${esc(p.name)}</b><span class="small mut">${esc(ln(p.cc))}${n ? ' · ' + t('bei ', 'yakını: ') + esc(n) : ''}</span></button>`; }).join('');
+    };
+    res.onclick = e => { const b = e.target.closest('[data-h]'); if (b) add(hits[+b.dataset.h]); };
+    q.oninput = () => { clearTimeout(tm); tm = setTimeout(search, 150); }; cc.onchange = search;
+    const start = () => { msg.textContent = t('Ortsliste wird geladen …', 'Yer listesi yükleniyor …');
+      return Geo.load().then(() => { cc.insertAdjacentHTML('beforeend', Geo.countries().map(c => [c, ln(c)]).sort((a, b) => a[1].localeCompare(b[1], TR() ? 'tr' : 'de')).map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join('')); ready = true; msg.textContent = ''; search(); })
+        .catch(() => { msg.innerHTML = t('Ortsliste nicht geladen. Beim ersten Mal brauchst du Internet.', 'Yer listesi yüklenemedi. İlk seferde internet gerekir.') + ` <button class="chip" id="pRe">${t('Nochmal', 'Tekrar')}</button>`; $$('#pRe').onclick = start; }); };
+    start();
+    $$('#cadd').onclick = () => { const la = parseFloat($$('#cla').value.replace(',', '.')), lo = parseFloat($$('#clo').value.replace(',', '.')), nm = $$('#cn').value.trim();
+      if (!nm || !(Math.abs(la) <= 90) || !(Math.abs(lo) <= 180)) { $$('#cMsg').textContent = t('Bitte Name, Breite und Länge eingeben.', 'Lütfen ad, enlem ve boylam gir.'); return; }
+      const near = ready ? Geo.nearest(la, lo) : null, id = 'c' + Date.now(); Cfg.addCustom({ id, name: nm, lat: la, lng: lo, zone: near ? Geo.zone(near) : Intl.DateTimeFormat().resolvedOptions().timeZone, cc: near ? near.cc : '' }); pick(id); };
+    $$('#pGps').onclick = () => { if (!navigator.geolocation) { msg.textContent = t('GPS nicht verfügbar', 'GPS yok'); return; } msg.textContent = t('Standort wird gesucht …', 'Konum aranıyor …');
+      navigator.geolocation.getCurrentPosition(async p => { const la = p.coords.latitude, lo = p.coords.longitude; let n = null; try { await Geo.load(); n = Geo.nearest(la, lo); } catch (e) {}
+        Store.set('gps_lat', la, 'f'); Store.set('gps_lng', lo, 'f'); Store.set('gps_name', n ? n.name : t('Mein Standort', 'Konumum')); Store.set('gps_cc', n ? n.cc : ''); if (d.open) pick('gps'); },
+        e => { msg.textContent = e.code === 1 ? t('Standort nicht erlaubt. iPhone: Einstellungen → Datenschutz → Ortungsdienste → Safari-Websites.', 'Konum izni yok. iPhone: Ayarlar → Gizlilik → Konum Servisleri → Safari Web Siteleri.') : t('Standort nicht gefunden. Suche den Ort nach Namen.', 'Konum bulunamadı. Yeri adıyla ara.'); }, { timeout: 15000 }); };
   });
 }
 
