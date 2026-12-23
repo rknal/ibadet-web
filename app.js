@@ -72,8 +72,8 @@ function viewTimes() {
   <div class="row" style="margin:6px 0"><button class="btn o" data-act="month">${t('Gebetszeiten ganzer Monat', 'Aylık namaz vakitleri')}</button></div><div id="monthBox"></div>
   ${quoteCard(today)}
   ${sunnahCard(tt)}
-  <div class="small mut" style="margin-top:14px">● ${t('berechnet', 'hesaplanmış')} · ${esc(Calc.label(Calc.resolve(Cfg.method, place.cc, place.lat), TR()))}</div>
-  <div class="xs mut">${t('Die Web-Version rechnet die Zeiten selbst (ohne Diyanet-Tabellen, ohne Benachrichtigungen und Widgets).', 'Web sürümü vakitleri kendi hesaplar (Diyanet cetveli, bildirim ve widget yoktur).')}</div>`;
+  <div class="small mut" style="margin-top:14px">● ${tt.dy ? t('Diyanet-Tabelle', 'Diyanet cetveli') : t('berechnet', 'hesaplanmış') + ' · ' + esc(Calc.label(Calc.resolve(Cfg.method, place.cc, place.lat), TR()))}</div>
+  ${Cfg.source === 'diyanet' && !tt.dy ? `<div class="xs mut" id="dyMsg">${place.dyId ? t('Die Diyanet-Tabelle ist noch nicht geladen. Bis dahin rechnet die App selbst.', 'Diyanet cetveli henüz yüklenmedi. O zamana kadar uygulama kendisi hesaplar.') : t('Für diesen Ort gibt es hier keine Diyanet-Tabelle. Wähle ihn unter „Aus der Diyanet-Liste“.', 'Bu konum için cetvel yok. Konumu „Diyanet listesinden“ seç.')}</div>` : ''}`;
 }
 let chkOpen = false, sunOpen = false;
 function chkBody(id, date) {
@@ -130,7 +130,16 @@ function mountTimes() {
     if (!tick.sky || s % 30 === 0) { tick.sky = 1; drawSky(tt, n.sec / 60); }
   };
   tick(); timers.push(setInterval(tick, 1000));
+  loadDy();
   loadWeather(Cfg.place()).then(d => { if (d) { const el = $('#wxl'); if (el) el.textContent = ''; drawSky(Cfg.times(nowP().date), nowP().sec / 60); } });
+}
+// Diyanet-Tabelle im Hintergrund auffrischen; nach einem Fehler erst nach einer Minute erneut
+let dyBusy = false, dyFail = 0;
+async function loadDy() {
+  const p = Cfg.place(), today = D.nowIn(p.zone).date;
+  if (Cfg.source !== 'diyanet' || !p.dyId || dyBusy || Date.now() - dyFail < 60000 || !Dy.needs(p.dyId, today)) return;
+  dyBusy = true; let ok = false; try { ok = await Dy.refresh(p.dyId, today); } catch (e) { dyFail = Date.now(); }
+  dyBusy = false; if (ok && $('#cd') && !$('#dlg').open) render(); else if (ok) dyFail = 0;
 }
 function drawSky(tt, min) {
   const w = WX.data;
@@ -174,15 +183,16 @@ function placesDialog() {
   <label for="pCc">${t('Land', 'Ülke')}</label><select id="pCc"><option value="">${t('Alle Länder', 'Bütün ülkeler')}</option></select>
   <label for="pQ">${t('Ort suchen', 'Yer ara')}</label><input id="pQ" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t('z. B. Wetzlar, Bursa, Medina', 'ör. Bursa, Köln, Medine')}">
   <div class="small mut" id="pMsg" role="status"></div><div id="pRes"></div>
-  ${custom.length || andr.length ? `<label>${t('Meine Orte', 'Konumlarım')}</label><div>${custom.map(p => chip(p) + `<button class="chip" data-del="${esc(p.id)}" aria-label="${t('Löschen', 'Sil')}: ${esc(p.name)}">🗑</button>`).join('') + andr.map(chip).join('')}</div>` : ''}
+  ${custom.length || andr.length ? `<label>${t('Meine Orte', 'Konumlarım')}</label><div>${custom.map(p => chip(p) + `<button class="chip" data-del="${esc(p.id)}" aria-label="${t('Löschen', 'Sil')}: ${esc(p.name)}">🗑</button>`).join('') + andr.map(p => chip(p) + `<button class="chip" data-del="${esc(p.id)}" aria-label="${t('Löschen', 'Sil')}: ${esc(p.name)}">🗑</button>`).join('')}</div>` : ''}
   <label>${t('Schnellwahl', 'Hızlı seçim')}</label><div>${PLACES.map(chip).join('')}</div>
+  <details id="dyBox"><summary class="small">${t('Aus der Diyanet-Liste (wie Android)', 'Diyanet listesinden (Android gibi)')}</summary><label for="dy0">${t('Land', 'Ülke')}</label><select id="dy0"></select><label for="dy1">${t('Region', 'Bölge / il')}</label><select id="dy1" disabled></select><label for="dy2">${t('Stadt', 'Şehir / ilçe')}</label><select id="dy2" disabled></select><div class="small mut" id="dyM" role="status"></div></details>
   <details><summary class="small">${t('Koordinaten selbst eingeben', 'Koordinatı kendin gir')}</summary><input id="cn" placeholder="${t('Name', 'Ad')}"><div class="row" style="margin-top:6px"><input id="cla" placeholder="50.58"><input id="clo" placeholder="8.67"></div><div class="small mut" id="cMsg"></div><button class="btn s g" id="cadd" style="margin-top:6px">${t('Hinzufügen', 'Ekle')}</button></details>
   <div class="xs mut" style="margin-top:8px">${t('Ortsdaten', 'Yer verileri')}: GeoNames (CC BY 4.0)</div>`, d => {
     const $$ = q => d.querySelector(q), msg = $$('#pMsg'), q = $$('#pQ'), cc = $$('#pCc'), res = $$('#pRes');
     const pick = id => { Cfg.setPlace(id); d.close(); render(); };
     const add = p => { const id = 'g' + p.cc + '_' + p.lat + '_' + p.lng; Cfg.addCustom({ id, name: p.name, lat: p.lat, lng: p.lng, zone: Geo.zone(p), cc: p.cc }); pick(id); };
     d.querySelectorAll('[data-p]').forEach(b => b.onclick = () => pick(b.dataset.p));
-    d.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { Cfg.removeCustom(b.dataset.del); if (Cfg.placeId === b.dataset.del) Cfg.setPlace('giessen'); render(); placesDialog(); });
+    d.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { (b.dataset.del.startsWith('dy:') ? Cfg.removeDy : Cfg.removeCustom)(b.dataset.del); if (Cfg.placeId === b.dataset.del) Cfg.setPlace('giessen'); render(); placesDialog(); });
     let ready = false, hits = [], tm;
     const search = () => {
       if (!ready) return;
@@ -197,6 +207,22 @@ function placesDialog() {
       return Geo.load().then(() => { cc.insertAdjacentHTML('beforeend', Geo.countries().map(c => [c, ln(c)]).sort((a, b) => a[1].localeCompare(b[1], TR() ? 'tr' : 'de')).map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join('')); ready = true; msg.textContent = ''; search(); })
         .catch(() => { msg.innerHTML = t('Ortsliste nicht geladen. Beim ersten Mal brauchst du Internet.', 'Yer listesi yüklenemedi. İlk seferde internet gerekir.') + ` <button class="chip" id="pRe">${t('Nochmal', 'Tekrar')}</button>`; $$('#pRe').onclick = start; }); };
     start();
+    // Land → Region → Stadt aus der Diyanet-Liste
+    const S = [0, 1, 2].map(i => $$('#dy' + i)), L = [[], [], []], loc = TR() ? 'tr' : 'en', dm = $$('#dyM');
+    const nice = x => ((TR() ? x.tr : x.en) || x.tr).toLocaleLowerCase(loc).replace(/\u0307/g, '').replace(/(^|[\s\-/(.])(\S)/g, (m, a, b) => a + b.toLocaleUpperCase(loc));
+    const fill = async i => {
+      for (let k = i; k < 3; k++) { S[k].innerHTML = ''; S[k].disabled = true; } dm.textContent = t('Lädt …', 'Yükleniyor …');
+      const parent = i ? S[i - 1].value : '';
+      try { const l = await [Dy.countries, Dy.states, Dy.cities][i](parent); if (i && S[i - 1].value !== parent) return;
+        L[i] = l; S[i].innerHTML = `<option value="">${t('Bitte wählen', 'Seçiniz')}</option>` + l.map(x => [x.id, nice(x)]).sort((a, b) => a[1].localeCompare(b[1], loc)).map(x => `<option value="${esc(x[0])}">${esc(x[1])}</option>`).join(''); S[i].disabled = false; dm.textContent = '';
+      } catch (e) { dm.innerHTML = t('Keine Verbindung zum Diyanet-Dienst.', 'Diyanet hizmetine bağlanılamadı.') + ` <button class="chip">${t('Nochmal', 'Tekrar')}</button>`; dm.querySelector('button').onclick = () => fill(i); }
+    };
+    $$('#dyBox').ontoggle = e => { if (e.target.open && !L[0].length) fill(0); };
+    S[0].onchange = () => S[0].value && fill(1); S[1].onchange = () => S[1].value && fill(2);
+    S[2].onchange = async () => { if (!S[2].value) return; const [co, st, ci] = S.map((x, i) => L[i].find(y => y.id === x.value)); dm.textContent = t('Lädt …', 'Yükleniyor …');
+      try { await Geo.load(); } catch (e) { dm.textContent = t('Ortsliste nicht geladen. Bitte Internet prüfen.', 'Yer listesi yüklenemedi. İnterneti kontrol et.'); S[2].value = ''; return; }
+      const cc = Geo.ccOf(co.en, co.tr), h = Geo.match([ci.en, ci.tr, st.en, st.tr], cc);
+      Cfg.addDy({ id: ci.id, name: nice(ci), lat: h ? h.lat : 0, lng: h ? h.lng : 0, zone: h ? Geo.zone(h) : '', cc: h ? h.cc : cc || '' }); dyFail = 0; pick('dy:' + ci.id); };
     $$('#cadd').onclick = () => { const la = parseFloat($$('#cla').value.replace(',', '.')), lo = parseFloat($$('#clo').value.replace(',', '.')), nm = $$('#cn').value.trim();
       if (!nm || !(Math.abs(la) <= 90) || !(Math.abs(lo) <= 180)) { $$('#cMsg').textContent = t('Bitte Name, Breite und Länge eingeben.', 'Lütfen ad, enlem ve boylam gir.'); return; }
       const near = ready ? Geo.nearest(la, lo) : null, id = 'c' + Date.now(); Cfg.addCustom({ id, name: nm, lat: la, lng: lo, zone: near ? Geo.zone(near) : Intl.DateTimeFormat().resolvedOptions().timeZone, cc: near ? near.cc : '' }); pick(id); };
@@ -318,9 +344,10 @@ function viewMore() {
     <div class="card"><h3>${t('Sprache', 'Dil')}</h3>${sel(Cfg.lang, [['DE', 'Deutsch'], ['TR', 'Türkçe']], 'sLang')}</div>
     <div class="card"><h3>${t('Rechtsschule (İkindi)', 'Mezhep (ikindi)')}</h3>${sel(Cfg.asr, [[1, t('Asr-ı evvel (Diyanet-Kalender)', 'Asr-ı evvel (Diyanet takvimi)')], [2, t('Asr-ı sânî (Imam Abu Hanifa)', 'Asr-ı sânî (İmam-ı Azam)')]], 'sAsr')}</div>
     <div class="card"><h3>${t('Kerahat vor Öğle', 'Öğleden önceki kerahat')}</h3>${sel(Cfg.kerNoon, [[10, t('10 Min. (Diyanet)', '10 dk (Diyanet)')], [30, t('30 Min. (vorsichtig)', '30 dk (ihtiyatlı)')], [45, t('45 Min. (streng)', '45 dk (en ihtiyatlı)')]], 'sKer')}</div>
+    <div class="card"><h3>${t('Quelle der Gebetszeiten', 'Vakitlerin kaynağı')}</h3>${sel(Cfg.source, [['calc', t('Eigene Berechnung', 'Kendi hesabı')], ['diyanet', t('Diyanet-Tabelle (online)', 'Diyanet cetveli (internet)')]], 'sSrc')}<div class="small mut">${t('Damit iPhone und Android gleich sind: auf beiden dieselbe Quelle und denselben Ort wählen. Die Tabelle gilt nur für Gießen und Orte „Aus der Diyanet-Liste“.', 'iPhone ve Android aynı olsun diye: ikisinde de aynı kaynağı ve aynı konumu seç. Cetvel yalnız Gießen ve „Diyanet listesinden“ seçilen konumlar içindir.')}</div></div>
     <div class="card"><h3>${t('Berechnungsmethode', 'Hesaplama yöntemi')}</h3>${sel(Cfg.method, Calc.METHODS.map(m => [m, Calc.label(m, TR())]), 'sMethod')}</div>
     <div class="card"><h3>${t('Geschlecht (Kaza-Rechner, Lebensphasen)', 'Cinsiyet (kaza, hayat evreleri)')}</h3>${sel(Cfg.gender, [['m', t('Mann', 'Erkek')], ['f', t('Frau', 'Kadın')]], 'sGender')}</div>` }; }
-  if (sub === 'about') return { title: t('Web-Version', 'Web sürümü'), html: back + `<div class="card"><p class="small">${t('Diese Web-Version enthält Gebetszeiten (eigene Berechnung), Kaza-Tracker, Zikir, Kalender, Wissen, Duas und Zekat. Nicht möglich im Browser: Benachrichtigungen zur Gebetszeit, Widgets und Diyanet-Tabellen. Alle Daten liegen nur auf diesem Gerät – mach regelmäßig eine Sicherung.', 'Bu web sürümünde vakitler, kaza, zikir, takvim, bilgi, dualar ve zekât var. Tarayıcıda yapılamayanlar: vakit bildirimleri, widget ve Diyanet cetvelleri. Veriler yalnız bu cihazdadır – düzenli yedek al.')}</p><p class="small mut">${t('Quellen: Diyanet, Buhârî, Müslim und weitere – siehe Angaben bei den Texten.', 'Kaynaklar: Diyanet, Buhârî, Müslim vb. – metinlerin altında.')}</p></div>` };
+  if (sub === 'about') return { title: t('Web-Version', 'Web sürümü'), html: back + `<div class="card"><p class="small">${t('Diese Web-Version enthält Gebetszeiten (eigene Berechnung oder Diyanet-Tabelle), Kaza-Tracker, Zikir, Kalender, Wissen, Duas und Zekat. Nicht möglich im Browser: Benachrichtigungen zur Gebetszeit und Widgets. Alle Daten liegen nur auf diesem Gerät – mach regelmäßig eine Sicherung.', 'Bu web sürümünde vakitler, kaza, zikir, takvim, bilgi, dualar ve zekât var. Tarayıcıda yapılamayanlar: vakit bildirimleri ve widget. Veriler yalnız bu cihazdadır – düzenli yedek al.')}</p><p class="small mut">${t('Quellen: Diyanet, Buhârî, Müslim und weitere – siehe Angaben bei den Texten.', 'Kaynaklar: Diyanet, Buhârî, Müslim vb. – metinlerin altında.')}</p></div>` };
   return { title: '', html: '' };
 }
 
@@ -404,7 +431,7 @@ document.addEventListener('click', e => {
     case 'sub': sub = el.dataset.s; render(); $('#main').scrollTop = 0; break;
     case 'sTheme': Cfg.setTheme(+v); applyTheme(); render(); break; case 'sLang': Cfg.setLang(v); shell(); break; case 'sAsr': Cfg.setAsr(+v); render(); break; case 'sKer': Cfg.setKerNoon(+v); render(); break;
     case 'sTab': Cfg.toggleTab(id); shell(); break;
-    case 'sMethod': Cfg.setMethod(v); render(); break; case 'sGender': Cfg.setGender(v); render(); break;
+    case 'sSrc': Cfg.setSource(v); dyFail = 0; render(); break; case 'sMethod': Cfg.setMethod(v); render(); break; case 'sGender': Cfg.setGender(v); render(); break;
     case 'bexp': exportBackup(); break; case 'bimp': $('#bfile').click(); break; case 'bpaste': ask(t('Sicherungs-Text einfügen', 'Yedek metni'), [{ id: 'x', label: 'JSON', type: 'area' }], v2 => doImport(v2.x)); break;
   }
 });

@@ -136,7 +136,7 @@ const PLACES = [
   ['istanbul', 'İstanbul', 41.0082, 28.9784, 'Europe/Istanbul', 'TR'], ['ankara', 'Ankara', 39.9334, 32.8597, 'Europe/Istanbul', 'TR'], ['izmir', 'İzmir', 38.4237, 27.1428, 'Europe/Istanbul', 'TR'],
   ['konya', 'Konya', 37.8746, 32.4932, 'Europe/Istanbul', 'TR'], ['trabzon', 'Trabzon', 41.0027, 39.7168, 'Europe/Istanbul', 'TR'], ['kayseri', 'Kayseri', 38.7205, 35.4826, 'Europe/Istanbul', 'TR'],
   ['mekke', 'Mekke', 21.4225, 39.8262, 'Asia/Riyadh', 'SA'], ['medine', 'Medine', 24.4686, 39.6142, 'Asia/Riyadh', 'SA']
-].map(([id, name, lat, lng, zone, cc]) => ({ id, name, lat, lng, zone, cc }));
+].map(([id, name, lat, lng, zone, cc]) => ({ id, name, lat, lng, zone, cc, dyId: id === 'giessen' ? '11032' : undefined }));
 
 const Cfg = {
   get lang() { return Store.get('lang', 'DE'); }, setLang(v) { Store.set('lang', v); },
@@ -149,8 +149,12 @@ const Cfg = {
   get gender() { return Store.get('gender', 'm'); }, setGender(v) { Store.set('gender', v); },
   get placeId() { return Store.get('place', 'giessen'); }, setPlace(v) { Store.set('place', v); },
   customPlaces() { try { return JSON.parse(Store.get('web_places', '[]')); } catch (e) { return []; } },
-  // In der Android-App gewählte Diyanet-Orte (kommen über die Sicherung mit)
-  androidPlaces() { try { return JSON.parse(Store.get('dy_places', '[]')).filter(p => p.lat || p.lng).map(p => ({ ...p, id: 'dy:' + p.id, zone: p.zone || 'Europe/Berlin' })); } catch (e) { return []; } },
+  // Orte aus der Diyanet-Liste (gleiches Format wie in der Android-App)
+  dyRaw() { try { return JSON.parse(Store.get('dy_places', '[]')); } catch (e) { return []; } },
+  androidPlaces() { return Cfg.dyRaw().map(p => { const has = p.lat || p.lng; return { id: 'dy:' + p.id, dyId: String(p.id), name: p.name, cc: p.cc || '', lat: has ? p.lat : Store.get('gps_lat', 50.5841), lng: has ? p.lng : Store.get('gps_lng', 8.6784), zone: p.zone || Intl.DateTimeFormat().resolvedOptions().timeZone }; }); },
+  addDy(p) { Store.set('dy_places', JSON.stringify(Cfg.dyRaw().filter(x => String(x.id) !== p.id).concat(p)), 's'); },
+  removeDy(id) { Store.set('dy_places', JSON.stringify(Cfg.dyRaw().filter(x => 'dy:' + x.id !== id)), 's'); },
+  get source() { return Store.get('source', 'calc'); }, setSource(v) { Store.set('source', v, 's'); },
   addCustom(p) { const l = Cfg.customPlaces().filter(x => x.id !== p.id); l.push(p); Store.set('web_places', JSON.stringify(l)); },
   removeCustom(id) { Store.set('web_places', JSON.stringify(Cfg.customPlaces().filter(x => x.id !== id))); },
   place() {
@@ -158,8 +162,37 @@ const Cfg = {
     if (id === 'gps') return { id, name: Store.get('gps_name', 'GPS'), lat: Store.get('gps_lat', 50.5841), lng: Store.get('gps_lng', 8.6784), zone: Intl.DateTimeFormat().resolvedOptions().timeZone, cc: Store.get('gps_cc', '') };
     return Cfg.customPlaces().find(p => p.id === id) || Cfg.androidPlaces().find(p => p.id === id) || PLACES.find(p => p.id === id) || PLACES[0];
   },
-  times(date, place) { const p = place || Cfg.place(); return Calc.compute(date, p.lat, p.lng, p.zone, Calc.resolve(Cfg.method, p.cc, p.lat), Cfg.asr, Cfg.kerNoon); }
+  // Wie Places.times in der Android-App: Tabelle nur bei Quelle „diyanet“, sonst (oder ohne gespeicherten Tag) eigene Berechnung
+  times(date, place) {
+    const p = place || Cfg.place(), c = Calc.compute(date, p.lat, p.lng, p.zone, Calc.resolve(Cfg.method, p.cc, p.lat), Cfg.asr, Cfg.kerNoon);
+    const d = Cfg.source === 'diyanet' && p.dyId && Dy.get(p.dyId, D.str(date)); if (!d) return c;
+    return { ...c, imsak: d[0], gunes: d[1], ogle: d[2], ikindi: Cfg.asr === 2 ? c.ikindi : d[3], aksam: d[4], yatsi: d[5], noon: d[2] - 5, kB: d[2] - Cfg.kerNoon, dy: true };
+  }
 };
+
+// ---------- Diyanet-Tabellen (Port von DiyanetStore.kt, gleicher Dienst und gleiche Orts-IDs) ----------
+const Dy = (() => {
+  const BASE = 'https://ezanvakti.emushaf.net', mem = {}, K = ['Imsak', 'Gunes', 'Ogle', 'Ikindi', 'Aksam', 'Yatsi'];
+  const load = id => { if (!mem[id]) { try { mem[id] = JSON.parse(localStorage.getItem('web_dy_' + id)) || { ts: 0, d: {} }; } catch (e) { mem[id] = { ts: 0, d: {} }; } } return mem[id]; };
+  const api = async path => { const c = new AbortController(), tm = setTimeout(() => c.abort(), 15000); try { const r = await fetch(BASE + path, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(tm); } };
+  const list = async (path, k) => { const seen = new Set(); return (await api(path)).map(o => ({ id: String(o[k + 'ID']), tr: o[k + 'Adi'] || '', en: o[k + 'AdiEn'] || o[k + 'Adi'] || '' })).filter(x => !seen.has(x.id) && seen.add(x.id)); };
+  return {
+    get: (id, day) => load(id).d[day],
+    needs(id, today) { const m = load(id); return !m.d[D.str(D.add(today, 10))] || Date.now() - m.ts > 7 * 864e5; },
+    async refresh(id, today) {
+      const m = load(id); if (Date.now() - m.ts < 600000 && m.d[D.str(today)]) return true;
+      const keep = D.str(D.add(today, -8)), d = {}; for (const k in m.d) if (k > keep) d[k] = m.d[k];
+      let n = 0;
+      for (const o of await api('/vakitler/' + encodeURIComponent(id))) {
+        const v = K.map(k => { const p = /^(\d+):(\d+)/.exec(String(o[k] || '').trim()); return p ? +p[1] * 60 + +p[2] : NaN; }), t = /^(\d+)\.(\d+)\.(\d+)$/.exec(o.MiladiTarihKisa || '');
+        if (t && !v.some(isNaN)) { d[t[3] + '-' + t[2] + '-' + t[1]] = v; n++; }
+      }
+      if (!n) throw new Error('leer');
+      mem[id] = { ts: Date.now(), d }; try { localStorage.setItem('web_dy_' + id, JSON.stringify(mem[id])); } catch (e) {} return true;
+    },
+    countries: () => list('/ulkeler', 'Ulke'), states: id => list('/sehirler/' + id, 'Sehir'), cities: id => list('/ilceler/' + id, 'Ilce')
+  };
+})();
 
 // ---------- Ortssuche (GeoNames, CC BY 4.0; gleiche Liste wie GeoMatch.kt: 170.000 Orte ab 1000 Einwohnern) ----------
 const Geo = (() => {
@@ -190,9 +223,26 @@ const Geo = (() => {
     }
     return hit.sort((a, b) => a[0] - b[0] || b[1].pop - a[1].pop).slice(0, max).map(x => x[1]);
   };
+  // Koordinaten zu einem Namen aus der Diyanet-Liste – gleiche Regeln wie GeoMatch.find, damit beide Apps gleich rechnen
+  const match = (names, cc) => {
+    const w = names.map(n => key(n.replace(/\(.*?\)/g, ' '))).filter(x => x.length >= 2); let best = null, br = 99, fz = null; if (!w.length) return null;
+    for (const p of list) {
+      if (cc && p.cc !== cc || !p.k) continue; let r = -1;
+      for (let i = 0; i < w.length; i++) { if (p.k === w[i]) { r = i * 2; break; } if (p.a && p.a.includes(w[i])) { r = i * 2 + 1; break; } }
+      if (r >= 0) { if (!best || r < br || (r === br && p.pop > best.pop)) { best = p; br = r; } }
+      else if (!best && w[0].length >= 5 && (p.k.startsWith(w[0]) || (p.k.length >= 5 && w[0].startsWith(p.k))) && (!fz || p.pop > fz.pop)) fz = p;
+    }
+    return best || fz;
+  };
+  const ALIAS = { turkiye: 'TR', turkey: 'TR', kuzeykibris: 'CY', northerncyprus: 'CY', kibris: 'CY', abd: 'US', usa: 'US', unitedstates: 'US', ingiltere: 'GB', birlesikkrallik: 'GB', unitedkingdom: 'GB', england: 'GB', isvicre: 'CH', kosova: 'XK', kosovo: 'XK', cekya: 'CZ', czechrepublic: 'CZ', hollanda: 'NL', netherlands: 'NL', gurcistan: 'GE', ruanda: 'RW', kongo: 'CD', surye: 'SY' };
+  let cmap = null;
+  const ccOf = (...names) => {
+    if (!cmap) { cmap = {}; const ccs = new Set(list.map(p => p.cc)); for (const l of ['en', 'tr', 'de']) { const dn = new Intl.DisplayNames([l], { type: 'region' }); for (const c of ccs) { const k = key(dn.of(c)); if (k && !cmap[k]) cmap[k] = c; } } }
+    for (const n of names) { const k = key(n), r = ALIAS[k] || cmap[k]; if (r) return r; } return null;
+  };
   // Kleine Orte mit häufigem Namen (Linden, Neustadt …) unterscheidbar machen
   const near = p => { if (p.pop >= 100) return ''; const n = nearest(p.lat, p.lng, x => x.cc === p.cc && x.pop >= 50 && x !== p); return n ? n.name : ''; };
-  return { load, find, near, nearest: (la, lo) => nearest(la, lo), zone, key, countries: () => [...new Set(list.map(p => p.cc))] };
+  return { load, find, near, match, ccOf, nearest: (la, lo) => nearest(la, lo), zone, key, countries: () => [...new Set(list.map(p => p.cc))] };
 })();
 
 // ---------- Inhalte ----------
