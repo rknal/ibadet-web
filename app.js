@@ -317,7 +317,7 @@ function zikirForm(z) {
 }
 
 // ---------- Kalender / Wissen / Lernen / Duas ----------
-function gradeBadge(g) { const x = Content.c.grades[g]; return x ? `<span class="badge">${esc(tx(x))}</span>` : ''; }
+function gradeBadge(g) { const x = Content.c.grades[g]; return x ? `<span class="badge b-${g}">${esc(tx(x))}</span>` : ''; }
 function practices(list) { return (list || []).map(p => `<div class="small" style="margin:6px 0">${gradeBadge(p.g)}${esc(TR() ? p.tr : p.de)}${p.src ? `<div class="xs mut">${esc(p.src)}</div>` : ''}</div>`).join(''); }
 function verse(ref) { const v = Content.c.quran[ref] || Content.c2.quran[ref]; if (!v) return ''; return `<div class="q"><div class="ar">${esc(v.ar)}</div><div class="small">${esc(TR() ? v.tr : v.de)}</div><div class="xs mut">Koran ${esc(ref)}</div></div>`; }
 function viewCal() {
@@ -351,7 +351,7 @@ function viewMore() {
       : Array.isArray(d) ? d.map(x => `<div class="card">${walk(x)}</div>`).join('') : `<div class="card">${walk(d)}</div>`;
     return { title: t(l[2], l[3]), html: `<button class="btn s o" data-act="sub" data-s="learn" style="margin-bottom:10px">← ${t('Zurück', 'Geri')}</button>` + body }; }
   if (sub === 'wissen') { const c = Content.c; return { title: t('Wissen', 'Bilgi'), html: back +
-    c.knowledge.map(k => `<div class="card"><h3>${esc(tx(k))}</h3>${practices(k.items)}${(k.phases || []).map(p => `<details><summary>${esc(tx(p.name))}</summary>${practices(p.both)}${practices(Cfg.gender === 'f' ? p.female : p.male)}</details>`).join('')}${(k.quran || []).map(verse).join('')}</div>`).join('')
+    c.knowledge.map(k => `<details class="card" data-k="${k.id}"><summary><b>${esc(tx(k))}</b></summary>${practices(k.items)}${(k.phases || []).map(p => `<details><summary>${esc(tx(p.name))}</summary>${practices(p.both)}${practices(Cfg.gender === 'f' ? p.female : p.male)}</details>`).join('')}${(k.quran || []).map(verse).join('')}</details>`).join('')
     + `<div class="card"><h3>${t('Jede Woche', 'Her hafta')}</h3>${c.weekly.map(w => `<p class="small">${esc(tx(w.text || w))}<span class="xs mut"> ${esc(w.src)}</span></p>`).join('')}</div>` }; }
   if (sub === 'dua') { const c = Content.c; return { title: t('Duas', 'Dualar'), html: back + `<h2>${t('Aus dem Koran', 'Kur\'an\'dan')}</h2>` + c.quranDuas.map(q => `<div class="card"><b>${esc(tx(q.title || q))}</b>${verse(q.ref)}</div>`).join('') + `<h2>${t('Aus dem Hadith', 'Hadisten')}</h2>` + c.hadithDuas.map(h => `<div class="card"><div class="ar">${esc(h.ar)}</div><div class="small mut"><i>${esc(h.tl)}</i></div><div class="small">${esc(tx(h.text || h))}</div><div class="xs mut">${esc(h.src)}</div></div>`).join('') }; }
   if (/^tab\d$/.test(sub)) { const n = +sub.slice(3), tt = TABS[n]; const html = n === 5 ? viewNamaz() : n === 1 ? viewKaza() : n === 2 ? viewZikir() : n === 3 ? viewCal() : viewTimes(); return { title: t(tt[1], tt[2]), html: back + html, mount: n === 0 ? mountTimes : null }; }

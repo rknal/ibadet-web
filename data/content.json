@@ -27,6 +27,18 @@
   "weak": {
    "de": "Schwacher Beleg",
    "tr": "Zayıf rivayet"
+  },
+  "haram": {
+   "de": "Haram (verboten)",
+   "tr": "Haram"
+  },
+  "ihtilaf": {
+   "de": "Umstritten (Gelehrte uneins)",
+   "tr": "İhtilaflı (âlimler ayrı görüşte)"
+  },
+  "info": {
+   "de": "Hinweis",
+   "tr": "Bilgi"
   }
  },
  "days": [
@@ -1107,6 +1119,295 @@
      "g": "farz",
      "de": "Empfänger: die acht Gruppen (Tevbe 60); nicht an Eltern, Kinder, Ehepartner.",
      "tr": "Alanlar: sekiz sınıf (Tevbe 60); usul, füru ve eşe verilmez."
+    }
+   ]
+  },
+  {
+   "id": "zins",
+   "de": "Zinsen (Riba / Faiz): Koran und Hadithe",
+   "tr": "Faiz (Riba): Kur'an ve hadisler",
+   "items": [
+    {
+     "g": "haram",
+     "de": "Zinsen auf Darlehen sind verboten. Handel ist erlaubt, Riba nicht. Wer aufhört, dem wird Vergangenes erlassen.",
+     "tr": "Borçtan alınan faiz haramdır. Alışveriş helal, riba haramdır. Vazgeçenin geçmişi bağışlanır.",
+     "src": "Bakara 275"
+    },
+    {
+     "g": "haram",
+     "de": "Auf ausstehende Zinsen verzichten, sonst droht „Krieg“ mit Allah und Seinem Gesandten. Nach der Reue steht einem nur das Kapital zu.",
+     "tr": "Kalan faizden vazgeçilir; yoksa Allah ve Resûlü ile „savaş“ söz konusudur. Tövbe edene yalnız anaparası kalır.",
+     "src": "Bakara 278–279"
+    },
+    {
+     "g": "info",
+     "de": "Weitere Stellen: Riba mehrt sich bei Allah nicht (Rûm 39), Tadel an früheren Gemeinschaften (Nisâ 160–161), kein vielfach vermehrter Riba (Âl-i İmrân 130), Allah lässt Riba schwinden und Spenden wachsen (Bakara 276).",
+     "tr": "Diğer ayetler: Riba Allah katında artmaz (Rûm 39), önceki toplulukların kınanması (Nisâ 160–161), kat kat faiz yememek (Âl-i İmrân 130), Allah ribayı eksiltir, sadakayı artırır (Bakara 276).",
+     "src": "Rûm 39, Nisâ 160–161, Âl-i İmrân 130, Bakara 276"
+    },
+    {
+     "g": "haram",
+     "de": "Riba gehört zu den sieben verderblichen Sünden, neben Schirk, Zauberei und Mord.",
+     "tr": "Riba, şirk, sihir ve cinayetle birlikte yedi helak edici günahtandır.",
+     "src": "Buhari 2766"
+    },
+    {
+     "g": "haram",
+     "de": "Der Prophet ﷺ verfluchte den, der Zinsen nimmt, den, der sie zahlt, den Schreiber und die beiden Zeugen: Sie sind gleich.",
+     "tr": "Peygamberimiz ﷺ faizi yiyene, yedirene, yazana ve iki şahidine lanet etti: Hepsi eşittir.",
+     "src": "Müslim 1598"
+    },
+    {
+     "g": "info",
+     "de": "In einem Traum sah der Prophet ﷺ einen Mann in einem Fluss aus Blut, der nicht herauskam. Er hatte Riba genommen.",
+     "tr": "Peygamberimiz ﷺ rüyasında kan nehrinde çıkamayan bir adam gördü; o, riba yiyendi.",
+     "src": "Buhari 2085"
+    },
+    {
+     "g": "haram",
+     "de": "In der Abschiedspredigt hob der Prophet ﷺ alle alten Zinsforderungen auf, zuerst die seines Onkels Abbas.",
+     "tr": "Vedâ hutbesinde Peygamberimiz ﷺ bütün eski faizleri kaldırdı; ilk olarak amcası Abbas'ınkini.",
+     "src": "Müslim 1218"
+    },
+    {
+     "g": "haram",
+     "de": "Gold, Silber, Weizen, Gerste, Datteln und Salz tauscht man bei gleicher Art nur in gleicher Menge und sofort. Bei verschiedener Art ist die Menge frei, aber der Tausch erfolgt sofort.",
+     "tr": "Altın, gümüş, buğday, arpa, hurma ve tuz aynı cinsle yalnız eşit ve peşin değiştirilir. Cinsler farklıysa miktar serbesttir, fakat peşin olmalıdır.",
+     "src": "Müslim 1587"
+    },
+    {
+     "g": "info",
+     "de": "Bilal tauschte zwei Maß einfache gegen ein Maß gute Datteln. Das ist Riba. Richtig: die einen verkaufen und vom Geld die anderen kaufen.",
+     "tr": "Bilal iki ölçek adi hurmayı bir ölçek iyi hurmayla değiştirdi; bu ribadır. Doğrusu: birini satıp parasıyla diğerini almaktır.",
+     "src": "Buhari 2312"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Zinsgeschäfte mit Nichtmuslimen im „Dar al-harb“: Ebu Hanife und Muhammed erlaubten sie, wenn der Muslim gewinnt. Ebu Yusuf und die anderen Rechtsschulen lehnten das ab. Ob es auf heutige Länder passt, ist umstritten.",
+     "tr": "„Dârülharp“te gayrimüslimle faizli işlem: Ebû Hanîfe ve Muhammed, müslüman kazançlıysa caiz gördü; Ebû Yûsuf ve diğer mezhepler kabul etmedi. Bugünkü ülkelere uyup uymadığı tartışmalıdır.",
+     "src": "TDV İslâm Ansiklopedisi: Faiz"
+    },
+    {
+     "g": "haram",
+     "de": "Festgeldzinsen sind laut Diyanet nicht erlaubt, auch wenn sie unter der Inflation liegen.",
+     "tr": "Diyanet'e göre vadeli mevduat faizi, enflasyonun altında olsa da caiz değildir.",
+     "src": "Din İşleri Yüksek Kurulu (soL Haber, 2021)"
+    },
+    {
+     "g": "mubah",
+     "de": "Ein höherer Preis bei Ratenzahlung gilt meist als erlaubt, wenn der Gesamtpreis vorher fest vereinbart ist.",
+     "tr": "Vadeli satışta daha yüksek fiyat, toplam fiyat baştan kesinleşirse genellikle caiz görülür.",
+     "src": "TDV İslâm Ansiklopedisi: Faiz"
+    }
+   ]
+  },
+  {
+   "id": "hauskredit",
+   "de": "Hauskredit und Vermietung",
+   "tr": "Ev kredisi ve kiraya verme",
+   "items": [
+    {
+     "g": "haram",
+     "de": "Ein Zinskredit für Haus, Auto oder Geschäft ist laut Diyanet ohne echte Notlage nicht erlaubt.",
+     "tr": "Diyanet'e göre zaruret olmadıkça ev, araba veya iş için faizli kredi caiz değildir.",
+     "src": "Din İşleri Yüksek Kurulu (Diken, 2020)"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Der Europäische Fetwa-Rat erlaubt einen Hauskredit unter Bedingungen: Das Haus ist für die eigene Familie, man besitzt kein anderes und kann es nicht anders bezahlen. Viele Gelehrte lehnen das ab.",
+     "tr": "Avrupa Fetva Meclisi şartlı izin verir: Ev kendi ailesi için olmalı, başka evi olmamalı ve başka yolla alamamalı. Birçok âlim bunu kabul etmez.",
+     "src": "European Council for Fatwa and Research, 1999"
+    },
+    {
+     "g": "haram",
+     "de": "Ein Haus auf Zinskredit zum Vermieten fällt nicht unter diese Ausnahme.",
+     "tr": "Kiraya vermek için faizli krediyle ev almak bu istisnaya girmez.",
+     "src": "European Council for Fatwa and Research, 1999"
+    },
+    {
+     "g": "info",
+     "de": "Dass man die Zinsen in Deutschland bei Vermietung von der Steuer absetzen kann, ändert am Zinsvertrag nichts. Man bekommt auch nur einen Teil zurück, je nach Steuersatz. Eine eigene Fetwa zu dieser Frage wurde nicht gefunden.",
+     "tr": "Almanya'da kiralık evin faizini vergiden düşebilmek, faiz sözleşmesini değiştirmez. Vergi oranına göre yalnız bir kısmı geri gelir. Bu konuda özel bir fetva bulunamadı."
+    },
+    {
+     "g": "info",
+     "de": "Alternativen: Eigenkapital, Kauf mit Partnern, Raten zum festen Gesamtpreis direkt beim Verkäufer oder eine islamische Bank, die das Haus zuerst selbst kauft und dann weiterverkauft.",
+     "tr": "Alternatifler: öz sermaye, ortak alım, satıcıdan sabit toplam fiyatla taksit veya evi önce kendisi alıp sonra satan katılım bankası.",
+     "src": "Din İşleri Yüksek Kurulu (Yeni Şafak)"
+    }
+   ]
+  },
+  {
+   "id": "aktien",
+   "de": "Aktien und ETFs: Was ist erlaubt?",
+   "tr": "Hisse senedi ve ETF: Ne caizdir?",
+   "items": [
+    {
+     "g": "mubah",
+     "de": "Mit einer Aktie wird man Miteigentümer und trägt Gewinn und Verlust mit. Das ist erlaubt, solange die Firma nichts Verbotenes macht.",
+     "tr": "Hisse senediyle şirkete ortak olunur, kâr ve zarara katılınır. Şirketin faaliyet alanı haram değilse caizdir.",
+     "src": "Din İşleri Yüksek Kurulu (İslam ve İhsan)"
+    },
+    {
+     "g": "haram",
+     "de": "Nicht erlaubt: Firmen mit verbotenem Kerngeschäft (etwa Banken, Alkohol, Glücksspiel) und Fonds, die solche Firmen oder Zinsanleihen enthalten. Ein normaler Welt-ETF enthält auch Banken.",
+     "tr": "Caiz olmayan: asıl işi haram olan şirketler (banka, alkol, kumar gibi) ve bunları veya faizli tahvil içeren fonlar. Normal dünya ETF'lerinde bankalar da vardır.",
+     "src": "Din İşleri Yüksek Kurulu (Sorularla İslamiyet)"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Firma mit erlaubtem Geschäft, die auch Zinskredite nimmt oder Zinsen bekommt – strenge Meinung: grundsätzlich verboten, weil die Leitung auch in deinem Auftrag handelt.",
+     "tr": "Asıl işi helal ama faizli kredi kullanan veya faiz geliri olan şirket – katı görüş: aslen haramdır; çünkü yönetim ortakların vekilidir.",
+     "src": "Internationale Fiqh-Akademie, Beschluss 63 (1992); Fiqh-Rat der Islamischen Weltliga"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Erlaubende Meinung (etwa Taqi Usmani, Hanefi): In der Aktiengesellschaft entscheidet die Mehrheit. Der Kleinanleger ist nicht verantwortlich, wenn er die Zinsgeschäfte ablehnt und den Zinsanteil nicht behält.",
+     "tr": "İzin veren görüş (ör. Takî Osmânî, Hanefî): Anonim şirkette çoğunluk karar verir. Küçük ortak, faizli işleme karşı çıkar ve faiz payını kendine almazsa sorumlu olmaz.",
+     "src": "Taqi Usmani: Islamic Equity Funds"
+    },
+    {
+     "g": "info",
+     "de": "Grenzwerte nach AAOIFI: Zinsschulden höchstens 30 % des Börsenwerts, Zinsguthaben höchstens 30 %, verbotene Einnahmen höchstens 5 % der Gesamteinnahmen. Es ist eine Ausnahme, Zinsen bleiben verboten.",
+     "tr": "AAOIFI sınırları: faizli borç piyasa değerinin en çok %30'u, faizli mevduat en çok %30, haram gelir toplam gelirin en çok %5'i. Bu bir istisnadır; faiz yine haramdır.",
+     "src": "AAOIFI Scharia-Standard 21"
+    },
+    {
+     "g": "info",
+     "de": "Reinigung: verbotene Einnahmen der Firma ÷ Zahl der Aktien × deine Aktien. Diesen Betrag spendest du, ohne Lohn zu erwarten. Er zählt nicht als Zekat.",
+     "tr": "Arındırma: şirketin haram geliri ÷ hisse sayısı × senin hissen. Bu tutar sevap beklemeden verilir; zekât yerine geçmez.",
+     "src": "AAOIFI Scharia-Standard 21, 3/4/6"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Kredit für Maschinen oder neue Werke: Der Zweck ändert das Zinsverbot nicht. Nach Usmani bleibt das übrige Geschäft erlaubt. Hayrettin Karaman verlangt, auch den Gewinn aus dem Kredit an Arme zu geben.",
+     "tr": "Makine veya yatırım için kredi: Amaç faiz yasağını değiştirmez. Osmânî'ye göre diğer iş helal kalır. Hayrettin Karaman, krediden doğan kârın da fakirlere verilmesini ister.",
+     "src": "Taqi Usmani; Hayrettin Karaman: Helaller ve Haramlar"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Nur Kursgewinne, keine Dividende: Auch dann bist du Miteigentümer, die Prüfung bleibt gleich. AAOIFI verlangt die Reinigung von dem, der am Ende des Geschäftszeitraums besitzt, auch ohne Dividende. Der Fiqh-Rat Nordamerika rechnet nach Tagen.",
+     "tr": "Yalnız fiyat kazancı, temettü yok: Yine ortaksın, inceleme aynıdır. AAOIFI, dönem sonunda hisseye sahip olandan temettü olmasa da arındırma ister. Kuzey Amerika Fıkıh Konseyi gün hesabı yapar.",
+     "src": "AAOIFI 21; Fiqh Council of North America 2024"
+    },
+    {
+     "g": "farz",
+     "de": "Zekat (Hanefi): Zum Weiterverkauf gekaufte Aktien 2,5 % vom vollen Kurswert. Langfristig gehaltene nur auf deinen Anteil an den zekatpflichtigen Werten der Firma.",
+     "tr": "Zekât (Hanefî): Satmak için alınan hissede tam piyasa değerinin %2,5'i. Uzun vadede yalnız şirketin zekâta tabi varlıklarındaki payın üzerinden.",
+     "src": "SeekersGuidance (Hanefi)"
+    },
+    {
+     "g": "haram",
+     "de": "Meiden: Leerverkäufe (laut Diyanet nicht erlaubt), CFDs, Optionen, Futures und Aktienkauf auf Zinskredit.",
+     "tr": "Kaçınılacaklar: açığa satış (Diyanet'e göre caiz değil), CFD, opsiyon, vadeli işlem ve faizli krediyle hisse alımı.",
+     "src": "Din İşleri Yüksek Kurulu (Timeturk); Fiqh Council of North America"
+    },
+    {
+     "g": "info",
+     "de": "Schuldenfrei heißt nicht zinsfrei: Viele Firmen ohne Kredite legen ihr Geld gegen Zinsen an. Prüfe im Geschäftsbericht Finanzschulden und Zinserträge, nach jedem Bericht neu.",
+     "tr": "Borçsuz olmak faizsiz demek değildir: Kredisi olmayan birçok şirket parasını faize yatırır. Faaliyet raporunda finansal borç ve faiz gelirine bak, her raporda yeniden."
+    },
+    {
+     "g": "info",
+     "de": "Rechenbeispiel NVIDIA (Stand Oktober 2026, Börsenwert Dezember 2026): Schulden rund 1 %, Zinsguthaben rund 1,6 %, Zinseinnahmen rund 0,6 %. Nach AAOIFI im Rahmen, nach der strengen Meinung nicht erlaubt. Die Zahlen veralten. Keine Kaufempfehlung.",
+     "tr": "Örnek hesap NVIDIA (Ekim 2026, piyasa değeri Aralık 2026): borç yaklaşık %1, faizli varlık %1,6, faiz geliri %0,6. AAOIFI sınırları içinde, katı görüşe göre caiz değil. Rakamlar eskir. Alım tavsiyesi değildir.",
+     "src": "NVIDIA Quartalsbericht 25.10.2026"
+    }
+   ]
+  },
+  {
+   "id": "arbeit",
+   "de": "Arbeiten in einer Firma mit Zinskrediten",
+   "tr": "Faizli kredi kullanan şirkette çalışmak",
+   "items": [
+    {
+     "g": "mubah",
+     "de": "Nach hanafitischer Ansicht erlaubt, wenn die Firma überwiegend mit Erlaubtem verdient und deine eigene Aufgabe nicht haram ist. Dein Gehalt ist dann halal.",
+     "tr": "Hanefî görüşüne göre şirketin geliri çoğunlukla helalse ve senin işin haram değilse caizdir. Maaşın helaldir.",
+     "src": "SeekersGuidance (Hanefi), nach İbn Abidin"
+    },
+    {
+     "g": "haram",
+     "de": "Zinsverträge selbst vorbereiten, unterschreiben oder bezeugen: meiden. Frag, ob ein Kollege das übernimmt.",
+     "tr": "Faiz sözleşmesini bizzat hazırlamak, imzalamak veya şahitlik etmek: kaçınılmalı. Bir iş arkadaşının üstlenmesini iste.",
+     "src": "Müslim 1598"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Zinsen nachträglich verbuchen: Taqi Usmani erlaubt es, solange man sie nicht selbst erhebt oder eintreibt. Andere Hanefi-Gelehrte raten ab.",
+     "tr": "Faizi sonradan deftere işlemek: Takî Osmânî, faizi bizzat tahsil etmedikçe izin verir. Bazı Hanefî âlimler sakındırır.",
+     "src": "Taqi Usmani (SeekersGuidance); DarulIfta Birmingham"
+    },
+    {
+     "g": "info",
+     "de": "Als Angestellter bist du kein Eigentümer. Vom Gehalt musst du deshalb nichts als Reinigung spenden. Für Mitarbeiteraktien gelten die Aktienregeln.",
+     "tr": "Çalışan ortak değildir; maaştan arındırma gerekmez. Çalışan hisseleri için hisse senedi kuralları geçerlidir."
+    }
+   ]
+  },
+  {
+   "id": "musik",
+   "de": "Musik: Koran, Hadithe und Meinungen",
+   "tr": "Müzik: Kur'an, hadisler ve görüşler",
+   "items": [
+    {
+     "g": "info",
+     "de": "Der Koran nennt Musik nicht ausdrücklich. Die Hadithe weisen in beide Richtungen, deshalb sind die Gelehrten uneins.",
+     "tr": "Kur'an müziği açıkça anmaz. Hadisler iki yöne de işaret eder; bu yüzden âlimler ayrı görüştedir."
+    },
+    {
+     "g": "mubah",
+     "de": "Diyanet: Musik ist nicht grundsätzlich verboten. Sündhaft ist sie, wenn sie dem Glauben oder der Moral widerspricht oder zu Haram führt.",
+     "tr": "Diyanet: Müzik mutlak olarak yasak değildir. İnanç ve ahlaka aykırıysa veya harama götürüyorsa günahtır.",
+     "src": "Din İşleri Yüksek Kurulu (soL Haber, 2017)"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Lokmân 6 tadelt „lehve'l-hadîs“ (ablenkende Rede), das von Allahs Weg abbringt. İbn Mesud verstand darunter Gesang, andere Märchen und haltloses Gerede.",
+     "tr": "Lokmân 6, Allah yolundan saptıran „lehve'l-hadîs“i kınar. İbn Mes'ûd bunu şarkı olarak, başkaları masal ve boş söz olarak açıkladı.",
+     "src": "Lokmân 6; İbn Kesir; İslam ve İhsan"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Gegen Instrumente: Manche werden Unzucht, Seide, Alkohol und Musikinstrumente für erlaubt erklären. İbn Hazm hielt die Überliefererkette für unterbrochen.",
+     "tr": "Çalgıya karşı: Bazıları zinayı, ipeği, içkiyi ve çalgıları helal sayacak. İbn Hazm senedi kopuk (munkatı) saydı.",
+     "src": "Buhari 5590"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "İbn Ömer hielt sich bei einer Flöte die Ohren zu und berichtete dasselbe vom Propheten ﷺ. Ebu Davud selbst verwarf die Überlieferung, Albani nennt sie sahih.",
+     "tr": "İbn Ömer kaval sesinde kulaklarını tıkadı ve Peygamberimizin ﷺ de böyle yaptığını söyledi. Ebû Dâvûd rivayeti münker saydı, Elbânî sahih dedi.",
+     "src": "Ebu Davud 4924"
+    },
+    {
+     "g": "weak",
+     "de": "„Gesang lässt Heuchelei im Herzen wachsen“ – als Prophetenwort schwach.",
+     "tr": "„Şarkı kalpte nifak bitirir“ – hadis olarak zayıf.",
+     "src": "Ebu Davud 4927"
+    },
+    {
+     "g": "mubah",
+     "de": "Für Gesang am Fest: Zwei Mädchen sangen am Bayram bei Aişe. Ebu Bekir tadelte sie, doch der Prophet ﷺ ließ sie gewähren: „Dies ist unser Fest.“",
+     "tr": "Bayramda şarkı: İki kız Âişe'nin yanında söylüyordu. Ebû Bekir kızdı, Peygamberimiz ﷺ izin verdi: „Bu bizim bayramımızdır.“",
+     "src": "Buhari 952, Müslim 892"
+    },
+    {
+     "g": "mubah",
+     "de": "Hochzeit: Der Prophet ﷺ fragte nach Unterhaltung, weil die Ansar sie mögen. Def und Gesang machen die Ehe öffentlich.",
+     "tr": "Düğün: Peygamberimiz ﷺ eğlence olup olmadığını sordu, çünkü ensar bunu sever. Def ve ses nikâhı ilan eder.",
+     "src": "Buhari 5162, Nesai 3369"
+    },
+    {
+     "g": "mubah",
+     "de": "Eine Frau durfte nach seiner sicheren Rückkehr den Def schlagen, weil sie es gelobt hatte.",
+     "tr": "Bir kadın, adağı olduğu için Peygamberimizin ﷺ sağ dönüşünde def çaldı.",
+     "src": "Tirmizi 3690"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Rechtsschulen: Viele klassische Gelehrte lehnten die meisten Instrumente ab. Ebu Hanife hielt ihren Verkauf für gültig, aber makruh. Gazzâlî sah ohne klaren Text kein Verbot, İbn Hazm erlaubte das Hören von Gesang.",
+     "tr": "Mezhepler: Klasik âlimlerin birçoğu çoğu çalgıyı uygun görmedi. Ebû Hanîfe satışını geçerli ama mekruh saydı. Gazzâlî açık delil olmadan haram demedi; İbn Hazm şarkı dinlemeyi caiz gördü.",
+     "src": "TDV İslâm Ansiklopedisi: Mûsiki; Gazzâlî: İhyâ"
     }
    ]
   }
