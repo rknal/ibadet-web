@@ -1310,6 +1310,116 @@
    ]
   },
   {
+   "id": "anlagen",
+   "de": "Halal anlegen: Gold, Immobilien, Beteiligung, Krypto",
+   "tr": "Helal yatırım: altın, gayrimenkul, ortaklık, kripto",
+   "items": [
+    {
+     "g": "info",
+     "de": "Am wenigsten Zweifel bleibt bei Dingen, die dir direkt gehören und ohne Kredit bezahlt sind: Gold, eine Immobilie oder ein eigenes Geschäft. Wert verlieren können sie trotzdem.",
+     "tr": "En az şüphe, kredisiz ödenmiş ve doğrudan senin olan şeylerdedir: altın, gayrimenkul veya kendi işin. Bunlar da değer kaybedebilir."
+    },
+    {
+     "g": "mubah",
+     "de": "Gold und Silber: im Laden sofort zahlen und mitnehmen, nicht auf Raten. Bei Bestellung im Internet müssen Geld und Ware an der Haustür gleichzeitig übergeben werden.",
+     "tr": "Altın ve gümüş: dükkânda peşin öde ve hemen teslim al, taksitle değil. İnternet siparişinde para ve mal kapıda aynı anda teslim edilmelidir.",
+     "src": "Müslim 1587; Diyanet (Sorularla İslamiyet)"
+    },
+    {
+     "g": "haram",
+     "de": "Gold im Internet vorab bezahlen und erst später bekommen, ist laut Diyanet nicht erlaubt.",
+     "tr": "İnternette altının parasını önceden ödeyip altını sonra teslim almak Diyanet'e göre caiz değildir.",
+     "src": "Diyanet (Sorularla İslamiyet)"
+    },
+    {
+     "g": "info",
+     "de": "Goldkonto: Ein rein virtuelles Konto ohne Möglichkeit zur Auslieferung gilt als nicht erlaubt. AAOIFI lässt ein Konto zu, wenn dir bestimmtes, wirklich vorhandenes Gold gehört.",
+     "tr": "Altın hesabı: Fiziki teslim imkânı olmayan, yalnız sanal hesap caiz görülmez. AAOIFI, sana ait belirli ve gerçekten var olan altın varsa hesaba izin verir.",
+     "src": "Sorularla İslamiyet; AAOIFI Scharia-Standard 57"
+    },
+    {
+     "g": "mubah",
+     "de": "Haus, Wohnung oder Land mit eigenem Geld oder mit Partnern kaufen und vermieten ist erlaubt. Vermiete nicht an Bars, Wettbüros oder Banken.",
+     "tr": "Kendi paranla veya ortaklarla ev, daire ya da arsa alıp kiraya vermek caizdir. Bar, bahis bürosu veya bankaya kiralama."
+    },
+    {
+     "g": "info",
+     "de": "Versteckte Zinsen bei Immobilien in Deutschland: Mietkautionen werden in der Regel verzinst angelegt, die Zinsen gehören dem Mieter. Auch Rücklagen einer Eigentümergemeinschaft können Zinsen bringen.",
+     "tr": "Almanya'da gayrimenkulde gizli faiz: Kira depozitosu genellikle faizli hesaba yatırılır, faizi kiracınındır. Site yönetiminin yedek akçesi de faiz getirebilir.",
+     "src": "BGB § 551 Abs. 3"
+    },
+    {
+     "g": "mubah",
+     "de": "Geld in ein erlaubtes Geschäft geben: Vereinbart wird ein Anteil am tatsächlichen Gewinn, kein fester Betrag und kein fester Prozentsatz auf die Einlage. Verluste trägt jeder nach seinem Kapital. Gibst nur du Geld und der andere arbeitet, trägst du den Geldverlust, außer er ist schuld daran.",
+     "tr": "Helal bir işe sermaye vermek: Gerçek kârdan bir pay kararlaştırılır; sabit tutar veya sermaye üzerinden sabit yüzde olmaz. Zarara herkes sermayesi oranında katlanır. Yalnız sen para koyuyor, diğeri çalışıyorsa, onun kusuru yoksa para zararı senindir.",
+     "src": "Kâsânî (Hanefi); Diyanet (İslam ve İhsan)"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Beteiligungskonto einer islamischen Bank: Laut Diyanet erlaubt, wenn die Bank das Geld nach den islamischen Regeln einsetzt, auch wenn der Gewinn ähnlich hoch ist wie Bankzinsen. Prüfen musst du das selbst. Strengere Stellen lehnen solche Konten ab.",
+     "tr": "Katılım bankasında katılma hesabı: Diyanet'e göre banka parayı İslami esaslara uygun kullanıyorsa, kâr payı faiz oranına yakın olsa da caizdir. Bunu araştırmak sana düşer. Daha katı görüştekiler bu hesapları kabul etmez.",
+     "src": "Diyanet (İslam ve İhsan)"
+    },
+    {
+     "g": "info",
+     "de": "Ein garantierter fester Gewinn ist ein Warnzeichen. Frag die Bank, wie er entsteht und ob dein Geld durch die gesetzliche Einlagensicherung geschützt ist.",
+     "tr": "Garantili sabit kâr bir uyarı işaretidir. Bankaya bu kârın nasıl oluştuğunu ve paranın yasal mevduat güvencesinde olup olmadığını sor."
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Kryptowährungen: Diyanet beurteilt jede einzeln. Nicht erlaubt ist, was sehr ungewiss ist, keine Sicherheit bietet, leicht zu Betrug führt oder manchen unverdienten Gewinn bringt. Fehlen diese Risiken, ist die Nutzung erlaubt.",
+     "tr": "Kripto paralar: Diyanet her birini ayrı değerlendirir. Ciddi belirsizlik taşıyan, güvencesi olmayan, aldatmaya açık veya haksız kazanca yol açanlar caiz değildir. Bu riskleri taşımayanların kullanımı caizdir.",
+     "src": "Din İşleri Yüksek Kurulu (CNN Türk, 2018)"
+    },
+    {
+     "g": "ihtilaf",
+     "de": "Krypto, weitere Gelehrte: Die Internationale Fiqh-Akademie hat 2019 nicht entschieden. Taqi Usmani (Hanefi) erklärte 2026 Käufe mit Krypto für unzulässig, weil sie kein Vermögen (mal) sei. Faraz Adam sieht Bitcoin als möglichen Vermögenswert.",
+     "tr": "Kripto, diğer âlimler: Uluslararası Fıkıh Akademisi 2019'da karar vermedi. Takî Osmânî (Hanefî), 2026'da kripto mal sayılmadığı için onunla alışverişi caiz görmedi. Faraz Adam, Bitcoin'in mal sayılabileceği görüşündedir.",
+     "src": "Fiqh-Akademie, Beschluss 237 (2019); Geo News 2026; Faraz Adam"
+    },
+    {
+     "g": "haram",
+     "de": "Meiden, auch nach den meisten Befürwortern von Krypto: Coins gegen Zinsen verleihen („Lending“, „Earn“), Hebel, Futures und Leerverkäufe. Staking mit fest versprochenem Ertrag ähnelt Zinsen. Schnelles Zocken mit Spaß-Coins ist nah am Glücksspiel.",
+     "tr": "Kriptoyu caiz görenlerin çoğuna göre de kaçınılacaklar: faizle coin ödünç verme („Lending“, „Earn“), kaldıraç, vadeli işlem ve açığa satış. Sabit getiri vaat eden staking faize benzer. Meme coinlerle hızlı al-sat kumara yakındır."
+    },
+    {
+     "g": "info",
+     "de": "Kryptowerte sind laut Finanzaufsicht BaFin hochspekulativ, ein Totalverlust ist möglich. Wer seinen privaten Schlüssel verliert, kommt nicht mehr an sein Guthaben.",
+     "tr": "Alman finans denetim kurumu BaFin'e göre kripto varlıklar çok spekülatiftir, paranın tamamı kaybedilebilir. Özel anahtarını kaybeden, varlığına bir daha ulaşamaz.",
+     "src": "BaFin: Kryptowerte"
+    },
+    {
+     "g": "haram",
+     "de": "Auch meiden: Tagesgeld, Festgeld und Anleihen mit Zinsen, Immobilien-Crowdinvesting mit festem Zins und jede Anlage auf Zinskredit.",
+     "tr": "Bunlardan da kaçın: faizli vadeli hesap ve tahvil, sabit faizli gayrimenkul kitle fonlaması ve faizli krediyle yapılan her yatırım.",
+     "src": "Bakara 275"
+    },
+    {
+     "g": "farz",
+     "de": "Zekat ab dem Nisab, jedes Mondjahr: Gold und Silber 2,5 %. Krypto als Geldanlage nach verbreiteter Ansicht 2,5 % vom Wert am Stichtag. Ein vermietetes Haus selbst ist zekatfrei, gespartes Mietgeld zählt mit.",
+     "tr": "Zekât, nisaptan itibaren her kamerî yıl: altın ve gümüşte %2,5. Yatırım için tutulan kriptoda yaygın görüşe göre o günkü değerin %2,5'i. Kiradaki evin kendisine zekât düşmez, biriken kira parası hesaba katılır.",
+     "src": "Hanefi; Krypto: Musaffa Academy"
+    },
+    {
+     "g": "info",
+     "de": "Steuer in Deutschland, Stand Dezember 2026: Der private Verkauf ist steuerfrei bei Gold und Krypto nach mehr als einem Jahr, bei vermieteten Immobilien nach mehr als zehn Jahren. Für Krypto-Käufe ab 2027 sind 25 % Steuer geplant, aber noch nicht beschlossen.",
+     "tr": "Almanya'da vergi, Aralık 2026 itibarıyla: Özel satış, altın ve kriptoda bir yıldan, kiradaki gayrimenkulde on yıldan sonra vergisizdir. 2027'den sonra alınan kripto için %25 vergi planlanıyor, henüz kabul edilmedi.",
+     "src": "EStG § 23"
+    },
+    {
+     "g": "info",
+     "de": "Leg zuerst einen Notgroschen für etwa drei bis sechs Monate zurück. Ein Girokonto ohne Zinsen ist kein Zinskonto. Geld bei einer Zinsbank zu lassen, findet Diyanet aber nur in Ordnung, wenn es nötig ist und es keine Alternative gibt.",
+     "tr": "Önce üç ila altı aylık bir acil durum parası ayır. Faizsiz vadesiz hesap, faizli hesapla aynı değildir. Ancak Diyanet, zorunluluk olmadıkça ve başka seçenek varken parayı faizli bankada tutmayı uygun görmez.",
+     "src": "Diyanet (Habertürk, 2022)"
+    },
+    {
+     "g": "info",
+     "de": "Das hier ist keine Fetwa und keine Anlageberatung. Frag vor größeren Beträgen DITIB oder Diyanet.",
+     "tr": "Bu bilgiler fetva veya yatırım tavsiyesi değildir. Büyük tutarlardan önce DİTİB'e veya Diyanet'e sor."
+    }
+   ]
+  },
+  {
    "id": "arbeit",
    "de": "Arbeiten in einer Firma mit Zinskrediten",
    "tr": "Faizli kredi kullanan şirkette çalışmak",
