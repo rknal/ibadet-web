@@ -16,6 +16,7 @@ const Store = (() => {
     importJson(txt) {
       let root; try { root = JSON.parse(txt.replace(/^[﻿\s]+/, '')); } catch (e) { return -1; }
       if (!root || root.app !== 'ibadet-defteri' || !root.prefs) return -1;
+      if (root.prefs.kaza_days && !root.prefs.kaza_det) delete m.kaza_det; // alte Sicherung: Verlauf neu aufbauen
       let n = 0; for (const k of Object.keys(root.prefs)) { const e = root.prefs[k]; if (e && 't' in e && 'v' in e) { m[k] = e; n++; } }
       save(); return n;
     }
@@ -320,21 +321,56 @@ const Kaza = {
     const keys = Object.keys(m).sort(); if (keys.length > 1500) keys.slice(0, keys.length - 1500).forEach(k => delete m[k]);
     Store.set('kaza_days', JSON.stringify(m), 's');
   },
-  markDone(t, fromYear) {
+  details() {
+    if (Store.get('kaza_det', null) == null) { // aus dem Protokoll aufbauen
+      const all = {}; Kaza.log().filter(e => e.x > 0).forEach(e => { const y = e.y >= 0 ? e.y : 0; const ys = ((all[e.d] ||= {})[e.t] ||= {}); ys[y] = (ys[y] || 0) + 1; });
+      Store.set('kaza_det', JSON.stringify(all), 's');
+    }
+    return Kaza._j('kaza_det', {});
+  },
+  addDetail(date, t, year, delta) {
+    const all = Kaza.details(), day = all[date] || {}, ys = day[t] || {};
+    let y = year; if (delta < 0 && !(ys[y] > 0)) { y = Object.keys(ys)[0]; if (y === undefined) return; }
+    ys[y] = (ys[y] || 0) + delta; if (ys[y] <= 0) delete ys[y];
+    if (Object.keys(ys).length) day[t] = ys; else delete day[t];
+    if (Object.keys(day).length) all[date] = day; else delete all[date];
+    const keys = Object.keys(all).sort(); if (keys.length > 1500) keys.slice(0, keys.length - 1500).forEach(k => delete all[k]);
+    Store.set('kaza_det', JSON.stringify(all), 's');
+  },
+  countFor(date, t) { return Object.values(Kaza.details()[date]?.[t] || {}).reduce((a, b) => a + b, 0); },
+  unassigned(date, fasts) {
+    const c = Kaza.countOn(date);
+    return Math.max(0, (fasts ? c.fasts : c.prayers) - KT.filter(t => isPrayer(t) !== !!fasts).reduce((a, t) => a + Kaza.countFor(date, t), 0));
+  },
+  canRemove(date, t) { return Kaza.done(t) > 0 && (Kaza.countFor(date, t) > 0 || Kaza.unassigned(date, !isPrayer(t)) > 0); },
+  removeOn(t, date) {
+    if (!Kaza.canRemove(date, t)) return;
+    const assigned = Object.keys(Kaza.details()[date]?.[t] || {})[0], y = assigned === undefined ? 0 : +assigned;
+    const ys = Kaza.years(t); ys[y] = (ys[y] || 0) + 1; Kaza.saveYears(t, ys, false);
+    Store.set('kaza_done_' + t, Kaza.done(t) - 1, 'i');
+    Kaza.addDay(date, t, -1);
+    if (assigned !== undefined) Kaza.addDetail(date, t, y, -1);
+    const log = Kaza.log(), i = log.findIndex(e => e.d === date && e.t === t && e.x > 0);
+    if (i >= 0) { log.splice(i, 1); Store.set('kaza_log', JSON.stringify(log), 's'); }
+  },
+  markDone(t, fromYear, date) {
     const ys = Kaza.years(t); const y = fromYear != null && (ys[fromYear] || 0) > 0 ? fromYear : Kaza.nextYear(t); if (y == null) return;
     ys[y] = (ys[y] || 0) - 1; Kaza.saveYears(t, ys, false);
     Store.set('kaza_done_' + t, Kaza.done(t) + 1, 'i');
-    const today = D.str(D.nowIn(Cfg.place().zone).date);
-    Kaza.addDay(today, t, +1);
-    Store.set('kaza_log', JSON.stringify([{ d: today, t, x: 1, y }, ...Kaza.log()].slice(0, 500)), 's');
+    const day = date || D.str(D.nowIn(Cfg.place().zone).date);
+    Kaza.details(); // erst aufbauen, sonst zählt der neue Eintrag doppelt
+    Kaza.addDay(day, t, +1);
+    Kaza.addDetail(day, t, y, +1);
+    Store.set('kaza_log', JSON.stringify([{ d: day, t, x: 1, y }, ...Kaza.log()].slice(0, 500)), 's');
   },
   undo(t) {
     const d = Kaza.done(t); if (d <= 0) return;
+    Kaza.details();
     const log = Kaza.log(); let pending = 0, hit = -1;
     for (let i = 0; i < log.length; i++) { const e = log[i]; if (e.t !== t) continue; if (e.x < 0) pending++; else if (pending > 0) pending--; else { hit = i; break; } }
     const y = hit >= 0 && log[hit].y >= 0 ? log[hit].y : 0; const ys = Kaza.years(t); ys[y] = (ys[y] || 0) + 1; Kaza.saveYears(t, ys, false);
     Store.set('kaza_done_' + t, d - 1, 'i');
-    if (hit >= 0) { const e = log.splice(hit, 1)[0]; Store.set('kaza_log', JSON.stringify(log), 's'); Kaza.addDay(e.d, t, -1); }
+    if (hit >= 0) { const e = log.splice(hit, 1)[0]; Store.set('kaza_log', JSON.stringify(log), 's'); Kaza.addDay(e.d, t, -1); Kaza.addDetail(e.d, t, y, -1); }
   },
   addDebt(t, n, year) {
     if (n <= 0) return; const ys = Kaza.years(t); ys[year] = (ys[year] || 0) + n; Kaza.saveYears(t, ys, true);

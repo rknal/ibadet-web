@@ -264,12 +264,43 @@ function viewKaza() {
   return `<div class="card"><div class="row"><div class="sp"><div class="xs mut">${t('Offen (Gebete)', 'Açık (namaz)')}</div><div style="font:700 34px Georgia,serif">${rem}</div></div><div style="text-align:right"><div class="xs mut">${t('Heute', 'Bugün')}</div><div style="font:700 26px Georgia">${tc.prayers}</div></div></div>
   <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div><div class="xs mut">${done} / ${tot} (${pct}%)</div></div>
   <div class="card q"><i>${t('„Der schlimmste Diebstahl ist, vom eigenen Gebet zu stehlen.“', '„Hırsızlığın en kötüsü namazından çalandır.“')}</i><div class="xs mut">${t('Der Prophet ﷺ – İbn Hibbân 1888, Ahmed, Hâkim', 'Peygamberimiz ﷺ – İbn Hibbân 1888, Ahmed, Hâkim')}</div></div>
+  ${kazaHistory()}
   <div class="card">${rows}<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><button class="btn s" data-act="kadd">${t('Kaza hinzufügen', 'Kaza ekle')}</button><button class="btn s g" data-act="kcalc">${t('Rechner', 'Hesaplayıcı')}</button><button class="btn s o" data-act="kinit">${t('Startbestand', 'Başlangıç')}</button><button class="btn s o" data-act="knote">${t('Aus Notiz', 'Nottan')}</button></div></div>
   <div class="card"><h3>${t('Statistik', 'İstatistik')}</h3><div class="small">${t('Serie', 'Seri')}: <b>${Kaza.streak()}</b> ${t('Tage', 'gün')} · Ø 7 ${t('Tage', 'gün')}: <b>${Kaza.average(7).toFixed(1)}</b> · Ø 30: <b>${Kaza.average(30).toFixed(1)}</b> · ${t('Bester Tag', 'En iyi gün')}: <b>${Kaza.best()}</b></div>
   ${Object.keys(by).sort().reverse().map(y => `<div class="small">${y}: ${by[y][0]} ${t('Gebete', 'namaz')}, ${by[y][1]} ${t('Fastentage', 'oruç')}${prod[y] ? ` · ${t('neu entstanden', 'yeni doğan')}: ${prod[y][0]}/${prod[y][1]}` : ''}</div>`).join('')}</div>
   <div class="card"><h3>${t('Strategien', 'Stratejiler')}</h3>${Content.k2.strategies.map(s => `<details><summary>${s.icon} ${esc(tx(s.name))}</summary><p class="small">${esc(tx(s.text))}</p>${s.src ? `<div class="xs mut">${esc(s.src)}</div>` : ''}</details>`).join('')}</div>
   <div class="card"><h3>FAQ</h3>${Content.k2.faq.map(f => `<details><summary>${esc(tx(f.q))}</summary><p class="small">${esc(tx(f.a))}</p>${f.src ? `<div class="xs mut">${esc(f.src)}</div>` : ''}</details>`).join('')}</div>
   <div class="card"><h3>ⓘ Hayız / Nifas</h3><div class="small">${t('Hayız = Monatsblutung, Nifas = Wochenfluss nach der Geburt. In dieser Zeit wird kein Gebet verrichtet und die ausgefallenen Gebete werden nicht nachgeholt; ausgefallene Fastentage schon. Der Rechner zieht diese Tage ab.', 'Hayız = adet, nifas = lohusalık. Bu günlerde namaz kılınmaz ve kaza edilmez; oruç ise kaza edilir. Hesaplayıcı bu günleri düşer.')}</div></div>`;
+}
+const kShort = ty => kLabel(ty).split(' (')[0];
+let kShown = 5;
+function dayName(s) {
+  const today = nowP().date, rel = s === D.str(today) ? t('Heute', 'Bugün') + ' · ' : s === D.str(D.add(today, -1)) ? t('Gestern', 'Dün') + ' · ' : '';
+  return rel + D.parse(s).toLocaleDateString(TR() ? 'tr' : 'de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+}
+function kazaHistory() {
+  const keys = Object.keys(Kaza.days()).sort().reverse();
+  const items = keys.slice(0, kShown).map(k => {
+    const c = Kaza.countOn(k), parts = KT.map(ty => [ty, Kaza.countFor(k, ty)]).filter(e => e[1] > 0).map(([ty, n]) => kShort(ty) + ' ' + n);
+    const rest = Kaza.unassigned(k) + Kaza.unassigned(k, true); if (rest) parts.push(t('ohne Angabe', 'diğer') + ' ' + rest);
+    return `<div data-act="kday" data-d="${k}" style="padding:8px 0;border-top:1px solid rgba(128,128,128,.25);cursor:pointer"><div class="row"><b class="sp">${esc(dayName(k))}</b><b>${c.prayers + c.fasts} ✎</b></div><div class="small">${esc(parts.join(' · '))}</div></div>`;
+  }).join('');
+  return `<div class="card" id="khist"><h3>📅 ${t('Verlauf', 'Geçmiş')}</h3>${items || `<div class="small">${t('Noch nichts eingetragen.', 'Henüz kayıt yok.')}</div>`}<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><button class="btn s" data-act="kday" data-d="${D.str(D.add(nowP().date, -1))}">${t('Nachtragen', 'Sonradan ekle')}</button>${keys.length > kShown ? `<button class="btn s o" data-act="kmore">${t('Ältere anzeigen', 'Daha eskileri göster')}</button>` : ''}</div></div>`;
+}
+function kazaDay(date) {
+  const today = D.str(nowP().date); if (!date || date > today) date = today;
+  const rows = KT.map(ty => { const n = Kaza.countFor(date, ty);
+    return `<div class="kc"><div class="nm"><b>${esc(kShort(ty))}</b></div><button class="rb m" data-k="m" data-t="${ty}" ${Kaza.canRemove(date, ty) ? '' : 'disabled'}>−</button><div class="num">${n}</div><button class="rb" data-k="p" data-t="${ty}" ${Kaza.remaining(ty) > 0 ? '' : 'disabled'}>+</button></div>`; }).join('');
+  const rest = Kaza.unassigned(date) + Kaza.unassigned(date, true);
+  dlg(`<h3>${esc(dayName(date))}</h3><div class="row" style="gap:6px"><button class="btn s o" data-k="prev">◀</button><input type="date" id="kdate" class="sp" max="${today}" value="${date}"><button class="btn s o" data-k="next" ${date >= today ? 'disabled' : ''}>▶</button></div>${rows}${rest ? `<div class="small">${t(rest + ' ältere Einträge ohne Angabe des Gebets.', 'Hangi vakit olduğu bilinmeyen ' + rest + ' eski kayıt.')}</div>` : ''}<div class="xs mut">${t('+ = an diesem Tag nachgeholt, wird von der offenen Schuld abgezogen. − = Eintrag entfernen.', '+ = o gün kılındı, kalan borçtan düşülür. − = kaydı sil.')}</div>`, d => {
+    d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+      const k = b.dataset.k, ty = b.dataset.t;
+      if (k === 'p') Kaza.markDone(ty, null, date); else if (k === 'm') Kaza.removeOn(ty, date);
+      kazaDay(k === 'prev' ? D.str(D.add(D.parse(date), -1)) : k === 'next' ? D.str(D.add(D.parse(date), 1)) : date);
+    });
+    d.querySelector('#kdate').onchange = e => kazaDay(e.target.value);
+    d.querySelector('[data-close]').onclick = () => { d.close(); render(); };
+  });
 }
 const yearOpts = () => { const y = nowP().date.getUTCFullYear(), o = [[y, String(y)]]; for (let i = 1; i < 60; i++) o.push([y - i, String(y - i)]); o.push([0, t('älter / unbekannt', 'eski / bilinmiyor')]); return o; };
 const typeOpts = () => KT.map(ty => [ty, kLabel(ty)]);
@@ -442,6 +473,7 @@ document.addEventListener('click', e => {
     case 'cal': tab = 3; shell(); break; case 'places': placesDialog(); break;
     case 'month': { const b = $('#monthBox'); b.innerHTML = b.innerHTML ? '' : monthTable(D.add(nowP().date, off)); break; }
     case 'kdone': Kaza.markDone(el.dataset.t); render(); break; case 'kundo': Kaza.undo(el.dataset.t); render(); break;
+    case 'kday': kazaDay(el.dataset.d); break; case 'kmore': kShown += 30; render(); break;
     case 'kadd': kazaAdd(); break; case 'kinit': kazaInit(); break; case 'kcalc': kazaCalc(); break; case 'knote': kazaNote(); break;
     case 'zsel': zSel = id; render(); break; case 'zinc': { const r = Zikir.inc(id); if (r && navigator.vibrate) navigator.vibrate(120); render(); break; }
     case 'zreset': Zikir.reset(id); render(); break; case 'znew': zikirForm(null); break; case 'zedit': zikirForm(Zikir.list().find(z => z.id === id)); break;
